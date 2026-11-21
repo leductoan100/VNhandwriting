@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Phiếu Mẫu Thu Thập Chữ Viết Tay Cá Nhân (3 Kiểu / Ký Tự)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 16px auto;
+      background: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 20px auto;
+      background: #fff;
+      padding: 12mm 14mm;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+      page-break-after: always;
+    }
+    h2 { font-size: 15px; margin: 0 0 4px 0; }
+    p.hint { font-size: 11.5px; color: #475569; margin: 0 0 10px 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .item {
+      border: 1px solid #334155;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .item-lbl {
+      background: #f1f5f9;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-bottom: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+    }
+    .boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 54px;
+    }
+    .box {
+      border-right: 1px dashed #cbd5e1;
+      position: relative;
+    }
+    .box:last-child { border-right: none; }
+    /* Faint baseline guide at 72% height */
+    .box::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 15px;
+      border-bottom: 1px dotted #93c5fd;
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <strong>Phiếu Mẫu Viết Chữ Cá Nhân (Mỗi ký tự 3 ô: Hình 1 - Hình 2 - Hình 3)</strong><br/>
+      <small>In ra giấy A4, viết bằng bút mực đen/xanh trên vạch chấm mờ, sau đó chụp ảnh tải vào mục "3. Thêm Chữ Của Tôi".</small>
+    </div>
+    <button class="btn" onclick="window.print()">In Phiếu Mẫu A4</button>
+  </div>
+
+  <div id="sheets-root"></div>
+
+  <script>
+    const PAGES = [
+      {
+        title: "Trang 1/2: Chữ thường (a–z, đ) & Bộ 8 Dấu Tiếng Việt rời",
+        chars: [
+          "a","b","c","d","đ","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z",
+          "Sắc (´)","Huyền (`)","Hỏi (ả)","Ngã (~)","Nặng (.)","Mũ (^)","Á (ă)","Móc (ơ/ư)",
+          ".",",",":",";","?","!","-","/","(",")"
+        ]
+      },
+      {
+        title: "Trang 2/2: Chữ IN HOA (A–Z, Đ) & Chữ số (0–9)",
+        chars: [
+          "A","B","C","D","Đ","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z",
+          "0","1","2","3","4","5","6","7","8","9","\"","+","=","%","@"
+        ]
+      }
+    ];
+
+    const root = document.getElementById('sheets-root');
+    for (const pg of PAGES) {
+      const sh = document.createElement('div');
+      sh.className = 'sheet';
+      sh.innerHTML = `
+        <h2>${pg.title}</h2>
+        <p class="hint">Viết tự nhiên 3 lần vào 3 ô (1 | 2 | 3), chân chữ đặt trên đường chấm xanh mờ, không chạm viền khung đen.</p>
+        <div class="grid">
+          ${pg.chars.map(c => `
+            <div class="item">
+              <div class="item-lbl"><span>${c}</span><span style="font-weight:400;color:#64748b;">1 | 2 | 3</span></div>
+              <div class="boxes"><div class="box"></div><div class="box"></div><div class="box"></div></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      root.appendChild(sh);
+    }
+  </script>
+</body>
+</html>

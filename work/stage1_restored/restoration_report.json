@@ -1,0 +1,50 @@
+[
+  {
+    "page": "c1",
+    "align_dx_dy_flow": [
+      0,
+      0,
+      0.086,
+      0.243
+    ],
+    "num_dotted_lines_tracked": 31,
+    "dot_p90_p97": [
+      196.26,
+      225.09
+    ],
+    "blue_p92": 34.86,
+    "restored_stroke_pixels": 18058
+  },
+  {
+    "page": "c2",
+    "align_dx_dy_flow": [
+      1,
+      0,
+      0.431,
+      0.11
+    ],
+    "num_dotted_lines_tracked": 30,
+    "dot_p90_p97": [
+      205.01,
+      243.3
+    ],
+    "blue_p92": 35.82,
+    "restored_stroke_pixels": 23838
+  },
+  {
+    "page": "c3",
+    "align_dx_dy_flow": [
+      1,
+      0,
+      0.378,
+      0.071
+    ],
+    "num_dotted_lines_tracked": 31,
+    "dot_p90_p97": [
+      200.33,
+      237.29
+    ],
+    "blue_p92": 35.86,
+    "restored_stroke_pixels": 14517
+  }
+]

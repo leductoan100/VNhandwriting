@@ -1,0 +1,3682 @@
+{
+  "i": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c3",
+      "real_c3",
+      "real_c3",
+      "real_c1"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "dotlessi": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c3",
+      "real_c3",
+      "real_c3",
+      "real_c1"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "mark_acute": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      }
+    ]
+  },
+  "mark_grave": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      }
+    ]
+  },
+  "mark_hook": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      }
+    ]
+  },
+  "mark_tilde": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      }
+    ]
+  },
+  "mark_dotbelow": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      }
+    ]
+  },
+  "mark_circumflex": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      }
+    ]
+  },
+  "mark_breve": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      }
+    ]
+  },
+  "mark_horn": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      },
+      {
+        "page": "v4_diacritic",
+        "source": "enlarged_separated_v4_mark"
+      }
+    ]
+  },
+  "exclam": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "quotedbl": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c3",
+      "real_c3",
+      "real_c3*",
+      "real_c3*"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "numbersign": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "dollar": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "percent": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "ampersand": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "quotesingle": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "parenleft": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "parenright": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "asterisk": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "plus": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "comma": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c2",
+      "real_c3",
+      "real_c2",
+      "real_c1"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "hyphen": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c1",
+      "real_c2",
+      "real_c3",
+      "real_c1",
+      "real_c1*"
+    ],
+    "details": [
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "period": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c1",
+      "real_c1",
+      "real_c1",
+      "real_c1*",
+      "real_c1*"
+    ],
+    "details": [
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "slash": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c1",
+      "real_c1",
+      "real_c3",
+      "real_c3*"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "zero": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "one": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c1",
+      "real_c1*",
+      "real_c1*",
+      "real_c1*",
+      "real_c1*"
+    ],
+    "details": [
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "two": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c1",
+      "real_c1",
+      "real_c3",
+      "real_c3*"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "three": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "four": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c1",
+      "real_c3",
+      "real_c1",
+      "real_c3*"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "five": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "six": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "seven": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "eight": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "nine": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "colon": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c2",
+      "real_c3*",
+      "real_c2*",
+      "real_c3*"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "semicolon": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c2",
+      "real_c2",
+      "real_c2",
+      "real_c2*",
+      "real_c2*"
+    ],
+    "details": [
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "less": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "equal": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "greater": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "question": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "at": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "A": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "B": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c2",
+      "real_c1",
+      "real_c3",
+      "real_c2"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "C": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c1",
+      "real_c1*",
+      "real_c1*",
+      "real_c1*",
+      "real_c1*"
+    ],
+    "details": [
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "D": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c2",
+      "real_c2",
+      "real_c3*",
+      "real_c2*"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_derived_from_Eth"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_derived_from_Eth"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_derived_from_Eth"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_derived_from_Eth"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_derived_from_Eth"
+      }
+    ]
+  },
+  "E": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "F": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "G": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "H": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c2",
+      "real_c2",
+      "real_c1",
+      "real_c3*"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "I": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "J": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "K": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c2",
+      "real_c2*",
+      "real_c2*",
+      "real_c2*",
+      "real_c2*"
+    ],
+    "details": [
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "L": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c2",
+      "real_c2*",
+      "real_c2*",
+      "real_c2*",
+      "real_c2*"
+    ],
+    "details": [
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "M": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c2",
+      "real_c2",
+      "real_c1",
+      "real_c2",
+      "real_c1"
+    ],
+    "details": [
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "N": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c1",
+      "real_c2",
+      "real_c2",
+      "real_c3"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "O": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c1",
+      "real_c1",
+      "real_c3*",
+      "real_c1*"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_derived_from_Q"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_derived_from_Q"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_derived_from_Q"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_derived_from_Q"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_derived_from_Q"
+      }
+    ]
+  },
+  "P": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c3*",
+      "real_c3*",
+      "real_c3*",
+      "real_c3*"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "Q": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c1",
+      "real_c1",
+      "real_c3*",
+      "real_c1*"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "R": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "S": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "T": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c1",
+      "real_c3",
+      "real_c2",
+      "real_c2",
+      "real_c3"
+    ],
+    "details": [
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "U": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "V": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c3*",
+      "real_c3*",
+      "real_c3*",
+      "real_c3*"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "W": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c3",
+      "real_c1",
+      "real_c1",
+      "real_c3*"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "X": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "Y": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "Z": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "bracketleft": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "backslash": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "bracketright": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "asciicircum": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "underscore": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "grave": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "a": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c1",
+      "real_c2",
+      "real_c2",
+      "real_c3",
+      "real_c1"
+    ],
+    "details": [
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "b": {
+    "real_count": 5,
+    "slot_sources": [
+      "custom_user",
+      "real_c3*",
+      "real_c3*",
+      "real_c3*",
+      "real_c3*"
+    ],
+    "details": [
+      {
+        "page": "custom",
+        "source": "custom_user"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "c": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c2",
+      "real_c1",
+      "real_c3",
+      "real_c2",
+      "real_c3"
+    ],
+    "details": [
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "d": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c1",
+      "real_c3",
+      "real_c3",
+      "real_c2"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "e": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c3",
+      "real_c3",
+      "real_c1",
+      "real_c2"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "f": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "g": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c2",
+      "real_c2",
+      "real_c2",
+      "real_c2",
+      "real_c1"
+    ],
+    "details": [
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "h": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c2",
+      "real_c3",
+      "real_c2",
+      "real_c3",
+      "real_c1"
+    ],
+    "details": [
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "j": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "k": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c2",
+      "real_c2",
+      "real_c2",
+      "real_c3",
+      "real_c3"
+    ],
+    "details": [
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "l": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c2",
+      "real_c2",
+      "real_c3",
+      "real_c2*",
+      "real_c2*"
+    ],
+    "details": [
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "m": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c1",
+      "real_c1",
+      "real_c2",
+      "real_c3"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "n": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c1",
+      "real_c1",
+      "real_c3",
+      "real_c1",
+      "real_c1"
+    ],
+    "details": [
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "o": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c3",
+      "real_c1",
+      "real_c3",
+      "real_c1"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "p": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c3",
+      "real_c3*",
+      "real_c3*",
+      "real_c3*"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "q": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c1",
+      "real_c1*",
+      "real_c1*",
+      "real_c1*",
+      "real_c1*"
+    ],
+    "details": [
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "r": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c3*",
+      "real_c3*",
+      "real_c3*",
+      "real_c3*"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "s": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c2",
+      "real_c2",
+      "real_c2",
+      "real_c1",
+      "real_c2*"
+    ],
+    "details": [
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "t": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c2",
+      "real_c2",
+      "real_c3",
+      "real_c2",
+      "real_c2"
+    ],
+    "details": [
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "u": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c3",
+      "real_c1",
+      "real_c2",
+      "real_c1"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "v": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c2",
+      "real_c2*",
+      "real_c2*",
+      "real_c2*",
+      "real_c2*"
+    ],
+    "details": [
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "w": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "x": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c2",
+      "real_c2",
+      "real_c3",
+      "real_c2*",
+      "real_c2*"
+    ],
+    "details": [
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "y": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c3*",
+      "real_c3*",
+      "real_c3*",
+      "real_c3*"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "z": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "braceleft": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "bar": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "braceright": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "asciitilde": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "Eth": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c2",
+      "real_c2",
+      "real_c3*",
+      "real_c2*"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "dcroat": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c2",
+      "real_c3",
+      "real_c1",
+      "real_c2*",
+      "real_c3*"
+    ],
+    "details": [
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c1",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2*",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3*",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "degree": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "endash": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "emdash": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "quoteleft": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "quoteright": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "quotedblleft": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c3",
+      "real_c3",
+      "real_c3",
+      "real_c2",
+      "real_c2"
+    ],
+    "details": [
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "quotedblright": {
+    "real_count": 5,
+    "slot_sources": [
+      "real_c2",
+      "real_c3",
+      "real_c2",
+      "real_c3",
+      "real_c3"
+    ],
+    "details": [
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c2",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      },
+      {
+        "page": "c3",
+        "source": "real_personal_clean_page"
+      }
+    ]
+  },
+  "bullet": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "ellipsis": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  },
+  "dong": {
+    "real_count": 0,
+    "slot_sources": [
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe",
+      "canonical_recipe"
+    ],
+    "details": [
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      },
+      {
+        "page": "synthetic_calibrated",
+        "source": "personal_calibrated_vector_fallback"
+      }
+    ]
+  }
+}

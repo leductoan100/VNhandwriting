@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phần Mềm Soạn Thảo Chữ Viết Tay Cá Nhân (5 Dạng Chuẩn • Nét Liền • Chu Kỳ 8)</title>
+  <style id="dynamic-fonts">
+    @font-face {
+      font-family: 'VietTayDep';
+      src: url('/fonts/VietTayMau-Dep.ttf?v=2') format('truetype');
+    }
+    @font-face {
+      font-family: 'VietTayTrungBinh';
+      src: url('/fonts/VietTayMau-TrungBinh.ttf?v=2') format('truetype');
+    }
+    @font-face {
+      font-family: 'VietTayXau';
+      src: url('/fonts/VietTayMau-Xau.ttf?v=2') format('truetype');
+    }
+  </style>
+  <style>
+    :root {
+      --bg-app: #eef2f8;
+      --panel: #ffffff;
+      --border: #d8e0ec;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-app);
+      color: var(--text);
+    }
+    header.topbar {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+      flex-wrap: wrap;
+    }
+    .brand h1 {
+      font-size: 16.5px;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand span.sub {
+      font-size: 11.5px;
+      color: #94a3b8;
+      display: block;
+      margin-top: 2px;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: rgba(255,255,255,0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.16); }
+    .tab-btn.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #3b82f6;
+    }
+    .dl-links {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .dl-btn {
+      background: #10b981;
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .dl-btn:hover { opacity: 0.92; }
+
+    .tab-panel { display: none; padding: 14px 18px; }
+    .tab-panel.active { display: block; }
+
+    /* Word Processor 2-Column Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 1100px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .sidebar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+      position: sticky;
+      top: 66px;
+      max-height: calc(100vh - 82px);
+      overflow-y: auto;
+      box-shadow: 0 4px 16px rgba(15,23,42,0.05);
+    }
+    .acc-group {
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #fafcff;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #1e3a8a;
+      margin: 0 0 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    textarea#editor-input {
+      width: 100%;
+      height: 138px;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.48;
+      resize: vertical;
+      background: #fff;
+    }
+    textarea#editor-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+
+    /* Word Processor Mini Toolbar */
+    .wp-toolbar {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin: 7px 0;
+      align-items: center;
+    }
+    .tool-btn {
+      padding: 5px 9px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .tool-btn:hover { background: #f1f5f9; }
+    .tool-btn.active {
+      background: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+
+    .tier-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .tier-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 5px;
+      text-align: center;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+    }
+    .tier-card strong { display: block; font-size: 12.5px; }
+    .tier-card small { font-size: 10.5px; color: var(--muted); }
+    .tier-card.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1e40af;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 10px;
+    }
+    .control-row {
+      margin-bottom: 7px;
+    }
+    .control-row:last-child { margin-bottom: 2px; }
+    .control-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: #334155;
+      margin-bottom: 2px;
+    }
+    .control-row label strong {
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+    .control-row input[type="range"] {
+      width: 100%;
+      height: 5px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 2px 0;
+    }
+    select.form-select, input.form-input {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      font-size: 12.5px;
+      background: #fff;
+    }
+
+    .ink-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2.5px solid transparent;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+    }
+    .swatch.active {
+      border-color: #3b82f6;
+      transform: scale(1.12);
+    }
+    input[type="color"].color-picker {
+      width: 30px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      cursor: pointer;
+      background: none;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      width: 100%;
+      padding: 9px 12px;
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #115e59; }
+
+    /* Stage & Canvas Pages */
+    .stage-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .doc-statusbar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 16px;
+      font-size: 12.5px;
+      color: #334155;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+      flex-wrap: wrap;
+    }
+    .paper-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding-bottom: 42px;
+      width: 100%;
+    }
+    .page-card {
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+      border-radius: 3px;
+      position: relative;
+      max-width: 100%;
+    }
+    .page-card canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Tab 2: 5-Variant Inspector */
+    .glyph-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .glyph-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .glyph-card .g-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .glyph-card canvas.g-canvas {
+      width: 100%;
+      height: 68px;
+      background: #f8fafc;
+      border-radius: 7px;
+      border: 1px solid #eef2f7;
+    }
+    .badge {
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .badge-real { background: #dcfce7; color: #166534; }
+    .badge-custom { background: #dbeafe; color: #1e40af; }
+    .badge-synth { background: #fef3c7; color: #92400e; }
+
+    /* Tab 3: Studio */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 20px;
+      align-items: start;
+    }
+    .crop-stage-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .canvas-scroll {
+      max-height: 680px;
+      overflow: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #e2e8f0;
+    }
+    canvas#photo-canvas { cursor: crosshair; display: block; }
+    canvas#draw-pad {
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background: #fff;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .preview-box {
+      height: 115px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0;
+    }
+    .preview-box img {
+      max-height: 100px;
+      max-width: 90%;
+      object-fit: contain;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-size: 13px;
+      display: none;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.24);
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #fff !important; }
+      header.topbar, .sidebar, .doc-statusbar, #tab-glyphs, #tab-studio, .toast { display: none !important; }
+      #tab-writer { display: block !important; padding: 0 !important; }
+      .workspace, .stage-wrapper { display: block !important; }
+      .paper-stage { gap: 0 !important; padding: 0 !important; }
+      .page-card {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        page-break-after: always;
+      }
+      .page-card:last-child { page-break-after: auto; }
+      .page-card canvas {
+        width: 100% !important;
+        height: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>Phần Mềm Soạn Thảo Chữ Viết Tay Cá Nhân (Chuẩn 5 Dạng • Nối Nét Tự Nhiên)</h1>
+      <span class="sub">5 dạng thật mỗi ký tự • Ngẫu nhiên đảm bảo đủ 5 dạng / chu kỳ 8 lần gõ • Điều chỉnh độ dày &amp; độ đồng nhất nét</span>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('writer', this)">1. Soạn Thảo &amp; Căn Chỉnh Trang Giấy</button>
+      <button class="tab-btn" onclick="switchTab('glyphs', this)">2. Kiểm Tra 5 Dạng / Ký Tự</button>
+      <button class="tab-btn" onclick="switchTab('studio', this)">3. Cắt / Thêm Chữ Của Tôi</button>
+    </div>
+
+    <div class="dl-links">
+      <a class="dl-btn" href="/fonts/VietTayMau-Dep.ttf" download>Tải Font Đẹp (.TTF)</a>
+      <a class="dl-btn" style="background:#0284c7" href="/fonts/VietTayMau-TrungBinh.ttf" download>Font TB (.TTF)</a>
+      <a class="dl-btn" style="background:#7c3aed" href="/fonts/VietTayMau-Xau.ttf" download>Font Xấu (.TTF)</a>
+    </div>
+  </header>
+
+  <!-- ==================== TAB 1: FULL HANDWRITING WORD PROCESSOR ==================== -->
+  <section id="tab-writer" class="tab-panel active">
+    <div class="workspace">
+      <aside class="sidebar">
+
+        <!-- GROUP 1: TEXT & WORD PROCESSOR BASICS -->
+        <div class="acc-group">
+          <div class="section-title">
+            <span>1. Soạn thảo &amp; Định dạng văn bản</span>
+            <button class="tool-btn" style="padding:2px 8px;font-size:11px;" onclick="randomizeCycleSeed()" title="Đảo ngẫu nhiên thứ tự 5 kiểu chữ trong chu kỳ 8 lần gõ">🎲 Đảo ngẫu nhiên chu kỳ</button>
+          </div>
+          <textarea id="editor-input" oninput="scheduleRender()">Nghị quyết số 24-NQ/TW của Bộ Chính trị là sự kế thừa, phát triển tư tưởng Hồ Chí Minh và các quy định của Đảng về trách nhiệm nêu gương, về khuyến khích và bảo vệ cán bộ năng động, sáng tạo vì lợi ích chung, phù hợp với yêu cầu của kỷ nguyên phát triển mới.
+1. Quan điểm chỉ đạo và mục tiêu xuyên suốt:
+Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh thần đổi mới, dám nghĩ, dám làm, dám chịu trách nhiệm không chỉ là phẩm chất cá nhân, mà là nguyên tắc phương thức lãnh đạo của Đảng, là chuẩn mực chính trị - pháp lý bắt buộc đối với đội ngũ cán bộ, đảng viên trong kỷ nguyên mới.
+2. Mục tiêu cốt lõi là xây dựng đội ngũ cán bộ, đảng viên có bản lĩnh chính trị vững vàng, đạo đức trong sáng, tư duy đột phá, năng lực hành động thực tiễn sắc bén, lấy hiệu quả và sự hài lòng, hạnh phúc của Nhân dân làm thước đo cao nhất.</textarea>
+
+          <div class="wp-toolbar">
+            <button class="tool-btn active" id="align-left" onclick="setTextAlign('left')">Căn Trái</button>
+            <button class="tool-btn" id="align-center" onclick="setTextAlign('center')">Căn Giữa</button>
+            <button class="tool-btn" id="align-right" onclick="setTextAlign('right')">Căn Phải</button>
+            <button class="tool-btn" id="align-justify" onclick="setTextAlign('justify')">Đều 2 Bên</button>
+          </div>
+
+          <div class="grid-2col">
+            <div class="control-row">
+              <label><span>Cỡ chữ</span> <strong id="lbl-fontsize">25px</strong></label>
+              <input type="range" id="rng-fontsize" min="14" max="54" step="0.5" value="25" oninput="syncAndRender()" />
+            </div>
+            <div class="control-row">
+              <label><span>Thụt đầu đoạn</span> <strong id="lbl-indent">28px</strong></label>
+              <input type="range" id="rng-indent" min="0" max="90" step="2" value="28" oninput="syncAndRender()" />
+            </div>
+            <div class="control-row">
+              <label><span>Giãn cách chữ</span> <strong id="lbl-charspace">0.0px</strong></label>
+              <input type="range" id="rng-charspace" min="-5" max="16" step="0.2" value="0.0" oninput="syncAndRender()" />
+            </div>
+            <div class="control-row">
+              <label><span>Giãn cách từ</span> <strong id="lbl-wordspace">8.5px</strong></label>
+              <input type="range" id="rng-wordspace" min="3" max="32" step="0.5" value="8.5" oninput="syncAndRender()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- GROUP 2: STROKE THICKNESS, UNIFORMITY, SLANT & INK DARKNESS -->
+        <div class="acc-group">
+          <div class="section-title"><span>2. Nét bút, Độ nghiêng, Đậm nhạt &amp; Nối chữ</span></div>
+
+          <div class="control-row">
+            <label><span>Độ dày nét bút</span> <strong id="lbl-weight">0% (Chuẩn gốc)</strong></label>
+            <input type="range" id="rng-weight" min="-45" max="85" step="1" value="0" oninput="syncAndRender()" />
+          </div>
+
+          <div class="control-row">
+            <label><span>Độ đồng nhất nét dày / mỏng</span> <strong id="lbl-uniformity">35% (Tự nhiên gốc)</strong></label>
+            <input type="range" id="rng-uniformity" min="0" max="100" step="1" value="35" oninput="syncAndRender()" />
+          </div>
+
+          <div class="grid-2col">
+            <div class="control-row">
+              <label><span>Độ nghiêng chữ</span> <strong id="lbl-slant">0.0°</strong></label>
+              <input type="range" id="rng-slant" min="-16" max="24" step="0.5" value="0.0" oninput="syncAndRender()" />
+            </div>
+            <div class="control-row">
+              <label><span>Đậm nhạt mực</span> <strong id="lbl-darkness">92%</strong></label>
+              <input type="range" id="rng-darkness" min="25" max="100" step="1" value="92" oninput="syncAndRender()" />
+            </div>
+          </div>
+
+          <div class="control-row">
+            <label><span>Mức độ nối liền nét giữa các ký tự</span> <strong id="lbl-connect">100%</strong></label>
+            <input type="range" id="rng-connect" min="0" max="100" step="2" value="100" oninput="syncAndRender()" />
+          </div>
+
+          <div class="control-row">
+            <label><span>Màu mực bút bi / bút nước</span></label>
+            <div class="ink-row">
+              <div class="swatch active" style="background:#1c3575" title="Xanh bút bi chuẩn (như ảnh gốc)" onclick="setInk('#1c3575', this)"></div>
+              <div class="swatch" style="background:#1d4ed8" title="Xanh bút bi tươi" onclick="setInk('#1d4ed8', this)"></div>
+              <div class="swatch" style="background:#1e2430" title="Đen mực nước" onclick="setInk('#1e2430', this)"></div>
+              <div class="swatch" style="background:#43207a" title="Tím hồng hà" onclick="setInk('#43207a', this)"></div>
+              <input type="color" id="inp-ink-color" class="color-picker" value="#1c3575" oninput="setCustomInk(this.value)" title="Chọn màu mực bất kỳ" />
+            </div>
+          </div>
+        </div>
+
+        <!-- GROUP 3: 3 NEATNESS TIERS (ĐẸP / TRUNG BÌNH / XẤU) -->
+        <div class="acc-group">
+          <div class="section-title"><span>3. Mức độ Đẹp / Trung bình / Xấu</span></div>
+          <div class="tier-group">
+            <div class="tier-card active" id="card-dep" onclick="selectTier('dep')">
+              <strong>Mức Đẹp</strong>
+              <small>Sai số cách 7–10%</small>
+            </div>
+            <div class="tier-card" id="card-trungbinh" onclick="selectTier('trungbinh')">
+              <strong>Trung bình</strong>
+              <small>Cách chữ 15–22%</small>
+            </div>
+            <div class="tier-card" id="card-xau" onclick="selectTier('xau')">
+              <strong>Mức Xấu</strong>
+              <small>Lệch &amp; nghiêng rõ</small>
+            </div>
+          </div>
+
+          <div class="grid-2col">
+            <div class="control-row">
+              <label><span>Sai số cách chữ</span> <strong id="lbl-spacing">8.5%</strong></label>
+              <input type="range" id="rng-spacing" min="0" max="48" step="0.5" value="8.5" oninput="syncAndRender()" />
+            </div>
+            <div class="control-row">
+              <label><span>Lệch lên/xuống dòng</span> <strong id="lbl-bounce">2.6%</strong></label>
+              <input type="range" id="rng-bounce" min="0" max="24" step="0.3" value="2.6" oninput="syncAndRender()" />
+            </div>
+            <div class="control-row">
+              <label><span>Nghiêng ngả ngẫu nhiên</span> <strong id="lbl-tilt">±1.8°</strong></label>
+              <input type="range" id="rng-tilt" min="0" max="16" step="0.3" value="1.8" oninput="syncAndRender()" />
+            </div>
+            <div class="control-row">
+              <label><span>Sai số to/nhỏ chữ</span> <strong id="lbl-scale">3.2%</strong></label>
+              <input type="range" id="rng-scale" min="0" max="22" step="0.4" value="3.2" oninput="syncAndRender()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- GROUP 4: PAPER UPLOAD, LINE SPACING & 4 MARGINS -->
+        <div class="acc-group">
+          <div class="section-title"><span>4. Giấy nền (Upload) • Giãn dòng • Căn lề</span></div>
+          <div class="control-row">
+            <label><span>Loại giấy nền &amp; Khổ giấy</span></label>
+            <div class="grid-2col">
+              <select id="sel-paper" class="form-select" onchange="onPaperChange()">
+                <option value="cham_chuan">Giấy kẻ chấm (Chuẩn như ảnh gốc)</option>
+                <option value="sotay">Sổ tay công tác (Châm ngôn + Date)</option>
+                <option value="kengang">Vở kẻ ngang (có lề đỏ)</option>
+                <option value="oly">Vở 4 ô ly truyền thống</option>
+                <option value="trang">Giấy trắng trơn A4</option>
+                <option value="upload">Ảnh giấy nền tải lên (Upload)</option>
+              </select>
+              <select id="sel-pagesize" class="form-select" onchange="syncAndRender()">
+                <option value="a4">Khổ A4 (794×1123)</option>
+                <option value="b5">Khổ B5 (665×945)</option>
+                <option value="bg_ratio">Theo tỷ lệ ảnh nền</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:6px;margin-bottom:8px;">
+            <label class="dl-btn" style="background:#2563eb;flex:1;justify-content:center;">
+              📄 Tải ảnh giấy nền lên (Upload)
+              <input type="file" id="inp-bg-upload" accept="image/*" style="display:none" onchange="handleBgPaperUpload(event)" />
+            </label>
+            <button class="tool-btn" onclick="clearUploadedPaper()" title="Bỏ ảnh giấy tải lên">Xóa nền</button>
+          </div>
+
+          <div id="sotay-extra" style="display:none;margin-bottom:8px;">
+            <div class="control-row">
+              <label><span>Châm ngôn đầu sổ</span></label>
+              <input type="text" id="inp-quote" class="form-input" value="“Cán bộ là gốc của mọi công việc” - (Chủ tịch Hồ Chí Minh)" oninput="scheduleRender()" />
+            </div>
+            <div class="grid-2col">
+              <div>
+                <label style="font-size:11.5px;">Ngày tháng (Date)</label>
+                <input type="text" id="inp-date" class="form-input" value="11 / 11 / 2026" oninput="scheduleRender()" />
+              </div>
+              <div>
+                <label style="font-size:11.5px;">Số trang bắt đầu</label>
+                <input type="number" id="inp-pagenum" class="form-input" value="60" oninput="scheduleRender()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2col">
+            <div class="control-row">
+              <label><span>Giãn dòng</span> <strong id="lbl-lineheight">32.0px</strong></label>
+              <input type="range" id="rng-lineheight" min="18" max="72" step="0.5" value="32.0" oninput="syncAndRender()" />
+            </div>
+            <div class="control-row">
+              <label><span>Khớp vị trí dòng đầu</span> <strong id="lbl-lineoffset">0px</strong></label>
+              <input type="range" id="rng-lineoffset" min="-35" max="90" step="1" value="0" oninput="syncAndRender()" />
+            </div>
+            <div class="control-row">
+              <label><span>Căn lề Trên</span> <strong id="lbl-mtop">68px</strong></label>
+              <input type="range" id="rng-mtop" min="12" max="220" step="2" value="68" oninput="syncAndRender()" />
+            </div>
+            <div class="control-row">
+              <label><span>Căn lề Dưới</span> <strong id="lbl-mbot">64px</strong></label>
+              <input type="range" id="rng-mbot" min="12" max="220" step="2" value="64" oninput="syncAndRender()" />
+            </div>
+            <div class="control-row">
+              <label><span>Căn lề Trái</span> <strong id="lbl-mleft">72px</strong></label>
+              <input type="range" id="rng-mleft" min="12" max="220" step="2" value="72" oninput="syncAndRender()" />
+            </div>
+            <div class="control-row">
+              <label><span>Căn lề Phải</span> <strong id="lbl-mright">56px</strong></label>
+              <input type="range" id="rng-mright" min="12" max="220" step="2" value="56" oninput="syncAndRender()" />
+            </div>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="chk-show-margins" onchange="scheduleRender()" />
+            <span>Hiện khung căn lề &amp; vạch dòng (tự ẩn khi In / Xuất ảnh)</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="chk-debug-cycle" onchange="scheduleRender()" />
+            <span>Tô màu kiểm chứng <strong>5 Dạng (1..5) / Chu kỳ 8 lần gõ</strong></span>
+          </label>
+        </div>
+
+        <div class="action-grid">
+          <button class="btn-primary" onclick="printCleanDocument()">🖨️ In / Xuất PDF (A4)</button>
+          <button class="btn-secondary" onclick="exportHighResPNG()">🖼️ Tải Ảnh PNG (300 DPI)</button>
+        </div>
+      </aside>
+
+      <main class="stage-wrapper">
+        <div class="doc-statusbar">
+          <span id="stat-pages"><strong>Trang:</strong> 1</span>
+          <span id="stat-words"><strong>Số từ:</strong> 0</span>
+          <span id="stat-chars"><strong>Số ký tự:</strong> 0</span>
+          <span style="color:#1d4ed8;font-weight:600;" id="stat-atlas">Đang tải bộ vector 5 biến thể...</span>
+        </div>
+        <div class="paper-stage" id="paper-stage"></div>
+      </main>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: 5-VARIANT GLYPH INSPECTOR ==================== -->
+  <section id="tab-glyphs" class="tab-panel">
+    <div style="background:#fff;padding:15px 20px;border-radius:12px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h2 style="margin:0 0 4px 0;font-size:16.5px;">Bảng Kiểm Tra 5 Dạng Chữ Viết Tay Thật Của Từng Ký Tự (Dạng 1 → Dạng 5)</h2>
+        <div style="font-size:12.5px;color:var(--muted);">Mỗi ký tự có 5 hình dáng riêng biệt trích xuất &amp; hiệu chỉnh từ bản viết tay chuẩn; trong mỗi chu kỳ 8 lần gõ ký tự đó luôn đảm bảo xuất hiện đủ cả 5 dạng.</div>
+      </div>
+      <div id="prov-summary" style="font-size:13px;font-weight:600;color:#1e40af;"></div>
+    </div>
+    <div class="glyph-grid" id="glyph-inspector-grid"></div>
+  </section>
+
+  <!-- ==================== TAB 3: CUSTOM HANDWRITING CROPPER STUDIO ==================== -->
+  <section id="tab-studio" class="tab-panel">
+    <div class="studio-grid">
+      <div class="crop-stage-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;font-size:16px;">Cắt / Bổ sung chữ từ ảnh chụp của bạn (5 Vị trí biến thể)</h3>
+            <small style="color:var(--muted);">Kéo chuột khoanh 1 chữ cái hoặc dấu trên ảnh để thay thế vào Dạng 1..5 của bộ chữ.</small>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="sel-sample-img" class="form-select" style="width:auto;" onchange="loadBuiltinSample(this.value)">
+              <option value="/canonical_pages/c1.jpg">Ảnh chuẩn 1 (Nghị quyết 24 - Trang 1)</option>
+              <option value="/canonical_pages/c2.jpg">Ảnh chuẩn 2 (Một là, Hai là, Ba là)</option>
+              <option value="/canonical_pages/c3.jpg">Ảnh chuẩn 3 (Đất nước ta đang bước vào...)</option>
+              <option value="/canonical_pages/ref_alphabet.jpg">Bảng chữ cái viết tay mẫu</option>
+            </select>
+            <label class="dl-btn" style="background:#2563eb;margin:0;">
+              Tải ảnh chữ khác lên
+              <input type="file" accept="image/*" style="display:none" onchange="uploadUserPhoto(event)" />
+            </label>
+          </div>
+        </div>
+
+        <div class="canvas-scroll">
+          <canvas id="photo-canvas" width="768" height="1024"></canvas>
+        </div>
+      </div>
+
+      <aside class="sidebar" style="position:static;max-height:none;">
+        <div class="section-title"><span>1. Chọn Ký Tự &amp; Dạng (1..5)</span></div>
+        <div class="control-row">
+          <label><span>Ký tự muốn thêm / thay thế</span></label>
+          <select id="sel-target-glyph" class="form-select"></select>
+        </div>
+        <div class="control-row">
+          <label><span>Vị trí trong 5 dạng của ký tự</span></label>
+          <select id="sel-target-slot" class="form-select">
+            <option value="0">Dạng 1 (Biến thể 1)</option>
+            <option value="1">Dạng 2 (Biến thể 2)</option>
+            <option value="2">Dạng 3 (Biến thể 3)</option>
+            <option value="3">Dạng 4 (Biến thể 4)</option>
+            <option value="4">Dạng 5 (Biến thể 5)</option>
+            <option value="all">Áp mẫu này biến thiên cho cả 5 Dạng (1..5)</option>
+          </select>
+        </div>
+
+        <div class="section-title" style="margin-top:14px;"><span>2. Tinh Chỉnh Tách Nét Mực</span></div>
+        <label class="check-row">
+          <input type="checkbox" id="chk-rm-lines" checked onchange="refreshCropPreview()" />
+          <span>Tự động lọc dòng kẻ (bảo toàn chân chữ)</span>
+        </label>
+        <div class="control-row">
+          <label><span>Độ nhạy bắt nét mực</span> <strong id="lbl-thresh">13</strong></label>
+          <input type="range" id="rng-thresh" min="5" max="28" value="13" oninput="document.getElementById('lbl-thresh').textContent=this.value;refreshCropPreview();" />
+        </div>
+
+        <div class="preview-box" id="crop-preview-box">
+          <span style="font-size:12px;color:#94a3b8;">Khoanh 1 chữ trên ảnh hoặc vẽ bên dưới</span>
+        </div>
+
+        <button class="btn-primary" onclick="saveCurrentCropToFont()">Lưu Ký Tự &amp; Cập Nhật Bộ Font 5 Dạng</button>
+
+        <div class="section-title" style="margin-top:16px;"><span>Hoặc vẽ trực tiếp bằng chuột / bút cảm ứng</span></div>
+        <div style="text-align:center;">
+          <canvas id="draw-pad" width="240" height="190"></canvas>
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <button class="tool-btn" style="flex:1;" onclick="clearDrawPad()">Xóa bảng</button>
+            <button class="tool-btn" style="background:#059669;color:#fff;border-color:#059669;flex:2;" onclick="useDrawPadAsCrop()">Dùng chữ vừa vẽ</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ==================== GLOBAL STATE ====================
+    let glyphAtlas = null;
+    let provenanceData = {};
+    let currentTier = 'dep';
+    let textAlignMode = 'left';
+    let currentInkHex = '#1c3575';
+    let cycleRandomSeed = 20261111;
+    let uploadedPaperImg = null;
+    let renderRAF = null;
+    let lastCropDataUrl = null;
+
+    // Cache of Path2D per (cp, vIdx, weightStep, unifStep) for <1ms 60fps canvas rendering
+    const pathCache = new Map();
+
+    const TIER_PRESETS = {
+      dep:       { spacing: 8.5,  bounce: 2.6,  tilt: 1.8,  scale: 3.2 },
+      trungbinh: { spacing: 18.5, bounce: 6.5,  tilt: 5.2,  scale: 7.5 },
+      xau:       { spacing: 34.0, bounce: 14.5, tilt: 11.2, scale: 15.0 }
+    };
+
+    const DEBUG_COLORS = ['#1d4ed8', '#059669', '#d97706', '#dc2626', '#7c3aed'];
+
+    // Fast deterministic 32-bit PRNG (Mulberry32)
+    function mulberry32(a) {
+      return function() {
+        let t = a += 0x6D2B79F5;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function hashRandSigned(seed) {
+      let t = (seed + 0x6D2B79F5) | 0;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return (((t ^ (t >>> 14)) >>> 0) / 2147483648.0) - 1.0; // [-1, 1]
+    }
+
+    // Exact Per-Character 8-Typing Guaranteed Shuffled Bag:
+    // Every 8 occurrences of a specific character `cp` is 100% guaranteed to contain all 5 forms (0..4) >= 1 time!
+    const bag8Cache = new Map();
+    function getChar8BagVariant(cp, occIndex) {
+      const cycleIdx = Math.floor(occIndex / 8);
+      const pos = occIndex % 8;
+      const key = `${cycleRandomSeed}_${cp}_${cycleIdx}`;
+      let bag = bag8Cache.get(key);
+      if (!bag) {
+        const rng = mulberry32((cycleRandomSeed ^ Math.imul(cp, 2654435761) ^ Math.imul(cycleIdx + 1, 2246822519)) >>> 0);
+        // Pick 3 distinct extra forms out of 0..4 so max count per form in 8-cycle is 2
+        const pool = [0, 1, 2, 3, 4];
+        for (let i = 4; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        }
+        const base = [0, 1, 2, 3, 4, pool[0], pool[1], pool[2]];
+        let best = base.slice();
+        let bestAdj = 99;
+        for (let attempt = 0; attempt < 24; attempt++) {
+          const cand = base.slice();
+          for (let i = 7; i > 0; i--) {
+            const j = Math.floor(rng() * (i + 1));
+            const tmp = cand[i]; cand[i] = cand[j]; cand[j] = tmp;
+          }
+          let adj = 0;
+          for (let i = 0; i < 7; i++) if (cand[i] === cand[i + 1]) adj++;
+          if (cycleIdx > 0) {
+            const prevBag = bag8Cache.get(`${cycleRandomSeed}_${cp}_${cycleIdx - 1}`);
+            if (prevBag && prevBag[7] === cand[0]) adj += 2;
+          }
+          if (adj === 0) { best = cand; break; }
+          if (adj < bestAdj) { bestAdj = adj; best = cand; }
+        }
+        bag = best;
+        if (bag8Cache.size > 6000) bag8Cache.clear();
+        bag8Cache.set(key, bag);
+      }
+      return bag[pos];
+    }
+
+    function randomizeCycleSeed() {
+      cycleRandomSeed = (Math.random() * 0x7FFFFFFF) | 1;
+      bag8Cache.clear();
+      scheduleRender();
+      showToast('Đã đảo ngẫu nhiên chu kỳ 8 lần gõ cho toàn bộ ký tự!');
+    }
+
+    function hexToRgb(hex) {
+      const h = hex.replace('#', '');
+      const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3400);
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (name === 'glyphs') buildGlyphInspector();
+    }
+
+    // ==================== BUILD VECTOR PATH2D WITH DUAL-FORM, THICKNESS & UNIFORMITY (v4) ====================
+    function resolveContextualContours(vObj, formKey) {
+      if (!vObj) return null;
+      if (!formKey || formKey === 'i' || !vObj.cf) return vObj.c;
+      let resolvedKey = formKey;
+      if (vObj.fm) {
+        if (formKey === 't') resolvedKey = vObj.fm[0];
+        else if (formKey === 'm') resolvedKey = vObj.fm[1];
+        else if (formKey === 'mt') resolvedKey = vObj.fm[2];
+      }
+      if (resolvedKey === 'i') return vObj.c;
+      return vObj.cf[resolvedKey] || vObj.c;
+    }
+
+    function getGlyphPath2D(cpStr, vIdx, weightPct, uniformityPct, formKey = 'i') {
+      const gEntry = glyphAtlas.glyphs[cpStr];
+      if (!gEntry) return null;
+      const vObj = gEntry.v[vIdx % gEntry.v.length];
+      const contours = resolveContextualContours(vObj, formKey);
+      if (!vObj || !contours || contours.length === 0) return null;
+
+      const wStep = Math.round(weightPct);
+      const uStep = Math.round(uniformityPct);
+      const cKey = `${cpStr}_${vIdx}_${formKey}_${wStep}_${uStep}`;
+      let cached = pathCache.get(cKey);
+      if (cached) return cached;
+
+      // Convert weightPct (-45..+85) -> UPM boundary offset (-7.5 .. +14.5 UPM)
+      const weightUpm = weightPct * 0.165;
+      const uDelta = (uniformityPct - 35.0) / 65.0; // [-0.538 .. +1.0]
+      const rMed = (vObj.mr || 165) * 0.1;
+
+      const p2d = new Path2D();
+      for (const cnt of contours) {
+        const pts = cnt.p;
+        const nPts = (pts.length / 5) | 0;
+        if (nPts < 4) continue;
+        const isHole = cnt.h === 1;
+        const holeCap = cnt.hc || 999;
+
+        const xs = new Float32Array(nPts);
+        const ys = new Float32Array(nPts);
+
+        for (let k = 0; k < nPts; k++) {
+          const base = k * 5;
+          const x = pts[base];
+          const y = pts[base + 1];
+          const nx = pts[base + 2] * 0.01;
+          const ny = pts[base + 3] * 0.01;
+          const rLoc = pts[base + 4] * 0.1;
+
+          let dn = weightUpm + uDelta * 0.92 * (rMed - rLoc);
+          if (rLoc + dn < 6.2) dn = 6.2 - rLoc;
+          if (isHole && dn > holeCap) dn = holeCap;
+
+          xs[k] = x + dn * nx;
+          ys[k] = -(y + dn * ny); // Flip y-UP -> Canvas y-DOWN
+        }
+
+        const mx0 = 0.5 * (xs[nPts - 1] + xs[0]);
+        const my0 = 0.5 * (ys[nPts - 1] + ys[0]);
+        p2d.moveTo(mx0, my0);
+        for (let k = 0; k < nPts; k++) {
+          const kn = (k + 1) % nPts;
+          const mx = 0.5 * (xs[k] + xs[kn]);
+          const my = 0.5 * (ys[k] + ys[kn]);
+          p2d.quadraticCurveTo(xs[k], ys[k], mx, my);
+        }
+        p2d.closePath();
+      }
+
+      if (pathCache.size > 9000) pathCache.clear();
+      pathCache.set(cKey, p2d);
+      return p2d;
+    }
+
+    // ==================== V4 DUAL-FORM WORD LAYOUT ENGINE (EXACT PARITY WITH verify_method_c_v4_matrix.py) ====================
+    function computeWordLayoutV4(glyphs, upmToPx, s) {
+      const n = glyphs.length;
+      const pairConnects = new Array(Math.max(0, n - 1)).fill(false);
+      for (let i = 0; i < n - 1; i++) {
+        const A = glyphs[i], B = glyphs[i + 1];
+        if (!A.gEntry || !B.gEntry) continue;
+        const vA = A.gEntry.v[A.vIdx % A.gEntry.v.length];
+        if (A.gEntry.cr === 1 && B.gEntry.cl === 1 && vA && vA.xk !== 'n') {
+          if (s.connectPct >= 99 || A.connRoll < s.connectPct / 100.0) {
+            pairConnects[i] = true;
+          }
+        }
+      }
+
+      const charSpaceUpm = s.charSpace / Math.max(0.001, upmToPx);
+      const spJitFrac = s.spacingJitPct / 100.0;
+      const xOriginUpm = new Array(n).fill(0);
+      const formKeys = new Array(n).fill('i');
+      let maxRightUpm = 0;
+
+      for (let i = 0; i < n; i++) {
+        const G = glyphs[i];
+        const vObj = G.gEntry ? G.gEntry.v[G.vIdx % G.gEntry.v.length] : null;
+        const connL = (i > 0) && pairConnects[i - 1];
+        const connR = (i < n - 1) && pairConnects[i];
+        formKeys[i] = (connL && connR) ? 'mt' : (connL ? 'm' : (connR ? 't' : 'i'));
+
+        const c0 = (vObj && vObj.c0 !== undefined) ? vObj.c0 : 14;
+        const c1 = (vObj && vObj.c1 !== undefined) ? vObj.c1 : ((G.gEntry ? G.gEntry.adv[G.vIdx % 5] : 240) - 18);
+        const xi = (vObj && vObj.xi !== undefined) ? vObj.xi : c0;
+        const yi = (vObj && vObj.yi !== undefined) ? vObj.yi : 140;
+        const ek = (vObj && vObj.ek) ? vObj.ek : 'o';
+        const bn = (vObj && vObj.bn) ? vObj.bn : '';
+
+        if (i === 0) {
+          xOriginUpm[0] = -c0 + 10;
+        } else {
+          const prevG = glyphs[i - 1];
+          const prevV = prevG.gEntry ? prevG.gEntry.v[prevG.vIdx % prevG.gEntry.v.length] : null;
+          const prevOff = xOriginUpm[i - 1];
+          const prevC1 = prevOff + ((prevV && prevV.c1 !== undefined) ? prevV.c1 : ((prevG.gEntry ? prevG.gEntry.adv[prevG.vIdx % 5] : 240) - 18));
+          const prevXo = prevOff + ((prevV && prevV.xo !== undefined) ? prevV.xo : prevC1);
+          const prevYo = (prevV && prevV.yo !== undefined) ? prevV.yo : 130;
+          const prevXk = (prevV && prevV.xk) ? prevV.xk : 'n';
+          const prevBn = (prevV && prevV.bn) ? prevV.bn : '';
+
+          let dxShift = 0;
+          if (!connL) {
+            let gap = 22;
+            if (prevBn === 'q' && bn === 'u') gap = 10;
+            else if (prevG.gEntry && prevG.gEntry.cl === 1 && prevXk === 'n') gap = 14;
+            else if (prevG.gEntry && prevG.gEntry.cl === 0 && G.gEntry && G.gEntry.cl === 1) gap = 16; // Capital -> lowercase
+            dxShift = (prevC1 + gap) - c0;
+          } else if (ek === 'r') {
+            let spanTarget = 48, minCoreGap = 28;
+            if (prevXk === 'h') { spanTarget = 44; minCoreGap = 26; }
+            else if (prevXk === 'd') { spanTarget = 34; minCoreGap = 20; }
+            else if (prevBn === 'x') { spanTarget = 42; minCoreGap = 18; }
+            else if (prevBn === 'dcroat') { spanTarget = 54; minCoreGap = 36; }
+            const targetXi = (prevXk === 'h' && vObj && vObj.xih !== undefined) ? vObj.xih : xi;
+            dxShift = Math.max((prevXo + spanTarget) - targetXi, (prevC1 + minCoreGap) - c0);
+          } else {
+            const dyRise = Math.max(20, yi - prevYo);
+            let spanTarget = 58, minCoreGap = 34;
+            if (prevXk === 'h') {
+              if (ek === 'm') { spanTarget = 64; minCoreGap = 38; }
+              else if (ek === 'e') { spanTarget = 54; minCoreGap = 34; }
+              else { spanTarget = 60; minCoreGap = 38; }
+            } else if (prevXk === 'd') {
+              spanTarget = 44; minCoreGap = 22;
+            } else {
+              spanTarget = Math.max(52, Math.min(84, 0.36 * dyRise + 22));
+              minCoreGap = (prevBn === 'dcroat') ? 44 : ((prevBn === 'c' || prevBn === 'e') ? 38 : 34);
+            }
+            dxShift = Math.max((prevXo + spanTarget) - xi, (prevC1 + minCoreGap) - c0);
+          }
+
+          // Smooth human spacing variance (clamped slightly tighter on connected pairs so cursive never looks stretched!)
+          const jitUpm = G.spaceJitterUnit * Math.max(180, (c1 - c0 + 80)) * spJitFrac * (connL ? 0.42 : 0.78);
+          xOriginUpm[i] = dxShift + charSpaceUpm + jitUpm;
+        }
+        maxRightUpm = Math.max(maxRightUpm, xOriginUpm[i] + c1);
+      }
+
+      return {
+        pairConnects,
+        formKeys,
+        xOriginUpm,
+        widthPx: Math.max(6, (maxRightUpm + 18) * upmToPx),
+      };
+    }
+
+    // ==================== CONTROLS & PRESETS ====================
+    function setTextAlign(mode) {
+      textAlignMode = mode;
+      ['left', 'center', 'right', 'justify'].forEach(m => {
+        document.getElementById('align-' + m).classList.toggle('active', m === mode);
+      });
+      scheduleRender();
+    }
+
+    function selectTier(tier) {
+      currentTier = tier;
+      document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('active'));
+      document.getElementById('card-' + tier).classList.add('active');
+      const p = TIER_PRESETS[tier];
+      document.getElementById('rng-spacing').value = p.spacing;
+      document.getElementById('rng-bounce').value = p.bounce;
+      document.getElementById('rng-tilt').value = p.tilt;
+      document.getElementById('rng-scale').value = p.scale;
+      syncAndRender();
+    }
+
+    function setInk(hex, el) {
+      currentInkHex = hex;
+      document.getElementById('inp-ink-color').value = hex;
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      if (el) el.classList.add('active');
+      scheduleRender();
+    }
+
+    function setCustomInk(hex) {
+      currentInkHex = hex;
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      scheduleRender();
+    }
+
+    function onPaperChange() {
+      const p = document.getElementById('sel-paper').value;
+      document.getElementById('sotay-extra').style.display = (p === 'sotay') ? 'block' : 'none';
+      if (p === 'sotay' && parseInt(document.getElementById('rng-mtop').value, 10) < 88) {
+        document.getElementById('rng-mtop').value = 96;
+      }
+      syncAndRender();
+    }
+
+    function handleBgPaperUpload(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          uploadedPaperImg = img;
+          document.getElementById('sel-paper').value = 'upload';
+          onPaperChange();
+          showToast('Đã tải ảnh giấy nền! Dùng thanh trượt Giãn dòng & Căn lề để khớp dòng kẻ.');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearUploadedPaper() {
+      uploadedPaperImg = null;
+      document.getElementById('inp-bg-upload').value = '';
+      if (document.getElementById('sel-paper').value === 'upload') {
+        document.getElementById('sel-paper').value = 'cham_chuan';
+      }
+      onPaperChange();
+    }
+
+    function readSettings() {
+      return {
+        fontSize: parseFloat(document.getElementById('rng-fontsize').value),
+        indent: parseFloat(document.getElementById('rng-indent').value),
+        charSpace: parseFloat(document.getElementById('rng-charspace').value),
+        wordSpace: parseFloat(document.getElementById('rng-wordspace').value),
+        weightPct: parseFloat(document.getElementById('rng-weight').value),
+        uniformityPct: parseFloat(document.getElementById('rng-uniformity').value),
+        slantDeg: parseFloat(document.getElementById('rng-slant').value),
+        darknessPct: parseFloat(document.getElementById('rng-darkness').value),
+        connectPct: parseFloat(document.getElementById('rng-connect').value),
+        spacingJitPct: parseFloat(document.getElementById('rng-spacing').value),
+        bouncePct: parseFloat(document.getElementById('rng-bounce').value),
+        tiltJitDeg: parseFloat(document.getElementById('rng-tilt').value),
+        scaleJitPct: parseFloat(document.getElementById('rng-scale').value),
+        paper: document.getElementById('sel-paper').value,
+        pageSize: document.getElementById('sel-pagesize').value,
+        lineHeight: parseFloat(document.getElementById('rng-lineheight').value),
+        lineOffset: parseFloat(document.getElementById('rng-lineoffset').value),
+        mTop: parseFloat(document.getElementById('rng-mtop').value),
+        mBot: parseFloat(document.getElementById('rng-mbot').value),
+        mLeft: parseFloat(document.getElementById('rng-mleft').value),
+        mRight: parseFloat(document.getElementById('rng-mright').value),
+        showMargins: document.getElementById('chk-show-margins').checked,
+        debugCycle: document.getElementById('chk-debug-cycle').checked,
+      };
+    }
+
+    function syncLabels(s) {
+      document.getElementById('lbl-fontsize').textContent = s.fontSize.toFixed(1) + 'px';
+      document.getElementById('lbl-indent').textContent = s.indent + 'px';
+      document.getElementById('lbl-charspace').textContent = (s.charSpace >= 0 ? '+' : '') + s.charSpace.toFixed(1) + 'px';
+      document.getElementById('lbl-wordspace').textContent = s.wordSpace.toFixed(1) + 'px';
+      document.getElementById('lbl-weight').textContent = (s.weightPct >= 0 ? '+' : '') + s.weightPct + '%';
+      document.getElementById('lbl-uniformity').textContent = s.uniformityPct + '%';
+      document.getElementById('lbl-slant').textContent = (s.slantDeg >= 0 ? '+' : '') + s.slantDeg.toFixed(1) + '°';
+      document.getElementById('lbl-darkness').textContent = s.darknessPct + '%';
+      document.getElementById('lbl-connect').textContent = s.connectPct + '%';
+      document.getElementById('lbl-spacing').textContent = s.spacingJitPct.toFixed(1) + '%';
+      document.getElementById('lbl-bounce').textContent = s.bouncePct.toFixed(1) + '%';
+      document.getElementById('lbl-tilt').textContent = '±' + s.tiltJitDeg.toFixed(1) + '°';
+      document.getElementById('lbl-scale').textContent = s.scaleJitPct.toFixed(1) + '%';
+      document.getElementById('lbl-lineheight').textContent = s.lineHeight.toFixed(1) + 'px';
+      document.getElementById('lbl-lineoffset').textContent = (s.lineOffset >= 0 ? '+' : '') + s.lineOffset + 'px';
+      document.getElementById('lbl-mtop').textContent = s.mTop + 'px';
+      document.getElementById('lbl-mbot').textContent = s.mBot + 'px';
+      document.getElementById('lbl-mleft').textContent = s.mLeft + 'px';
+      document.getElementById('lbl-mright').textContent = s.mRight + 'px';
+    }
+
+    function syncAndRender() {
+      syncLabels(readSettings());
+      scheduleRender();
+    }
+
+    function scheduleRender() {
+      if (renderRAF) cancelAnimationFrame(renderRAF);
+      renderRAF = requestAnimationFrame(() => {
+        renderRAF = null;
+        renderAllPages(window.devicePixelRatio || 2, false);
+      });
+    }
+
+    // ==================== PAGE BACKGROUND PAINTER ====================
+    function drawPageBackground(ctx, pageW, pageH, pageIdx, s, hideGuides) {
+      // Base paper color
+      if (s.paper === 'upload' && uploadedPaperImg) {
+        ctx.drawImage(uploadedPaperImg, 0, 0, pageW, pageH);
+      } else if (s.paper === 'cham_chuan' || s.paper === 'sotay') {
+        ctx.fillStyle = '#fbfaf5';
+        ctx.fillRect(0, 0, pageW, pageH);
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, pageW, pageH);
+      }
+
+      const firstBaselineY = s.mTop + s.lineOffset + s.lineHeight * 0.78;
+      const maxLineY = pageH - s.mBot + 4;
+
+      if (s.paper === 'sotay') {
+        const quote = document.getElementById('inp-quote').value || '';
+        const dateStr = document.getElementById('inp-date').value || '';
+        const pStart = parseInt(document.getElementById('inp-pagenum').value || '60', 10);
+        ctx.save();
+        ctx.fillStyle = '#475569';
+        ctx.font = 'italic 13px "Times New Roman", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(quote, pageW * 0.5, 36);
+        ctx.font = '12px "Times New Roman", serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Date: ' + dateStr, pageW - s.mRight, 56);
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(s.mLeft, 64);
+        ctx.lineTo(pageW - s.mRight, 64);
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.font = '12.5px "Times New Roman", serif';
+        ctx.fillText(String(pStart + pageIdx), pageW * 0.5, pageH - 22);
+        ctx.restore();
+      }
+
+      if (s.paper === 'cham_chuan' || s.paper === 'sotay') {
+        // Authentic dotted lines matching user's canonical pages c1..c3!
+        ctx.save();
+        ctx.fillStyle = '#5c6470';
+        for (let y = firstBaselineY; y <= maxLineY; y += s.lineHeight) {
+          for (let x = s.mLeft - 6; x <= pageW - s.mRight + 6; x += 5.2) {
+            ctx.beginPath();
+            ctx.arc(x, y + 1.0, 0.78, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      } else if (s.paper === 'kengang') {
+        ctx.save();
+        ctx.strokeStyle = '#bfdbfe';
+        ctx.lineWidth = 1.0;
+        for (let y = firstBaselineY; y <= maxLineY; y += s.lineHeight) {
+          ctx.beginPath();
+          ctx.moveTo(0, y + 1.0);
+          ctx.lineTo(pageW, y + 1.0);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.55)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(Math.max(18, s.mLeft - 14), 0);
+        ctx.lineTo(Math.max(18, s.mLeft - 14), pageH);
+        ctx.stroke();
+        ctx.restore();
+      } else if (s.paper === 'oly') {
+        ctx.save();
+        const subStep = s.lineHeight / 4.0;
+        // Vertical fine grid
+        ctx.strokeStyle = 'rgba(147, 197, 253, 0.36)';
+        ctx.lineWidth = 0.7;
+        for (let x = s.mLeft - 12; x <= pageW - s.mRight + 12; x += subStep) {
+          ctx.beginPath(); ctx.moveTo(x, s.mTop - 10); ctx.lineTo(x, maxLineY); ctx.stroke();
+        }
+        for (let y = firstBaselineY - 3 * subStep; y <= maxLineY; y += subStep) {
+          const isMajor = Math.abs(((y - firstBaselineY) / s.lineHeight) - Math.round((y - firstBaselineY) / s.lineHeight)) < 0.06;
+          ctx.strokeStyle = isMajor ? '#60a5fa' : 'rgba(147, 197, 253, 0.42)';
+          ctx.lineWidth = isMajor ? 1.2 : 0.7;
+          ctx.beginPath(); ctx.moveTo(s.mLeft - 12, y + 1.0); ctx.lineTo(pageW - s.mRight + 12, y + 1.0); ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(220, 38, 38, 0.55)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(Math.max(18, s.mLeft - 12), 0); ctx.lineTo(Math.max(18, s.mLeft - 12), pageH); ctx.stroke();
+        ctx.restore();
+      }
+
+      if (s.showMargins && !hideGuides) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(14, 165, 233, 0.55)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([5, 4]);
+        ctx.strokeRect(s.mLeft, s.mTop, pageW - s.mLeft - s.mRight, pageH - s.mTop - s.mBot);
+        ctx.strokeStyle = 'rgba(14, 165, 233, 0.25)';
+        for (let y = firstBaselineY; y <= maxLineY; y += s.lineHeight) {
+          ctx.beginPath(); ctx.moveTo(s.mLeft, y); ctx.lineTo(pageW - s.mRight, y); ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    // ==================== MAIN LAYOUT & CURSIVE VECTOR RENDERER ====================
+    function renderAllPages(dprScale = 2, hideGuides = false) {
+      const s = readSettings();
+      const text = document.getElementById('editor-input').value || '';
+
+      // Stats
+      const trimmed = text.trim();
+      const wordCnt = trimmed ? trimmed.split(/\s+/).length : 0;
+      document.getElementById('stat-words').innerHTML = `<strong>Số từ:</strong> ${wordCnt}`;
+      document.getElementById('stat-chars').innerHTML = `<strong>Số ký tự:</strong> ${Array.from(text).length}`;
+
+      if (!glyphAtlas) return [];
+
+      // Page logical dimensions (96 DPI CSS px)
+      let pageW = 794, pageH = 1123;
+      if (s.pageSize === 'b5') {
+        pageW = 665; pageH = 945;
+      } else if (s.pageSize === 'bg_ratio' && uploadedPaperImg) {
+        pageW = 794;
+        pageH = Math.round(794 * (uploadedPaperImg.height / Math.max(1, uploadedPaperImg.width)));
+      }
+
+      // Scale factor: 325 UPM x-height -> ~0.46 * fontSize px so 25px font feels natural on 32px line!
+      const upmToPx = (s.fontSize * 1.36) / glyphAtlas.upm;
+      const innerW = Math.max(120, pageW - s.mLeft - s.mRight);
+      const spJitFrac = s.spacingJitPct / 100.0;
+
+      // Step 1: Tokenize paragraphs & assign deterministic per-character 8-bag variants across whole document
+      const occCounter = new Map();
+      let globalPosIdx = 0;
+      const paragraphs = text.split('\n');
+      const wrappedLines = [];
+
+      for (let pIdx = 0; pIdx < paragraphs.length; pIdx++) {
+        const para = paragraphs[pIdx];
+        if (para.length === 0) {
+          wrappedLines.push({ tokens: [], isParaStart: false, isParaEnd: true });
+          continue;
+        }
+
+        // Split into words and whitespace runs
+        const rawParts = para.match(/\S+|\s+/g) || [];
+        const tokens = [];
+
+        for (const part of rawParts) {
+          if (/^\s+$/.test(part)) {
+            let wSp = 0;
+            for (const ch of part) {
+              const seed = globalPosIdx * 17 + 11;
+              globalPosIdx++;
+              const jit = 1.0 + hashRandSigned(seed) * spJitFrac * 0.95;
+              wSp += Math.max(2.0, s.wordSpace * jit * (ch === '\t' ? 3.0 : 1.0));
+            }
+            tokens.push({ type: 'space', width: wSp, baseWidth: wSp });
+          } else {
+            const chars = Array.from(part);
+            const glyphs = [];
+            for (let ci = 0; ci < chars.length; ci++) {
+              const ch = chars[ci];
+              const cp = ch.codePointAt(0);
+              const cpStr = String(cp);
+              const occ = occCounter.get(cp) || 0;
+              occCounter.set(cp, occ + 1);
+              const vIdx = getChar8BagVariant(cp, occ);
+
+              const seed = (globalPosIdx + 1) * 31 + cp * 7;
+              globalPosIdx++;
+
+              const gEntry = glyphAtlas.glyphs[cpStr] || glyphAtlas.glyphs['63']; // '?' fallback
+              const spaceJitterUnit = hashRandSigned(seed + 1);
+              const dyBounce = hashRandSigned(seed + 2) * s.fontSize * (s.bouncePct / 100.0) * 0.95;
+              const dRotDeg = hashRandSigned(seed + 3) * s.tiltJitDeg;
+              const dScale = 1.0 + hashRandSigned(seed + 4) * (s.scaleJitPct / 100.0);
+              const inkShade = hashRandSigned(seed + 5); // [-1, 1]
+              const connRoll = (mulberry32(seed + 9)());
+
+              glyphs.push({
+                ch, cp, cpStr, vIdx, gEntry,
+                spaceJitterUnit, dyBounce, dRotDeg, dScale, inkShade, connRoll
+              });
+            }
+            const layout = computeWordLayoutV4(glyphs, upmToPx, s);
+            tokens.push({ type: 'word', glyphs, layout, width: layout.widthPx });
+          }
+        }
+
+        // Line-wrap tokens cleanly inside `innerW`
+        let curTokens = [];
+        let curW = s.indent;
+        let isFirstLineOfPara = true;
+
+        for (let ti = 0; ti < tokens.length; ti++) {
+          const tk = tokens[ti];
+          if (tk.type === 'space' && curTokens.length === 0) continue;
+          const maxW = innerW;
+          if (curTokens.length > 0 && curW + tk.width > maxW && tk.type === 'word') {
+            // Trim trailing space on wrapped line
+            while (curTokens.length > 0 && curTokens[curTokens.length - 1].type === 'space') {
+              curTokens.pop();
+            }
+            wrappedLines.push({ tokens: curTokens, isParaStart: isFirstLineOfPara, isParaEnd: false });
+            isFirstLineOfPara = false;
+            curTokens = [tk];
+            curW = tk.width;
+          } else {
+            curTokens.push(tk);
+            curW += tk.width;
+          }
+        }
+        while (curTokens.length > 0 && curTokens[curTokens.length - 1].type === 'space') {
+          curTokens.pop();
+        }
+        wrappedLines.push({ tokens: curTokens, isParaStart: isFirstLineOfPara, isParaEnd: true });
+      }
+
+      // Paginate lines across pages
+      const firstBaselineY = s.mTop + s.lineOffset + s.lineHeight * 0.78;
+      const usableBottomY = pageH - s.mBot + 3;
+      const linesPerPage = Math.max(1, Math.floor((usableBottomY - firstBaselineY) / s.lineHeight) + 1);
+      const totalPages = Math.max(1, Math.ceil(wrappedLines.length / linesPerPage));
+      document.getElementById('stat-pages').innerHTML = `<strong>Trang:</strong> ${totalPages}`;
+
+      const stage = document.getElementById('paper-stage');
+      // Reuse existing canvas elements when page count matches for zero layout thrash
+      while (stage.children.length > totalPages) stage.removeChild(stage.lastChild);
+      while (stage.children.length < totalPages) {
+        const card = document.createElement('div');
+        card.className = 'page-card';
+        const cv = document.createElement('canvas');
+        card.appendChild(cv);
+        stage.appendChild(card);
+      }
+
+      const [ir, ig, ib] = hexToRgb(currentInkHex);
+      const baseAlpha = s.darknessPct / 100.0;
+      const globalShear = Math.tan((-s.slantDeg * Math.PI) / 180.0); // Canvas y-DOWN shear: x' = x + globalShear * y (for y<0 above baseline, negative globalShear leans RIGHT!)
+      const uNorm = s.uniformityPct / 100.0;
+
+      const renderedCanvases = [];
+
+      for (let p = 0; p < totalPages; p++) {
+        const card = stage.children[p];
+        card.style.width = pageW + 'px';
+        const cv = card.firstChild;
+        const targetW = Math.round(pageW * dprScale);
+        const targetH = Math.round(pageH * dprScale);
+        if (cv.width !== targetW || cv.height !== targetH) {
+          cv.width = targetW;
+          cv.height = targetH;
+        }
+        const ctx = cv.getContext('2d');
+        ctx.save();
+        ctx.scale(dprScale, dprScale);
+
+        drawPageBackground(ctx, pageW, pageH, p, s, hideGuides);
+
+        const pageLines = wrappedLines.slice(p * linesPerPage, (p + 1) * linesPerPage);
+        for (let li = 0; li < pageLines.length; li++) {
+          const lineObj = pageLines[li];
+          if (!lineObj.tokens || lineObj.tokens.length === 0) continue;
+
+          const baseLineY = firstBaselineY + li * s.lineHeight;
+          // Subtle human hand line-drift wave
+          const lineWaveY = hashRandSigned(p * 199 + li * 13 + 7) * s.fontSize * (s.bouncePct / 100.0) * 0.25;
+
+          const indentPx = (lineObj.isParaStart && textAlignMode !== 'center' && textAlignMode !== 'right') ? s.indent : 0;
+          let contentW = 0;
+          let spaceCnt = 0;
+          for (const tk of lineObj.tokens) {
+            contentW += tk.width;
+            if (tk.type === 'space') spaceCnt++;
+          }
+
+          let cursorX = s.mLeft + indentPx;
+          let extraPerSpace = 0;
+          const availW = innerW - indentPx;
+          if (textAlignMode === 'center') {
+            cursorX = s.mLeft + Math.max(0, (innerW - contentW) * 0.5);
+          } else if (textAlignMode === 'right') {
+            cursorX = pageW - s.mRight - contentW;
+          } else if (textAlignMode === 'justify' && !lineObj.isParaEnd && spaceCnt > 0 && contentW < availW) {
+            extraPerSpace = (availW - contentW) / spaceCnt;
+          }
+
+          // Draw words and seamless cursive connectors!
+          for (const tk of lineObj.tokens) {
+            if (tk.type === 'space') {
+              cursorX += tk.width + extraPerSpace;
+              continue;
+            }
+
+            // Place all glyphs of this word using exact v4 Dual-Form UPM coordinates
+            const wordStartX = cursorX;
+            const layout = tk.layout;
+            const placed = [];
+            for (let gi = 0; gi < tk.glyphs.length; gi++) {
+              const g = tk.glyphs[gi];
+              const gx = wordStartX + layout.xOriginUpm[gi] * upmToPx;
+              const gy = baseLineY + lineWaveY + g.dyBounce;
+              const rotRad = (g.dRotDeg * Math.PI) / 180.0;
+              const sc = upmToPx * g.dScale;
+              const cosR = Math.cos(rotRad), sinR = Math.sin(rotRad);
+
+              function upmToPage(ux, uyUp) {
+                const ly = -uyUp;
+                const sx = ux + globalShear * ly;
+                return [
+                  gx + sc * (cosR * sx - sinR * ly),
+                  gy + sc * (sinR * sx + cosR * ly)
+                ];
+              }
+
+              const vObj = g.gEntry ? g.gEntry.v[g.vIdx % g.gEntry.v.length] : null;
+              placed.push({ g, gx, gy, rotRad, sc, cosR, sinR, vObj, upmToPage, formKey: layout.formKeys[gi], xOffUpm: layout.xOriginUpm[gi] });
+            }
+            cursorX += tk.width;
+
+            // Pass A: Draw exact v4 Monotonic Rising / S-Curve / Concave Hammock (`v, b -> i, ệ, ữ, à`) connectors!
+            if (s.connectPct > 0) {
+              for (let i = 0; i < placed.length - 1; i++) {
+                if (!layout.pairConnects[i]) continue;
+                const A = placed[i], B = placed[i + 1];
+                if (!A.vObj || !B.vObj) continue;
+
+                // Work in shared word-UPM space `(wx, wy_up)` then transform smoothly into page coordinates!
+                const x0 = A.xOffUpm + A.vObj.xo;
+                const y0 = A.vObj.yo;
+                let x3 = B.xOffUpm + B.vObj.xi;
+                let y3 = B.vObj.yi;
+
+                const xkA = A.vObj.xk || 'l';
+                const ekB = B.vObj.ek || 'o';
+                if (xkA === 'h' && ekB === 'r' && B.vObj.xih !== undefined) {
+                  x3 = B.xOffUpm + B.vObj.xih;
+                  y3 = B.vObj.yih;
+                }
+
+                const dxU = x3 - x0;
+                const dyU = y3 - y0;
+                if (dxU < 2.0 || dxU > 340.0) continue;
+
+                // Compute exact v4 UPM Bezier control points matching `render_word_monotonic_v4` 1:1!
+                let p0x = x0, p0y = y0;
+                let c1x, c1y, c2x, c2y;
+                let p3x = x3, p3y = y3;
+                let rStart = 13.8, rMid = 9.8, rEnd = 11.8;
+
+                if (xkA === 'h') {
+                  if (ekB === 'r') {
+                    // `b->ả`, `v->à`: shallow tangent arc kissing upper-left outer rim of round bowl
+                    const yMid = Math.min(y0, y3) - 14.0;
+                    p0x = x0 - 4.0; p0y = y0;
+                    c1x = x0 + 0.35 * dxU; c1y = yMid;
+                    c2x = x0 + 0.72 * dxU; c2y = yMid + 6.0;
+                    p3x = x3 + 2.0; p3y = y3;
+                    rStart = 11.8; rMid = 10.0; rEnd = 11.0;
+                  } else if (ekB === 'e') {
+                    // `v->ệ`, `b->ê`: smooth downward-right concave hammock into `Medial(e)` waist (`y ~ 124`)
+                    const yTgt = 124.0;
+                    p0x = x0 - 6.0; p0y = y0 + 2.0;
+                    c1x = x0 + 0.28 * dxU; c1y = y0 - 0.56 * (y0 - yTgt);
+                    c2x = x0 + 0.65 * dxU; c2y = yTgt + 8.0;
+                    p3x = x3 + 8.0; p3y = yTgt;
+                    rStart = 12.2; rMid = 10.2; rEnd = 11.6;
+                  } else if (ekB === 'm') {
+                    // `v->i`, `b->i`: smooth U-hammock dipping to `y ~ 156` then lifting into `Medial(i)` stem (`y ~ 216`)
+                    const yITgt = 216.0;
+                    const yDip = 156.0;
+                    p0x = x0 - 6.0; p0y = y0;
+                    c1x = x0 + 0.28 * dxU; c1y = yDip + 6.0;
+                    c2x = x0 + 0.64 * dxU; c2y = yDip + 2.0;
+                    p3x = x3 + 4.0; p3y = yITgt;
+                    rStart = 12.0; rMid = 10.2; rEnd = 11.6;
+                  } else {
+                    // `v->ữ`, `b->ư`: gentle concave dip then lift into upper-left stem
+                    const yDip = Math.min(y0, y3) - 32.0;
+                    p0x = x0 - 6.0; p0y = y0;
+                    c1x = x0 + 0.30 * dxU; c1y = yDip + 4.0;
+                    c2x = x0 + 0.68 * dxU; c2y = yDip + 10.0;
+                    p3x = x3 + 4.0; p3y = y3;
+                    rStart = 12.0; rMid = 10.0; rEnd = 11.4;
+                  }
+                } else if (ekB === 'a') {
+                  // Low trough -> High arch top (`ệ->m`, `ả->n`, `ư->n`): strictly monotonic S-curve!
+                  const yc1 = y0 + Math.max(8.0, 0.18 * dyU);
+                  const yc2 = y0 + Math.max(yc1 - y0 + 8.0, 0.76 * dyU);
+                  p0x = x0 + 2.0; p0y = y0;
+                  c1x = x0 + 0.38 * dxU; c1y = yc1;
+                  c2x = x0 + 0.72 * dxU; c2y = yc2;
+                  p3x = x3 + 4.0; p3y = y3 - 2.0;
+                  rStart = 14.2; rMid = 9.8; rEnd = 12.2;
+                } else {
+                  // Low trough -> Rising diagonal (`t->r`, `c->h`, `n->h`, `h->i`, `i->ệ`, `â->y`, `u->y`, `á->t`, `đ->ả`, `x->â`):
+                  const yc1 = y0 + Math.max(6.0, 0.24 * dyU);
+                  const yc2 = y0 + Math.max(yc1 - y0 + 6.0, 0.68 * dyU);
+                  p0x = x0 + 2.0; p0y = y0;
+                  c1x = x0 + 0.38 * dxU; c1y = yc1;
+                  c2x = x0 + 0.72 * dxU; c2y = yc2;
+                  p3x = (ekB === 'r') ? (x3 + 1.0) : (x3 + 3.0);
+                  p3y = y3;
+                  rStart = 14.0; rMid = 9.8; rEnd = 11.8;
+                }
+
+                // Interpolate smoothly from A's local transform (u=0) to B's local transform (u=1)
+                // so bounce/tilt in TrungBinh/Xau tiers NEVER disconnects the weld endpoints!
+                const rMed = (A.vObj.mr || 165) * 0.1;
+                const uDelta = (s.uniformityPct - 35.0) / 65.0;
+                const wAdd = s.weightPct * 0.165;
+                const connAlpha = s.debugCycle ? 0.85 : Math.min(1.0, baseAlpha * (0.86 + 0.14 * uNorm));
+                ctx.strokeStyle = s.debugCycle ? DEBUG_COLORS[A.g.vIdx % 5] : `rgba(${ir},${ig},${ib},${connAlpha.toFixed(3)})`;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                function evalCubic(u) {
+                  const om = 1.0 - u;
+                  const wx = om*om*om*p0x + 3*om*om*u*c1x + 3*om*u*u*c2x + u*u*u*p3x;
+                  const wy = om*om*om*p0y + 3*om*om*u*c1y + 3*om*u*u*c2y + u*u*u*p3y;
+                  const [ax, ay] = A.upmToPage(wx - A.xOffUpm, wy);
+                  const [bx, by] = B.upmToPage(wx - B.xOffUpm, wy);
+                  return [ax * om + bx * u, ay * om + by * u];
+                }
+
+                // Render smooth variable-width ballpoint curve in 8 micro-segments
+                const SEGS = 8;
+                let [prevPx, prevPy] = evalCubic(0);
+                for (let ks = 1; ks <= SEGS; ks++) {
+                  const u = ks / SEGS;
+                  const um = (ks - 0.5) / SEGS;
+                  const [nxPx, nxPy] = evalCubic(u);
+                  let rBase = (um < 0.55)
+                    ? (rStart * (1.0 - um / 0.55) + rMid * (um / 0.55))
+                    : (rMid * (1.0 - (um - 0.55) / 0.45) + rEnd * ((um - 0.55) / 0.45));
+                  let rAdj = Math.max(5.8, rBase + wAdd + uDelta * 0.85 * (rMed - rBase));
+                  ctx.lineWidth = Math.max(0.8, 2.0 * rAdj * (A.sc * (1 - um) + B.sc * um));
+                  ctx.beginPath();
+                  ctx.moveTo(prevPx, prevPy);
+                  ctx.lineTo(nxPx, nxPy);
+                  ctx.stroke();
+                  prevPx = nxPx;
+                  prevPy = nxPy;
+                }
+              }
+            }
+
+            // Pass B: Draw crisp quadratic B-spline vector glyphs (using exact contextual form `init/tailless/medial/medial_tailless`!)
+            for (const P of placed) {
+              const p2d = getGlyphPath2D(P.g.cpStr, P.g.vIdx, s.weightPct, s.uniformityPct, P.formKey);
+              if (!p2d) continue;
+
+              const shadeMod = 1.0 + (1.0 - uNorm) * 0.11 * P.g.inkShade;
+              const charAlpha = Math.min(1.0, Math.max(0.18, baseAlpha * shadeMod));
+
+              ctx.save();
+              ctx.translate(P.gx, P.gy);
+              ctx.rotate(P.rotRad);
+              ctx.scale(P.sc, P.sc);
+              ctx.transform(1, 0, globalShear, 1, 0, 0);
+
+              ctx.fillStyle = s.debugCycle
+                ? DEBUG_COLORS[P.g.vIdx % 5]
+                : `rgba(${ir},${ig},${ib},${charAlpha.toFixed(3)})`;
+              ctx.fill(p2d, 'nonzero');
+              ctx.restore();
+
+              if (s.debugCycle) {
+                ctx.save();
+                ctx.fillStyle = DEBUG_COLORS[P.g.vIdx % 5];
+                ctx.font = 'bold 8.5px monospace';
+                ctx.fillText(String(P.g.vIdx + 1), P.gx + 2, P.gy + 9);
+                ctx.restore();
+              }
+            }
+          }
+        }
+
+        ctx.restore();
+        renderedCanvases.push(cv);
+      }
+
+      return renderedCanvases;
+    }
+
+    function printCleanDocument() {
+      renderAllPages(3.0, true); // Render crisp 3x print resolution without margin guide lines
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => scheduleRender(), 400);
+      }, 80);
+    }
+
+    function exportHighResPNG() {
+      showToast('Đang kết xuất ảnh trang vở độ phân giải cao (300 DPI)...');
+      setTimeout(() => {
+        const canvases = renderAllPages(3.125, true); // 794 * 3.125 = 2481px (exact 300 DPI A4!)
+        canvases.forEach((cv, idx) => {
+          const link = document.createElement('a');
+          link.download = `Trang_Viet_Tay_${idx + 1}_300DPI.png`;
+          link.href = cv.toDataURL('image/png');
+          link.click();
+        });
+        setTimeout(() => scheduleRender(), 200);
+      }, 50);
+    }
+
+    // ==================== TAB 2: 5-VARIANT INSPECTOR ====================
+    const INSPECT_CHARS = [
+      ['a','a'],['b','b'],['c','c'],['d','d'],['đ','dcroat'],['e','e'],['f','f'],['g','g'],
+      ['h','h'],['i','i'],['k','k'],['l','l'],['m','m'],['n','n'],['o','o'],['p','p'],
+      ['q','q'],['r','r'],['s','s'],['t','t'],['u','u'],['v','v'],['x','x'],['y','y'],
+      ['ă','uni0103'],['â','uni00E2'],['ê','uni00EA'],['ô','uni00F4'],['ơ','uni01A1'],['ư','uni01B0'],
+      ['á','uni00E1'],['à','uni00E0'],['ả','uni1EA3'],['ã','uni00E3'],['ạ','uni1EA1'],
+      ['ắ','uni1EAF'],['ấ','uni1EA5'],['ế','uni1EBF'],['ệ','uni1EC7'],['ố','uni1ED1'],['ớ','uni1EDB'],['ứ','uni1EE9'],
+      ['A','A'],['B','B'],['C','C'],['D','D'],['Đ','Eth'],['G','G'],['H','H'],['K','K'],
+      ['L','L'],['M','M'],['N','N'],['O','O'],['P','P'],['Q','Q'],['S','S'],['T','T'],['V','V'],
+      ['0','zero'],['1','one'],['2','two'],['3','three'],['4','four'],['5','five'],['6','six'],['7','seven'],['8','eight'],['9','nine'],
+      ['.','period'],[',','comma'],[':','colon'],[';','semicolon'],['-','hyphen'],['/','slash'],['?','question']
+    ];
+
+    async function buildGlyphInspector() {
+      await fetchStatus();
+      if (!glyphAtlas) return;
+      const grid = document.getElementById('glyph-inspector-grid');
+      grid.innerHTML = '';
+      let realFull5 = 0, realAny = 0, customCnt = 0;
+
+      for (const [ch, gname] of INSPECT_CHARS) {
+        const prov = provenanceData[gname];
+        let badgeHtml = '<span class="badge badge-real">Ghép dấu 5 dạng</span>';
+        if (prov) {
+          const srcs = prov.slot_sources || [];
+          if (srcs.some(x => x === 'custom_user')) {
+            customCnt++;
+            badgeHtml = '<span class="badge badge-custom">Chữ bạn thêm</span>';
+          } else if (prov.real_count >= 5) {
+            realFull5++; realAny++;
+            badgeHtml = '<span class="badge badge-real">5/5 Dạng thật gốc</span>';
+          } else if (prov.real_count > 0) {
+            realAny++;
+            badgeHtml = `<span class="badge badge-real">${prov.real_count} thật + chuẩn hóa</span>`;
+          } else {
+            badgeHtml = '<span class="badge badge-synth">5 dạng chuẩn hóa</span>';
+          }
+        }
+
+        const card = document.createElement('div');
+        card.className = 'glyph-card';
+        card.innerHTML = `
+          <div class="g-header">
+            <strong>Ký tự: ${escapeHtml(ch)}</strong>
+            ${badgeHtml}
+          </div>
+          <canvas class="g-canvas" width="460" height="125"></canvas>
+          <div style="font-size:11px;color:#64748b;margin-top:4px;">Dạng 1 &nbsp;•&nbsp; Dạng 2 &nbsp;•&nbsp; Dạng 3 &nbsp;•&nbsp; Dạng 4 &nbsp;•&nbsp; Dạng 5</div>
+        `;
+        grid.appendChild(card);
+
+        const cv = card.querySelector('canvas');
+        const ctx = cv.getContext('2d');
+        const cpStr = String(ch.codePointAt(0));
+        const gEntry = glyphAtlas.glyphs[cpStr];
+        // Baseline guide
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(12, 92); ctx.lineTo(448, 92); ctx.stroke();
+
+        if (gEntry) {
+          for (let v = 0; v < 5; v++) {
+            const p2d = getGlyphPath2D(cpStr, v, 0, 35);
+            if (!p2d) continue;
+            const sc = 0.095;
+            const advW = gEntry.adv[v] * sc;
+            const cellX = 14 + v * 88 + Math.max(0, (80 - advW) * 0.5);
+            ctx.save();
+            ctx.translate(cellX, 92);
+            ctx.scale(sc, sc);
+            ctx.fillStyle = DEBUG_COLORS[v];
+            ctx.fill(p2d, 'nonzero');
+            ctx.restore();
+          }
+        }
+      }
+
+      document.getElementById('prov-summary').textContent =
+        `Đủ 5/5 dạng trích xuất thật: ${realFull5} ký tự gốc • Có mẫu thật: ${realAny} • Chữ tự thêm: ${customCnt}`;
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    // ==================== TAB 3: STUDIO CROPPER & DRAW PAD ====================
+    const STUDIO_TARGETS = [
+      ...('abcdefghijklmnopqrstuvwxyz'.split('').map(c => [c, `Chữ thường "${c}"`])),
+      ['dcroat', 'Chữ thường "đ"'],
+      ...('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c => [c, `Chữ HOA "${c}"`])),
+      ['Eth', 'Chữ HOA "Đ"'],
+      ['zero','Số 0'],['one','Số 1'],['two','Số 2'],['three','Số 3'],['four','Số 4'],
+      ['five','Số 5'],['six','Số 6'],['seven','Số 7'],['eight','Số 8'],['nine','Số 9'],
+      ['mark_acute','Dấu Sắc ( ´ )'],['mark_grave','Dấu Huyền ( ` )'],['mark_hook','Dấu Hỏi ( ả )'],
+      ['mark_tilde','Dấu Ngã ( ~ )'],['mark_dotbelow','Dấu Nặng ( . )'],
+      ['mark_circumflex','Dấu Mũ ( â/ê/ô )'],['mark_breve','Dấu Á ( ă )'],['mark_horn','Dấu Móc ( ơ/ư )'],
+      ['period','Dấu chấm ( . )'],['comma','Dấu phẩy ( , )'],['question','Dấu hỏi chấm ( ? )'],['exclam','Dấu chấm than ( ! )']
+    ];
+
+    const photoCanvas = document.getElementById('photo-canvas');
+    const photoCtx = photoCanvas.getContext('2d');
+    let loadedImg = new Image();
+    let dragStart = null;
+    let cropRect = null;
+
+    function initStudioDropdown() {
+      const sel = document.getElementById('sel-target-glyph');
+      for (const [val, label] of STUDIO_TARGETS) {
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = label;
+        sel.appendChild(opt);
+      }
+      loadBuiltinSample('/canonical_pages/c1.jpg');
+    }
+
+    function loadBuiltinSample(url) {
+      loadedImg = new Image();
+      loadedImg.onload = () => {
+        photoCanvas.width = loadedImg.width;
+        photoCanvas.height = loadedImg.height;
+        cropRect = null;
+        redrawPhotoCanvas();
+      };
+      loadedImg.src = url + '?t=' + Date.now();
+    }
+
+    function uploadUserPhoto(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        loadedImg = new Image();
+        loadedImg.onload = () => {
+          photoCanvas.width = loadedImg.width;
+          photoCanvas.height = loadedImg.height;
+          cropRect = null;
+          redrawPhotoCanvas();
+        };
+        loadedImg.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function redrawPhotoCanvas() {
+      photoCtx.clearRect(0, 0, photoCanvas.width, photoCanvas.height);
+      if (loadedImg && loadedImg.complete) photoCtx.drawImage(loadedImg, 0, 0);
+      if (cropRect) {
+        photoCtx.strokeStyle = '#ef4444';
+        photoCtx.lineWidth = 2;
+        photoCtx.strokeRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+        photoCtx.fillStyle = 'rgba(37, 99, 235, 0.14)';
+        photoCtx.fillRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+      }
+    }
+
+    photoCanvas.addEventListener('mousedown', e => {
+      const r = photoCanvas.getBoundingClientRect();
+      const sx = photoCanvas.width / r.width, sy = photoCanvas.height / r.height;
+      dragStart = { x: (e.clientX - r.left) * sx, y: (e.clientY - r.top) * sy };
+    });
+    photoCanvas.addEventListener('mousemove', e => {
+      if (!dragStart) return;
+      const r = photoCanvas.getBoundingClientRect();
+      const sx = photoCanvas.width / r.width, sy = photoCanvas.height / r.height;
+      const cx = (e.clientX - r.left) * sx, cy = (e.clientY - r.top) * sy;
+      cropRect = {
+        x: Math.min(dragStart.x, cx),
+        y: Math.min(dragStart.y, cy),
+        w: Math.abs(cx - dragStart.x),
+        h: Math.abs(cy - dragStart.y)
+      };
+      redrawPhotoCanvas();
+    });
+    photoCanvas.addEventListener('mouseup', () => {
+      dragStart = null;
+      if (cropRect && cropRect.w > 5 && cropRect.h > 5) {
+        const tmp = document.createElement('canvas');
+        tmp.width = Math.round(cropRect.w);
+        tmp.height = Math.round(cropRect.h);
+        tmp.getContext('2d').drawImage(
+          loadedImg, cropRect.x, cropRect.y, cropRect.w, cropRect.h, 0, 0, tmp.width, tmp.height
+        );
+        lastCropDataUrl = tmp.toDataURL('image/png');
+        refreshCropPreview();
+      }
+    });
+
+    async function refreshCropPreview() {
+      if (!lastCropDataUrl) return;
+      const rmLines = document.getElementById('chk-rm-lines').checked;
+      const bias = parseInt(document.getElementById('rng-thresh').value, 10);
+      const res = await fetch('/api/preview_crop', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ image: lastCropDataUrl, remove_lines: rmLines, thresh_bias: bias })
+      });
+      const js = await res.json();
+      if (js.ok && js.preview_url) {
+        document.getElementById('crop-preview-box').innerHTML = `<img src="${js.preview_url}" alt="preview" />`;
+      }
+    }
+
+    const drawPad = document.getElementById('draw-pad');
+    const drawCtx = drawPad.getContext('2d');
+    let drawing = false;
+    function clearDrawPad() {
+      drawCtx.fillStyle = '#ffffff';
+      drawCtx.fillRect(0, 0, drawPad.width, drawPad.height);
+    }
+    clearDrawPad();
+    drawPad.addEventListener('pointerdown', e => {
+      drawing = true;
+      const r = drawPad.getBoundingClientRect();
+      drawCtx.beginPath();
+      drawCtx.moveTo(e.clientX - r.left, e.clientY - r.top);
+    });
+    drawPad.addEventListener('pointermove', e => {
+      if (!drawing) return;
+      const r = drawPad.getBoundingClientRect();
+      drawCtx.lineWidth = 5.0;
+      drawCtx.lineCap = 'round';
+      drawCtx.lineJoin = 'round';
+      drawCtx.strokeStyle = '#111827';
+      drawCtx.lineTo(e.clientX - r.left, e.clientY - r.top);
+      drawCtx.stroke();
+    });
+    drawPad.addEventListener('pointerup', () => { drawing = false; });
+
+    function useDrawPadAsCrop() {
+      lastCropDataUrl = drawPad.toDataURL('image/png');
+      refreshCropPreview();
+    }
+
+    async function saveCurrentCropToFont() {
+      if (!lastCropDataUrl) {
+        showToast('Hãy khoanh chọn 1 chữ trên ảnh hoặc vẽ chữ trước nhé!');
+        return;
+      }
+      const gname = document.getElementById('sel-target-glyph').value;
+      const slot = document.getElementById('sel-target-slot').value;
+      const rmLines = document.getElementById('chk-rm-lines').checked;
+      const bias = parseInt(document.getElementById('rng-thresh').value, 10);
+
+      showToast('Đang lưu nét chữ & biên dịch lại bộ Font 5 dạng (.TTF + Vector Atlas)...');
+      const res = await fetch('/api/save_custom_glyph', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          glyph_name: gname,
+          variant_mode: slot,
+          image: lastCropDataUrl,
+          remove_lines: rmLines,
+          thresh_bias: bias,
+          rebuild: true
+        })
+      });
+      const js = await res.json();
+      if (js.ok) {
+        const v = js.ts || Date.now();
+        document.getElementById('dynamic-fonts').innerHTML = `
+          @font-face { font-family: 'VietTayDep'; src: url('/fonts/VietTayMau-Dep.ttf?v=${v}') format('truetype'); }
+          @font-face { font-family: 'VietTayTrungBinh'; src: url('/fonts/VietTayMau-TrungBinh.ttf?v=${v}') format('truetype'); }
+          @font-face { font-family: 'VietTayXau'; src: url('/fonts/VietTayMau-Xau.ttf?v=${v}') format('truetype'); }
+        `;
+        pathCache.clear();
+        await loadAtlasAndStatus();
+        scheduleRender();
+        showToast('Đã cập nhật thành công bộ chữ 5 biến thể!');
+      } else {
+        showToast('Lỗi: ' + (js.error || 'Không lưu được'));
+      }
+    }
+
+    async function fetchStatus() {
+      try {
+        const res = await fetch('/api/status?t=' + Date.now());
+        const js = await res.json();
+        if (js.ok) provenanceData = js.provenance || {};
+      } catch (e) {}
+    }
+
+    async function loadAtlasAndStatus() {
+      try {
+        const [atlRes, stRes] = await Promise.all([
+          fetch('/fonts/glyph_atlas.json?t=' + Date.now()),
+          fetch('/api/status?t=' + Date.now())
+        ]);
+        glyphAtlas = await atlRes.json();
+        const stJs = await stRes.json();
+        if (stJs.ok) provenanceData = stJs.provenance || {};
+        document.getElementById('stat-atlas').textContent =
+          `✓ Đã nạp ${Object.keys(glyphAtlas.glyphs).length} ký tự × 5 biến thể`;
+      } catch (e) {
+        document.getElementById('stat-atlas').textContent = 'Lỗi nạp glyph_atlas.json';
+      }
+    }
+
+    // Boot
+    initStudioDropdown();
+    syncLabels(readSettings());
+    loadAtlasAndStatus().then(() => scheduleRender());
+  </script>
+</body>
+</html>

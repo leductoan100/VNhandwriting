@@ -1,0 +1,2550 @@
+{
+  "B": [
+    {
+      "variant": 0,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_B_v0_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_B_v0_c2_bw.png",
+      "bratio": 0.0745,
+      "score": 13.85,
+      "w": 15,
+      "h": 23
+    },
+    {
+      "variant": 1,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_B_v1_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_B_v1_c3_bw.png",
+      "bratio": 0.0526,
+      "score": 13.843,
+      "w": 12,
+      "h": 22
+    },
+    {
+      "variant": 2,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_B_v2_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_B_v2_c1_bw.png",
+      "bratio": 0.0355,
+      "score": 13.75,
+      "w": 16,
+      "h": 25
+    },
+    {
+      "variant": 3,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_B_v3_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_B_v3_c2aug_bw.png",
+      "bratio": 0.0745,
+      "score": 13.35,
+      "w": 15,
+      "h": 24
+    },
+    {
+      "variant": 4,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_B_v4_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_B_v4_c3aug_bw.png",
+      "bratio": 0.0526,
+      "score": 13.343,
+      "w": 13,
+      "h": 22
+    }
+  ],
+  "C": [
+    {
+      "variant": 0,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_C_v0_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_C_v0_c1_bw.png",
+      "bratio": -0.0661,
+      "score": 13.65,
+      "w": 12,
+      "h": 21
+    },
+    {
+      "variant": 1,
+      "page": "c1*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_C_v1_c1aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_C_v1_c1aug_bw.png",
+      "bratio": -0.0661,
+      "score": 13.15,
+      "w": 12,
+      "h": 22
+    },
+    {
+      "variant": 2,
+      "page": "c1*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_C_v2_c1aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_C_v2_c1aug_bw.png",
+      "bratio": -0.0661,
+      "score": 13.15,
+      "w": 13,
+      "h": 20
+    },
+    {
+      "variant": 3,
+      "page": "c1*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_C_v3_c1aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_C_v3_c1aug_bw.png",
+      "bratio": -0.0661,
+      "score": 13.15,
+      "w": 12,
+      "h": 22
+    },
+    {
+      "variant": 4,
+      "page": "c1*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_C_v4_c1aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_C_v4_c1aug_bw.png",
+      "bratio": -0.0661,
+      "score": 13.15,
+      "w": 13,
+      "h": 20
+    }
+  ],
+  "H": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_H_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_H_v0_c3_bw.png",
+      "bratio": 0.0893,
+      "score": 13.932,
+      "w": 20,
+      "h": 24
+    },
+    {
+      "variant": 1,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_H_v1_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_H_v1_c2_bw.png",
+      "bratio": 0.0674,
+      "score": 13.85,
+      "w": 17,
+      "h": 21
+    },
+    {
+      "variant": 2,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_H_v2_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_H_v2_c2_bw.png",
+      "bratio": 0.0606,
+      "score": 13.845,
+      "w": 22,
+      "h": 25
+    },
+    {
+      "variant": 3,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_H_v3_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_H_v3_c1_bw.png",
+      "bratio": 0.0677,
+      "score": 13.743,
+      "w": 18,
+      "h": 19
+    },
+    {
+      "variant": 4,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_H_v4_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_H_v4_c3aug_bw.png",
+      "bratio": 0.0893,
+      "score": 13.432,
+      "w": 20,
+      "h": 24
+    }
+  ],
+  "K": [
+    {
+      "variant": 0,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_K_v0_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_K_v0_c2_bw.png",
+      "bratio": 0.1248,
+      "score": 13.826,
+      "w": 23,
+      "h": 25
+    },
+    {
+      "variant": 1,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_K_v1_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_K_v1_c2aug_bw.png",
+      "bratio": 0.1248,
+      "score": 13.326,
+      "w": 23,
+      "h": 25
+    },
+    {
+      "variant": 2,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_K_v2_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_K_v2_c2aug_bw.png",
+      "bratio": 0.1248,
+      "score": 13.326,
+      "w": 23,
+      "h": 24
+    },
+    {
+      "variant": 3,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_K_v3_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_K_v3_c2aug_bw.png",
+      "bratio": 0.1248,
+      "score": 13.326,
+      "w": 23,
+      "h": 26
+    },
+    {
+      "variant": 4,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_K_v4_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_K_v4_c2aug_bw.png",
+      "bratio": 0.1248,
+      "score": 13.326,
+      "w": 23,
+      "h": 24
+    }
+  ],
+  "L": [
+    {
+      "variant": 0,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_L_v0_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_L_v0_c2_bw.png",
+      "bratio": 0.1145,
+      "score": 13.75,
+      "w": 14,
+      "h": 23
+    },
+    {
+      "variant": 1,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_L_v1_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_L_v1_c2aug_bw.png",
+      "bratio": 0.1145,
+      "score": 13.25,
+      "w": 14,
+      "h": 23
+    },
+    {
+      "variant": 2,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_L_v2_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_L_v2_c2aug_bw.png",
+      "bratio": 0.1145,
+      "score": 13.25,
+      "w": 15,
+      "h": 23
+    },
+    {
+      "variant": 3,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_L_v3_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_L_v3_c2aug_bw.png",
+      "bratio": 0.1145,
+      "score": 13.25,
+      "w": 14,
+      "h": 24
+    },
+    {
+      "variant": 4,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_L_v4_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_L_v4_c2aug_bw.png",
+      "bratio": 0.1145,
+      "score": 13.25,
+      "w": 15,
+      "h": 23
+    }
+  ],
+  "M": [
+    {
+      "variant": 0,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_M_v0_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_M_v0_c2_bw.png",
+      "bratio": -0.0076,
+      "score": 13.95,
+      "w": 23,
+      "h": 23
+    },
+    {
+      "variant": 1,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_M_v1_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_M_v1_c2_bw.png",
+      "bratio": 0.127,
+      "score": 13.85,
+      "w": 27,
+      "h": 21
+    },
+    {
+      "variant": 2,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_M_v2_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_M_v2_c1_bw.png",
+      "bratio": 0.0152,
+      "score": 13.75,
+      "w": 25,
+      "h": 20
+    },
+    {
+      "variant": 3,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_M_v3_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_M_v3_c2_bw.png",
+      "bratio": -0.0248,
+      "score": 13.75,
+      "w": 32,
+      "h": 20
+    },
+    {
+      "variant": 4,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_M_v4_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_M_v4_c1_bw.png",
+      "bratio": 0.1652,
+      "score": 13.65,
+      "w": 26,
+      "h": 20
+    }
+  ],
+  "N": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_N_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_N_v0_c3_bw.png",
+      "bratio": 0.0581,
+      "score": 13.95,
+      "w": 17,
+      "h": 18
+    },
+    {
+      "variant": 1,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_N_v1_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_N_v1_c1_bw.png",
+      "bratio": -0.0021,
+      "score": 13.85,
+      "w": 17,
+      "h": 20
+    },
+    {
+      "variant": 2,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_N_v2_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_N_v2_c2_bw.png",
+      "bratio": 0.0301,
+      "score": 13.85,
+      "w": 20,
+      "h": 20
+    },
+    {
+      "variant": 3,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_N_v3_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_N_v3_c2_bw.png",
+      "bratio": 0.0451,
+      "score": 13.85,
+      "w": 18,
+      "h": 18
+    },
+    {
+      "variant": 4,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_N_v4_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_N_v4_c3_bw.png",
+      "bratio": 0.0865,
+      "score": 13.85,
+      "w": 20,
+      "h": 19
+    }
+  ],
+  "P": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_P_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_P_v0_c3_bw.png",
+      "bratio": 0.0764,
+      "score": 13.85,
+      "w": 13,
+      "h": 23
+    },
+    {
+      "variant": 1,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_P_v1_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_P_v1_c3aug_bw.png",
+      "bratio": 0.0764,
+      "score": 13.35,
+      "w": 13,
+      "h": 23
+    },
+    {
+      "variant": 2,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_P_v2_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_P_v2_c3aug_bw.png",
+      "bratio": 0.0764,
+      "score": 13.35,
+      "w": 13,
+      "h": 22
+    },
+    {
+      "variant": 3,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_P_v3_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_P_v3_c3aug_bw.png",
+      "bratio": 0.0764,
+      "score": 13.35,
+      "w": 13,
+      "h": 24
+    },
+    {
+      "variant": 4,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_P_v4_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_P_v4_c3aug_bw.png",
+      "bratio": 0.0764,
+      "score": 13.35,
+      "w": 13,
+      "h": 23
+    }
+  ],
+  "Q": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Q_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Q_v0_c3_bw.png",
+      "bratio": 0.0594,
+      "score": 13.95,
+      "w": 18,
+      "h": 19
+    },
+    {
+      "variant": 1,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Q_v1_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Q_v1_c1_bw.png",
+      "bratio": 0.1602,
+      "score": 13.75,
+      "w": 17,
+      "h": 20
+    },
+    {
+      "variant": 2,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Q_v2_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Q_v2_c1_bw.png",
+      "bratio": 0.1549,
+      "score": 13.75,
+      "w": 15,
+      "h": 23
+    },
+    {
+      "variant": 3,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Q_v3_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Q_v3_c3aug_bw.png",
+      "bratio": 0.0594,
+      "score": 13.45,
+      "w": 16,
+      "h": 19
+    },
+    {
+      "variant": 4,
+      "page": "c1*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Q_v4_c1aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Q_v4_c1aug_bw.png",
+      "bratio": 0.1602,
+      "score": 13.25,
+      "w": 18,
+      "h": 19
+    }
+  ],
+  "T": [
+    {
+      "variant": 0,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_T_v0_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_T_v0_c1_bw.png",
+      "bratio": 0.0855,
+      "score": 13.85,
+      "w": 19,
+      "h": 19
+    },
+    {
+      "variant": 1,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_T_v1_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_T_v1_c3_bw.png",
+      "bratio": 0.0756,
+      "score": 13.85,
+      "w": 19,
+      "h": 18
+    },
+    {
+      "variant": 2,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_T_v2_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_T_v2_c2_bw.png",
+      "bratio": 0.0336,
+      "score": 13.826,
+      "w": 23,
+      "h": 26
+    },
+    {
+      "variant": 3,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_T_v3_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_T_v3_c2_bw.png",
+      "bratio": -0.0411,
+      "score": 13.822,
+      "w": 22,
+      "h": 20
+    },
+    {
+      "variant": 4,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_T_v4_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_T_v4_c3_bw.png",
+      "bratio": 0.0095,
+      "score": 13.817,
+      "w": 21,
+      "h": 21
+    }
+  ],
+  "V": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_V_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_V_v0_c3_bw.png",
+      "bratio": 0.1233,
+      "score": 13.911,
+      "w": 16,
+      "h": 19
+    },
+    {
+      "variant": 1,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_V_v1_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_V_v1_c3aug_bw.png",
+      "bratio": 0.1233,
+      "score": 13.411,
+      "w": 15,
+      "h": 19
+    },
+    {
+      "variant": 2,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_V_v2_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_V_v2_c3aug_bw.png",
+      "bratio": 0.1233,
+      "score": 13.411,
+      "w": 17,
+      "h": 19
+    },
+    {
+      "variant": 3,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_V_v3_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_V_v3_c3aug_bw.png",
+      "bratio": 0.1233,
+      "score": 13.411,
+      "w": 16,
+      "h": 19
+    },
+    {
+      "variant": 4,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_V_v4_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_V_v4_c3aug_bw.png",
+      "bratio": 0.1233,
+      "score": 13.411,
+      "w": 16,
+      "h": 19
+    }
+  ],
+  "W": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_W_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_W_v0_c3_bw.png",
+      "bratio": 0.0756,
+      "score": 13.95,
+      "w": 29,
+      "h": 18
+    },
+    {
+      "variant": 1,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_W_v1_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_W_v1_c3_bw.png",
+      "bratio": 0.0836,
+      "score": 13.85,
+      "w": 26,
+      "h": 17
+    },
+    {
+      "variant": 2,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_W_v2_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_W_v2_c1_bw.png",
+      "bratio": 0.0911,
+      "score": 13.75,
+      "w": 26,
+      "h": 20
+    },
+    {
+      "variant": 3,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_W_v3_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_W_v3_c1_bw.png",
+      "bratio": 0.0084,
+      "score": 13.65,
+      "w": 30,
+      "h": 19
+    },
+    {
+      "variant": 4,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_W_v4_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_W_v4_c3aug_bw.png",
+      "bratio": 0.0756,
+      "score": 13.45,
+      "w": 28,
+      "h": 19
+    }
+  ],
+  "Eth": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Eth_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Eth_v0_c3_bw.png",
+      "bratio": -0.0376,
+      "score": 13.949,
+      "w": 21,
+      "h": 24
+    },
+    {
+      "variant": 1,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Eth_v1_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Eth_v1_c2_bw.png",
+      "bratio": 0.0051,
+      "score": 13.85,
+      "w": 24,
+      "h": 23
+    },
+    {
+      "variant": 2,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Eth_v2_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Eth_v2_c2_bw.png",
+      "bratio": 0.0098,
+      "score": 13.85,
+      "w": 24,
+      "h": 23
+    },
+    {
+      "variant": 3,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Eth_v3_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Eth_v3_c3aug_bw.png",
+      "bratio": -0.0376,
+      "score": 13.449,
+      "w": 20,
+      "h": 24
+    },
+    {
+      "variant": 4,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Eth_v4_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\cap_Eth_v4_c2aug_bw.png",
+      "bratio": 0.0051,
+      "score": 13.35,
+      "w": 25,
+      "h": 23
+    }
+  ],
+  "a": [
+    {
+      "variant": 0,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\a_v0_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\a_v0_c1_bw.png",
+      "bratio": 0.0697,
+      "score": 13.344,
+      "w": 11,
+      "h": 11
+    },
+    {
+      "variant": 1,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\a_v1_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\a_v1_c2_bw.png",
+      "bratio": 0.1247,
+      "score": 13.2,
+      "w": 12,
+      "h": 13
+    },
+    {
+      "variant": 2,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\a_v2_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\a_v2_c2_bw.png",
+      "bratio": -0.0492,
+      "score": 12.761,
+      "w": 16,
+      "h": 11
+    },
+    {
+      "variant": 3,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\a_v3_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\a_v3_c3_bw.png",
+      "bratio": 0.0521,
+      "score": 12.716,
+      "w": 15,
+      "h": 12
+    },
+    {
+      "variant": 4,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\a_v4_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\a_v4_c1_bw.png",
+      "bratio": 0.0809,
+      "score": 12.43,
+      "w": 15,
+      "h": 14
+    }
+  ],
+  "b": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\b_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\b_v0_c3_bw.png",
+      "bratio": 0.0672,
+      "score": 13.932,
+      "w": 14,
+      "h": 25
+    },
+    {
+      "variant": 1,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\b_v1_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\b_v1_c3aug_bw.png",
+      "bratio": 0.0672,
+      "score": 13.432,
+      "w": 14,
+      "h": 25
+    },
+    {
+      "variant": 2,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\b_v2_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\b_v2_c3aug_bw.png",
+      "bratio": 0.0672,
+      "score": 13.432,
+      "w": 14,
+      "h": 24
+    },
+    {
+      "variant": 3,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\b_v3_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\b_v3_c3aug_bw.png",
+      "bratio": 0.0672,
+      "score": 13.432,
+      "w": 14,
+      "h": 26
+    },
+    {
+      "variant": 4,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\b_v4_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\b_v4_c3aug_bw.png",
+      "bratio": 0.0672,
+      "score": 13.432,
+      "w": 14,
+      "h": 24
+    }
+  ],
+  "c": [
+    {
+      "variant": 0,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\c_v0_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\c_v0_c2_bw.png",
+      "bratio": 0.0553,
+      "score": 13.743,
+      "w": 11,
+      "h": 11
+    },
+    {
+      "variant": 1,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\c_v1_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\c_v1_c1_bw.png",
+      "bratio": 0.2334,
+      "score": 13.741,
+      "w": 8,
+      "h": 11
+    },
+    {
+      "variant": 2,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\c_v2_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\c_v2_c3_bw.png",
+      "bratio": 0.05,
+      "score": 13.389,
+      "w": 7,
+      "h": 12
+    },
+    {
+      "variant": 3,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\c_v3_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\c_v3_c2_bw.png",
+      "bratio": -0.0008,
+      "score": 13.276,
+      "w": 9,
+      "h": 10
+    },
+    {
+      "variant": 4,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\c_v4_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\c_v4_c3_bw.png",
+      "bratio": 0.064,
+      "score": 13.132,
+      "w": 8,
+      "h": 10
+    }
+  ],
+  "colon": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\colon_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\colon_v0_c3_bw.png",
+      "bratio": -0.25,
+      "score": 13.456,
+      "w": 4,
+      "h": 9
+    },
+    {
+      "variant": 1,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\colon_v1_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\colon_v1_c2_bw.png",
+      "bratio": -0.0831,
+      "score": 13.454,
+      "w": 4,
+      "h": 13
+    },
+    {
+      "variant": 2,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\colon_v2_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\colon_v2_c3aug_bw.png",
+      "bratio": -0.25,
+      "score": 12.956,
+      "w": 4,
+      "h": 9
+    },
+    {
+      "variant": 3,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\colon_v3_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\colon_v3_c2aug_bw.png",
+      "bratio": -0.0831,
+      "score": 12.954,
+      "w": 4,
+      "h": 12
+    },
+    {
+      "variant": 4,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\colon_v4_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\colon_v4_c3aug_bw.png",
+      "bratio": -0.25,
+      "score": 12.956,
+      "w": 4,
+      "h": 9
+    }
+  ],
+  "comma": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\comma_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\comma_v0_c3_bw.png",
+      "bratio": 0.5504,
+      "score": 13.85,
+      "w": 5,
+      "h": 8
+    },
+    {
+      "variant": 1,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\comma_v1_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\comma_v1_c2_bw.png",
+      "bratio": 0.5442,
+      "score": 13.849,
+      "w": 5,
+      "h": 11
+    },
+    {
+      "variant": 2,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\comma_v2_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\comma_v2_c3_bw.png",
+      "bratio": 0.4555,
+      "score": 13.849,
+      "w": 5,
+      "h": 10
+    },
+    {
+      "variant": 3,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\comma_v3_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\comma_v3_c2_bw.png",
+      "bratio": 0.4761,
+      "score": 13.774,
+      "w": 5,
+      "h": 11
+    },
+    {
+      "variant": 4,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\comma_v4_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\comma_v4_c1_bw.png",
+      "bratio": 0.3425,
+      "score": 13.75,
+      "w": 5,
+      "h": 10
+    }
+  ],
+  "d": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\d_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\d_v0_c3_bw.png",
+      "bratio": 0.077,
+      "score": 13.833,
+      "w": 18,
+      "h": 27
+    },
+    {
+      "variant": 1,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\d_v1_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\d_v1_c1_bw.png",
+      "bratio": -0.0244,
+      "score": 13.83,
+      "w": 16,
+      "h": 21
+    },
+    {
+      "variant": 2,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\d_v2_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\d_v2_c3_bw.png",
+      "bratio": 0.0542,
+      "score": 13.444,
+      "w": 18,
+      "h": 25
+    },
+    {
+      "variant": 3,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\d_v3_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\d_v3_c3_bw.png",
+      "bratio": 0.0955,
+      "score": 13.322,
+      "w": 15,
+      "h": 21
+    },
+    {
+      "variant": 4,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\d_v4_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\d_v4_c2_bw.png",
+      "bratio": 0.1497,
+      "score": 13.31,
+      "w": 19,
+      "h": 25
+    }
+  ],
+  "dcroat": [
+    {
+      "variant": 0,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dcroat_v0_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dcroat_v0_c2_bw.png",
+      "bratio": 0.067,
+      "score": 13.813,
+      "w": 23,
+      "h": 24
+    },
+    {
+      "variant": 1,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dcroat_v1_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dcroat_v1_c3_bw.png",
+      "bratio": 0.0858,
+      "score": 13.226,
+      "w": 17,
+      "h": 22
+    },
+    {
+      "variant": 2,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dcroat_v2_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dcroat_v2_c1_bw.png",
+      "bratio": 0.1887,
+      "score": 12.952,
+      "w": 18,
+      "h": 21
+    },
+    {
+      "variant": 3,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dcroat_v3_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dcroat_v3_c2aug_bw.png",
+      "bratio": 0.067,
+      "score": 13.313,
+      "w": 23,
+      "h": 24
+    },
+    {
+      "variant": 4,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dcroat_v4_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dcroat_v4_c3aug_bw.png",
+      "bratio": 0.0858,
+      "score": 12.726,
+      "w": 18,
+      "h": 22
+    }
+  ],
+  "dotlessi": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dotlessi_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dotlessi_v0_c3_bw.png",
+      "bratio": 0.14,
+      "score": 13.75,
+      "w": 8,
+      "h": 11
+    },
+    {
+      "variant": 1,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dotlessi_v1_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dotlessi_v1_c3_bw.png",
+      "bratio": 0.1527,
+      "score": 13.75,
+      "w": 8,
+      "h": 11
+    },
+    {
+      "variant": 2,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dotlessi_v2_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dotlessi_v2_c3_bw.png",
+      "bratio": 0.1333,
+      "score": 13.75,
+      "w": 8,
+      "h": 12
+    },
+    {
+      "variant": 3,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dotlessi_v3_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dotlessi_v3_c3_bw.png",
+      "bratio": 0.1091,
+      "score": 13.65,
+      "w": 7,
+      "h": 11
+    },
+    {
+      "variant": 4,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dotlessi_v4_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\dotlessi_v4_c3_bw.png",
+      "bratio": 0.14,
+      "score": 13.649,
+      "w": 10,
+      "h": 11
+    }
+  ],
+  "e": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\e_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\e_v0_c3_bw.png",
+      "bratio": 0.186,
+      "score": 13.831,
+      "w": 9,
+      "h": 13
+    },
+    {
+      "variant": 1,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\e_v1_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\e_v1_c3_bw.png",
+      "bratio": 0.1137,
+      "score": 13.819,
+      "w": 11,
+      "h": 12
+    },
+    {
+      "variant": 2,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\e_v2_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\e_v2_c3_bw.png",
+      "bratio": 0.1446,
+      "score": 13.815,
+      "w": 12,
+      "h": 13
+    },
+    {
+      "variant": 3,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\e_v3_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\e_v3_c1_bw.png",
+      "bratio": 0.1841,
+      "score": 13.618,
+      "w": 11,
+      "h": 15
+    },
+    {
+      "variant": 4,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\e_v4_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\e_v4_c2_bw.png",
+      "bratio": 0.0982,
+      "score": 13.589,
+      "w": 11,
+      "h": 14
+    }
+  ],
+  "four": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\four_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\four_v0_c3_bw.png",
+      "bratio": 0.093,
+      "score": 13.95,
+      "w": 14,
+      "h": 21
+    },
+    {
+      "variant": 1,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\four_v1_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\four_v1_c1_bw.png",
+      "bratio": 0.0682,
+      "score": 13.85,
+      "w": 13,
+      "h": 21
+    },
+    {
+      "variant": 2,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\four_v2_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\four_v2_c3_bw.png",
+      "bratio": 0.066,
+      "score": 13.847,
+      "w": 13,
+      "h": 20
+    },
+    {
+      "variant": 3,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\four_v3_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\four_v3_c1_bw.png",
+      "bratio": 0.1283,
+      "score": 13.75,
+      "w": 13,
+      "h": 19
+    },
+    {
+      "variant": 4,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\four_v4_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\four_v4_c3aug_bw.png",
+      "bratio": 0.093,
+      "score": 13.45,
+      "w": 14,
+      "h": 21
+    }
+  ],
+  "g": [
+    {
+      "variant": 0,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\g_v0_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\g_v0_c2_bw.png",
+      "bratio": 0.5187,
+      "score": 13.85,
+      "w": 14,
+      "h": 24
+    },
+    {
+      "variant": 1,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\g_v1_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\g_v1_c2_bw.png",
+      "bratio": 0.4901,
+      "score": 13.85,
+      "w": 15,
+      "h": 26
+    },
+    {
+      "variant": 2,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\g_v2_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\g_v2_c2_bw.png",
+      "bratio": 0.5389,
+      "score": 13.85,
+      "w": 13,
+      "h": 27
+    },
+    {
+      "variant": 3,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\g_v3_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\g_v3_c2_bw.png",
+      "bratio": 0.5239,
+      "score": 13.85,
+      "w": 14,
+      "h": 25
+    },
+    {
+      "variant": 4,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\g_v4_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\g_v4_c1_bw.png",
+      "bratio": 0.5072,
+      "score": 13.75,
+      "w": 14,
+      "h": 24
+    }
+  ],
+  "h": [
+    {
+      "variant": 0,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\h_v0_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\h_v0_c2_bw.png",
+      "bratio": 0.0291,
+      "score": 13.365,
+      "w": 18,
+      "h": 26
+    },
+    {
+      "variant": 1,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\h_v1_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\h_v1_c3_bw.png",
+      "bratio": 0.08,
+      "score": 13.037,
+      "w": 16,
+      "h": 26
+    },
+    {
+      "variant": 2,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\h_v2_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\h_v2_c2_bw.png",
+      "bratio": 0.1066,
+      "score": 13.022,
+      "w": 16,
+      "h": 23
+    },
+    {
+      "variant": 3,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\h_v3_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\h_v3_c3_bw.png",
+      "bratio": 0.08,
+      "score": 12.85,
+      "w": 16,
+      "h": 24
+    },
+    {
+      "variant": 4,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\h_v4_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\h_v4_c1_bw.png",
+      "bratio": 0.1176,
+      "score": 12.818,
+      "w": 17,
+      "h": 25
+    }
+  ],
+  "hyphen": [
+    {
+      "variant": 0,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\hyphen_v0_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\hyphen_v0_c1_bw.png",
+      "bratio": -0.25,
+      "score": 13.749,
+      "w": 9,
+      "h": 3
+    },
+    {
+      "variant": 1,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\hyphen_v1_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\hyphen_v1_c2_bw.png",
+      "bratio": -0.25,
+      "score": 13.741,
+      "w": 11,
+      "h": 2
+    },
+    {
+      "variant": 2,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\hyphen_v2_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\hyphen_v2_c3_bw.png",
+      "bratio": -0.25,
+      "score": 13.749,
+      "w": 10,
+      "h": 3
+    },
+    {
+      "variant": 3,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\hyphen_v3_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\hyphen_v3_c1_bw.png",
+      "bratio": -0.25,
+      "score": 13.576,
+      "w": 13,
+      "h": 2
+    },
+    {
+      "variant": 4,
+      "page": "c1*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\hyphen_v4_c1aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\hyphen_v4_c1aug_bw.png",
+      "bratio": -0.25,
+      "score": 13.249,
+      "w": 9,
+      "h": 3
+    }
+  ],
+  "i": [
+    {
+      "variant": 0,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\i_v0_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\i_v0_c1_bw.png",
+      "bratio": 0.0762,
+      "score": 13.75,
+      "w": 8,
+      "h": 14
+    },
+    {
+      "variant": 1,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\i_v1_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\i_v1_c3_bw.png",
+      "bratio": 0.111,
+      "score": 13.15,
+      "w": 8,
+      "h": 15
+    },
+    {
+      "variant": 2,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\i_v2_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\i_v2_c3_bw.png",
+      "bratio": 0.08,
+      "score": 13.05,
+      "w": 7,
+      "h": 15
+    },
+    {
+      "variant": 3,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\i_v3_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\i_v3_c3_bw.png",
+      "bratio": 0.1467,
+      "score": 13.049,
+      "w": 10,
+      "h": 15
+    },
+    {
+      "variant": 4,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\i_v4_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\i_v4_c3_bw.png",
+      "bratio": 0.0857,
+      "score": 13.036,
+      "w": 8,
+      "h": 14
+    }
+  ],
+  "k": [
+    {
+      "variant": 0,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\k_v0_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\k_v0_c2_bw.png",
+      "bratio": -0.0207,
+      "score": 13.842,
+      "w": 22,
+      "h": 28
+    },
+    {
+      "variant": 1,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\k_v1_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\k_v1_c2_bw.png",
+      "bratio": -0.0171,
+      "score": 13.338,
+      "w": 22,
+      "h": 26
+    },
+    {
+      "variant": 2,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\k_v2_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\k_v2_c2_bw.png",
+      "bratio": 0.0186,
+      "score": 13.162,
+      "w": 21,
+      "h": 26
+    },
+    {
+      "variant": 3,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\k_v3_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\k_v3_c3_bw.png",
+      "bratio": 0.0605,
+      "score": 13.051,
+      "w": 17,
+      "h": 25
+    },
+    {
+      "variant": 4,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\k_v4_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\k_v4_c3_bw.png",
+      "bratio": 0.0619,
+      "score": 13.004,
+      "w": 18,
+      "h": 25
+    }
+  ],
+  "l": [
+    {
+      "variant": 0,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\l_v0_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\l_v0_c2_bw.png",
+      "bratio": 0.017,
+      "score": 13.815,
+      "w": 16,
+      "h": 28
+    },
+    {
+      "variant": 1,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\l_v1_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\l_v1_c2_bw.png",
+      "bratio": 0.0408,
+      "score": 13.812,
+      "w": 16,
+      "h": 29
+    },
+    {
+      "variant": 2,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\l_v2_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\l_v2_c3_bw.png",
+      "bratio": 0.0711,
+      "score": 13.01,
+      "w": 17,
+      "h": 29
+    },
+    {
+      "variant": 3,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\l_v3_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\l_v3_c2aug_bw.png",
+      "bratio": 0.017,
+      "score": 13.315,
+      "w": 16,
+      "h": 29
+    },
+    {
+      "variant": 4,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\l_v4_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\l_v4_c2aug_bw.png",
+      "bratio": 0.0408,
+      "score": 13.312,
+      "w": 16,
+      "h": 28
+    }
+  ],
+  "m": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\m_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\m_v0_c3_bw.png",
+      "bratio": 0.0773,
+      "score": 13.824,
+      "w": 19,
+      "h": 11
+    },
+    {
+      "variant": 1,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\m_v1_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\m_v1_c1_bw.png",
+      "bratio": 0.063,
+      "score": 13.337,
+      "w": 21,
+      "h": 11
+    },
+    {
+      "variant": 2,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\m_v2_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\m_v2_c1_bw.png",
+      "bratio": 0.238,
+      "score": 12.878,
+      "w": 24,
+      "h": 12
+    },
+    {
+      "variant": 3,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\m_v3_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\m_v3_c2_bw.png",
+      "bratio": 0.0558,
+      "score": 12.65,
+      "w": 27,
+      "h": 13
+    },
+    {
+      "variant": 4,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\m_v4_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\m_v4_c3_bw.png",
+      "bratio": 0.1266,
+      "score": 12.468,
+      "w": 24,
+      "h": 14
+    }
+  ],
+  "n": [
+    {
+      "variant": 0,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\n_v0_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\n_v0_c1_bw.png",
+      "bratio": 0.1132,
+      "score": 13.265,
+      "w": 16,
+      "h": 11
+    },
+    {
+      "variant": 1,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\n_v1_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\n_v1_c1_bw.png",
+      "bratio": 0.2172,
+      "score": 13.064,
+      "w": 15,
+      "h": 10
+    },
+    {
+      "variant": 2,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\n_v2_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\n_v2_c3_bw.png",
+      "bratio": 0.1086,
+      "score": 13.035,
+      "w": 15,
+      "h": 14
+    },
+    {
+      "variant": 3,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\n_v3_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\n_v3_c1_bw.png",
+      "bratio": 0.1318,
+      "score": 13.033,
+      "w": 13,
+      "h": 13
+    },
+    {
+      "variant": 4,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\n_v4_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\n_v4_c1_bw.png",
+      "bratio": 0.1338,
+      "score": 12.231,
+      "w": 19,
+      "h": 13
+    }
+  ],
+  "o": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\o_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\o_v0_c3_bw.png",
+      "bratio": 0.08,
+      "score": 13.824,
+      "w": 10,
+      "h": 12
+    },
+    {
+      "variant": 1,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\o_v1_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\o_v1_c3_bw.png",
+      "bratio": 0.092,
+      "score": 13.814,
+      "w": 10,
+      "h": 11
+    },
+    {
+      "variant": 2,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\o_v2_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\o_v2_c1_bw.png",
+      "bratio": 0.1272,
+      "score": 13.542,
+      "w": 11,
+      "h": 12
+    },
+    {
+      "variant": 3,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\o_v3_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\o_v3_c3_bw.png",
+      "bratio": 0.1307,
+      "score": 13.5,
+      "w": 12,
+      "h": 14
+    },
+    {
+      "variant": 4,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\o_v4_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\o_v4_c1_bw.png",
+      "bratio": 0.1435,
+      "score": 13.324,
+      "w": 10,
+      "h": 12
+    }
+  ],
+  "one": [
+    {
+      "variant": 0,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\one_v0_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\one_v0_c1_bw.png",
+      "bratio": 0.0346,
+      "score": 13.75,
+      "w": 12,
+      "h": 16
+    },
+    {
+      "variant": 1,
+      "page": "c1*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\one_v1_c1aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\one_v1_c1aug_bw.png",
+      "bratio": 0.0346,
+      "score": 13.25,
+      "w": 12,
+      "h": 16
+    },
+    {
+      "variant": 2,
+      "page": "c1*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\one_v2_c1aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\one_v2_c1aug_bw.png",
+      "bratio": 0.0346,
+      "score": 13.25,
+      "w": 11,
+      "h": 15
+    },
+    {
+      "variant": 3,
+      "page": "c1*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\one_v3_c1aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\one_v3_c1aug_bw.png",
+      "bratio": 0.0346,
+      "score": 13.25,
+      "w": 12,
+      "h": 17
+    },
+    {
+      "variant": 4,
+      "page": "c1*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\one_v4_c1aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\one_v4_c1aug_bw.png",
+      "bratio": 0.0346,
+      "score": 13.25,
+      "w": 12,
+      "h": 16
+    }
+  ],
+  "p": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\p_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\p_v0_c3_bw.png",
+      "bratio": 0.5521,
+      "score": 13.718,
+      "w": 17,
+      "h": 22
+    },
+    {
+      "variant": 1,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\p_v1_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\p_v1_c3_bw.png",
+      "bratio": 0.556,
+      "score": 13.432,
+      "w": 17,
+      "h": 23
+    },
+    {
+      "variant": 2,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\p_v2_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\p_v2_c3aug_bw.png",
+      "bratio": 0.5521,
+      "score": 13.218,
+      "w": 17,
+      "h": 22
+    },
+    {
+      "variant": 3,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\p_v3_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\p_v3_c3aug_bw.png",
+      "bratio": 0.556,
+      "score": 12.932,
+      "w": 17,
+      "h": 23
+    },
+    {
+      "variant": 4,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\p_v4_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\p_v4_c3aug_bw.png",
+      "bratio": 0.5521,
+      "score": 13.218,
+      "w": 17,
+      "h": 22
+    }
+  ],
+  "period": [
+    {
+      "variant": 0,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\period_v0_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\period_v0_c1_bw.png",
+      "bratio": 0.3,
+      "score": 13.75,
+      "w": 3,
+      "h": 4
+    },
+    {
+      "variant": 1,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\period_v1_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\period_v1_c1_bw.png",
+      "bratio": 0.4,
+      "score": 13.75,
+      "w": 3,
+      "h": 3
+    },
+    {
+      "variant": 2,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\period_v2_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\period_v2_c1_bw.png",
+      "bratio": 0.4,
+      "score": 13.75,
+      "w": 3,
+      "h": 3
+    },
+    {
+      "variant": 3,
+      "page": "c1*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\period_v3_c1aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\period_v3_c1aug_bw.png",
+      "bratio": 0.3,
+      "score": 13.25,
+      "w": 3,
+      "h": 4
+    },
+    {
+      "variant": 4,
+      "page": "c1*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\period_v4_c1aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\period_v4_c1aug_bw.png",
+      "bratio": 0.4,
+      "score": 13.25,
+      "w": 3,
+      "h": 3
+    }
+  ],
+  "q": [
+    {
+      "variant": 0,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\q_v0_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\q_v0_c1_bw.png",
+      "bratio": 0.6119,
+      "score": 13.749,
+      "w": 12,
+      "h": 29
+    },
+    {
+      "variant": 1,
+      "page": "c1*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\q_v1_c1aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\q_v1_c1aug_bw.png",
+      "bratio": 0.6119,
+      "score": 13.249,
+      "w": 12,
+      "h": 31
+    },
+    {
+      "variant": 2,
+      "page": "c1*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\q_v2_c1aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\q_v2_c1aug_bw.png",
+      "bratio": 0.6119,
+      "score": 13.249,
+      "w": 12,
+      "h": 29
+    },
+    {
+      "variant": 3,
+      "page": "c1*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\q_v3_c1aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\q_v3_c1aug_bw.png",
+      "bratio": 0.6119,
+      "score": 13.249,
+      "w": 12,
+      "h": 31
+    },
+    {
+      "variant": 4,
+      "page": "c1*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\q_v4_c1aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\q_v4_c1aug_bw.png",
+      "bratio": 0.6119,
+      "score": 13.249,
+      "w": 12,
+      "h": 29
+    }
+  ],
+  "quotedbl": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedbl_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedbl_v0_c3_bw.png",
+      "bratio": -0.25,
+      "score": 13.849,
+      "w": 8,
+      "h": 9
+    },
+    {
+      "variant": 1,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedbl_v1_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedbl_v1_c3_bw.png",
+      "bratio": -0.25,
+      "score": 13.849,
+      "w": 8,
+      "h": 8
+    },
+    {
+      "variant": 2,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedbl_v2_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedbl_v2_c3_bw.png",
+      "bratio": -0.25,
+      "score": 13.75,
+      "w": 9,
+      "h": 7
+    },
+    {
+      "variant": 3,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedbl_v3_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedbl_v3_c3aug_bw.png",
+      "bratio": -0.25,
+      "score": 13.349,
+      "w": 8,
+      "h": 9
+    },
+    {
+      "variant": 4,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedbl_v4_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedbl_v4_c3aug_bw.png",
+      "bratio": -0.25,
+      "score": 13.349,
+      "w": 9,
+      "h": 8
+    }
+  ],
+  "quotedblleft": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblleft_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblleft_v0_c3_bw.png",
+      "bratio": -0.25,
+      "score": 13.849,
+      "w": 8,
+      "h": 7
+    },
+    {
+      "variant": 1,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblleft_v1_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblleft_v1_c3_bw.png",
+      "bratio": -0.25,
+      "score": 13.849,
+      "w": 8,
+      "h": 9
+    },
+    {
+      "variant": 2,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblleft_v2_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblleft_v2_c3_bw.png",
+      "bratio": -0.25,
+      "score": 13.749,
+      "w": 9,
+      "h": 7
+    },
+    {
+      "variant": 3,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblleft_v3_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblleft_v3_c2_bw.png",
+      "bratio": -0.25,
+      "score": 13.703,
+      "w": 9,
+      "h": 10
+    },
+    {
+      "variant": 4,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblleft_v4_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblleft_v4_c2_bw.png",
+      "bratio": -0.25,
+      "score": 13.676,
+      "w": 8,
+      "h": 8
+    }
+  ],
+  "quotedblright": [
+    {
+      "variant": 0,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblright_v0_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblright_v0_c2_bw.png",
+      "bratio": -0.25,
+      "score": 13.85,
+      "w": 8,
+      "h": 9
+    },
+    {
+      "variant": 1,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblright_v1_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblright_v1_c3_bw.png",
+      "bratio": -0.25,
+      "score": 13.849,
+      "w": 8,
+      "h": 8
+    },
+    {
+      "variant": 2,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblright_v2_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblright_v2_c2_bw.png",
+      "bratio": -0.25,
+      "score": 13.825,
+      "w": 7,
+      "h": 6
+    },
+    {
+      "variant": 3,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblright_v3_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblright_v3_c3_bw.png",
+      "bratio": -0.25,
+      "score": 13.75,
+      "w": 9,
+      "h": 8
+    },
+    {
+      "variant": 4,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblright_v4_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\quotedblright_v4_c3_bw.png",
+      "bratio": -0.25,
+      "score": 13.749,
+      "w": 7,
+      "h": 8
+    }
+  ],
+  "r": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\r_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\r_v0_c3_bw.png",
+      "bratio": 0.1336,
+      "score": 13.553,
+      "w": 14,
+      "h": 14
+    },
+    {
+      "variant": 1,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\r_v1_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\r_v1_c3aug_bw.png",
+      "bratio": 0.1336,
+      "score": 13.053,
+      "w": 13,
+      "h": 14
+    },
+    {
+      "variant": 2,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\r_v2_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\r_v2_c3aug_bw.png",
+      "bratio": 0.1336,
+      "score": 13.053,
+      "w": 15,
+      "h": 14
+    },
+    {
+      "variant": 3,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\r_v3_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\r_v3_c3aug_bw.png",
+      "bratio": 0.1336,
+      "score": 13.053,
+      "w": 14,
+      "h": 15
+    },
+    {
+      "variant": 4,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\r_v4_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\r_v4_c3aug_bw.png",
+      "bratio": 0.1336,
+      "score": 13.053,
+      "w": 14,
+      "h": 14
+    }
+  ],
+  "s": [
+    {
+      "variant": 0,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\s_v0_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\s_v0_c2_bw.png",
+      "bratio": -0.0426,
+      "score": 13.892,
+      "w": 15,
+      "h": 14
+    },
+    {
+      "variant": 1,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\s_v1_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\s_v1_c2_bw.png",
+      "bratio": 0.0326,
+      "score": 13.744,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "variant": 2,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\s_v2_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\s_v2_c2_bw.png",
+      "bratio": -0.0444,
+      "score": 13.725,
+      "w": 18,
+      "h": 16
+    },
+    {
+      "variant": 3,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\s_v3_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\s_v3_c1_bw.png",
+      "bratio": -0.0141,
+      "score": 12.393,
+      "w": 16,
+      "h": 15
+    },
+    {
+      "variant": 4,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\s_v4_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\s_v4_c2aug_bw.png",
+      "bratio": -0.0426,
+      "score": 13.392,
+      "w": 15,
+      "h": 14
+    }
+  ],
+  "semicolon": [
+    {
+      "variant": 0,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\semicolon_v0_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\semicolon_v0_c2_bw.png",
+      "bratio": 0.3531,
+      "score": 13.663,
+      "w": 9,
+      "h": 19
+    },
+    {
+      "variant": 1,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\semicolon_v1_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\semicolon_v1_c2_bw.png",
+      "bratio": 0.3329,
+      "score": 13.619,
+      "w": 5,
+      "h": 18
+    },
+    {
+      "variant": 2,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\semicolon_v2_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\semicolon_v2_c2_bw.png",
+      "bratio": 0.3208,
+      "score": 13.539,
+      "w": 7,
+      "h": 21
+    },
+    {
+      "variant": 3,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\semicolon_v3_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\semicolon_v3_c2aug_bw.png",
+      "bratio": 0.3531,
+      "score": 13.163,
+      "w": 8,
+      "h": 19
+    },
+    {
+      "variant": 4,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\semicolon_v4_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\semicolon_v4_c2aug_bw.png",
+      "bratio": 0.3329,
+      "score": 13.119,
+      "w": 6,
+      "h": 18
+    }
+  ],
+  "slash": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\slash_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\slash_v0_c3_bw.png",
+      "bratio": 0.0935,
+      "score": 13.95,
+      "w": 16,
+      "h": 23
+    },
+    {
+      "variant": 1,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\slash_v1_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\slash_v1_c1_bw.png",
+      "bratio": -0.0273,
+      "score": 13.85,
+      "w": 11,
+      "h": 18
+    },
+    {
+      "variant": 2,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\slash_v2_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\slash_v2_c1_bw.png",
+      "bratio": 0.0026,
+      "score": 13.85,
+      "w": 17,
+      "h": 20
+    },
+    {
+      "variant": 3,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\slash_v3_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\slash_v3_c3_bw.png",
+      "bratio": 0.1389,
+      "score": 13.85,
+      "w": 14,
+      "h": 20
+    },
+    {
+      "variant": 4,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\slash_v4_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\slash_v4_c3aug_bw.png",
+      "bratio": 0.0935,
+      "score": 13.45,
+      "w": 16,
+      "h": 23
+    }
+  ],
+  "t": [
+    {
+      "variant": 0,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\t_v0_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\t_v0_c2_bw.png",
+      "bratio": 0.0809,
+      "score": 13.842,
+      "w": 15,
+      "h": 20
+    },
+    {
+      "variant": 1,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\t_v1_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\t_v1_c2_bw.png",
+      "bratio": 0.0004,
+      "score": 13.834,
+      "w": 18,
+      "h": 19
+    },
+    {
+      "variant": 2,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\t_v2_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\t_v2_c3_bw.png",
+      "bratio": 0.031,
+      "score": 13.832,
+      "w": 13,
+      "h": 18
+    },
+    {
+      "variant": 3,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\t_v3_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\t_v3_c2_bw.png",
+      "bratio": -0.0621,
+      "score": 13.829,
+      "w": 16,
+      "h": 19
+    },
+    {
+      "variant": 4,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\t_v4_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\t_v4_c2_bw.png",
+      "bratio": 0.0919,
+      "score": 13.182,
+      "w": 15,
+      "h": 20
+    }
+  ],
+  "two": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\two_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\two_v0_c3_bw.png",
+      "bratio": 0.0674,
+      "score": 13.929,
+      "w": 13,
+      "h": 19
+    },
+    {
+      "variant": 1,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\two_v1_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\two_v1_c1_bw.png",
+      "bratio": 0.0263,
+      "score": 13.748,
+      "w": 13,
+      "h": 20
+    },
+    {
+      "variant": 2,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\two_v2_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\two_v2_c1_bw.png",
+      "bratio": 0.1725,
+      "score": 13.364,
+      "w": 13,
+      "h": 19
+    },
+    {
+      "variant": 3,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\two_v3_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\two_v3_c3_bw.png",
+      "bratio": 0.0942,
+      "score": 13.098,
+      "w": 10,
+      "h": 20
+    },
+    {
+      "variant": 4,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\two_v4_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\two_v4_c3aug_bw.png",
+      "bratio": 0.0674,
+      "score": 13.429,
+      "w": 12,
+      "h": 20
+    }
+  ],
+  "u": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\u_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\u_v0_c3_bw.png",
+      "bratio": 0.1455,
+      "score": 13.816,
+      "w": 10,
+      "h": 11
+    },
+    {
+      "variant": 1,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\u_v1_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\u_v1_c3_bw.png",
+      "bratio": 0.08,
+      "score": 13.711,
+      "w": 13,
+      "h": 8
+    },
+    {
+      "variant": 2,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\u_v2_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\u_v2_c1_bw.png",
+      "bratio": 0.3369,
+      "score": 13.408,
+      "w": 13,
+      "h": 12
+    },
+    {
+      "variant": 3,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\u_v3_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\u_v3_c2_bw.png",
+      "bratio": 0.0006,
+      "score": 13.304,
+      "w": 13,
+      "h": 15
+    },
+    {
+      "variant": 4,
+      "page": "c1",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\u_v4_c1_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\u_v4_c1_bw.png",
+      "bratio": 0.2532,
+      "score": 13.114,
+      "w": 12,
+      "h": 11
+    }
+  ],
+  "v": [
+    {
+      "variant": 0,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\v_v0_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\v_v0_c2_bw.png",
+      "bratio": 0.0657,
+      "score": 12.318,
+      "w": 17,
+      "h": 12
+    },
+    {
+      "variant": 1,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\v_v1_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\v_v1_c2aug_bw.png",
+      "bratio": 0.0657,
+      "score": 11.818,
+      "w": 16,
+      "h": 12
+    },
+    {
+      "variant": 2,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\v_v2_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\v_v2_c2aug_bw.png",
+      "bratio": 0.0657,
+      "score": 11.818,
+      "w": 17,
+      "h": 12
+    },
+    {
+      "variant": 3,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\v_v3_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\v_v3_c2aug_bw.png",
+      "bratio": 0.0657,
+      "score": 11.818,
+      "w": 16,
+      "h": 12
+    },
+    {
+      "variant": 4,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\v_v4_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\v_v4_c2aug_bw.png",
+      "bratio": 0.0657,
+      "score": 11.818,
+      "w": 17,
+      "h": 12
+    }
+  ],
+  "x": [
+    {
+      "variant": 0,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\x_v0_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\x_v0_c2_bw.png",
+      "bratio": 0.0176,
+      "score": 13.946,
+      "w": 15,
+      "h": 13
+    },
+    {
+      "variant": 1,
+      "page": "c2",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\x_v1_c2_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\x_v1_c2_bw.png",
+      "bratio": 0.2,
+      "score": 13.848,
+      "w": 12,
+      "h": 13
+    },
+    {
+      "variant": 2,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\x_v2_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\x_v2_c3_bw.png",
+      "bratio": -0.0145,
+      "score": 13.45,
+      "w": 17,
+      "h": 12
+    },
+    {
+      "variant": 3,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\x_v3_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\x_v3_c2aug_bw.png",
+      "bratio": 0.0176,
+      "score": 13.446,
+      "w": 15,
+      "h": 13
+    },
+    {
+      "variant": 4,
+      "page": "c2*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\x_v4_c2aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\x_v4_c2aug_bw.png",
+      "bratio": 0.2,
+      "score": 13.348,
+      "w": 13,
+      "h": 12
+    }
+  ],
+  "y": [
+    {
+      "variant": 0,
+      "page": "c3",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\y_v0_c3_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\y_v0_c3_bw.png",
+      "bratio": 0.5326,
+      "score": 13.934,
+      "w": 19,
+      "h": 23
+    },
+    {
+      "variant": 1,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\y_v1_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\y_v1_c3aug_bw.png",
+      "bratio": 0.5326,
+      "score": 13.434,
+      "w": 18,
+      "h": 23
+    },
+    {
+      "variant": 2,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\y_v2_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\y_v2_c3aug_bw.png",
+      "bratio": 0.5326,
+      "score": 13.434,
+      "w": 21,
+      "h": 21
+    },
+    {
+      "variant": 3,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\y_v3_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\y_v3_c3aug_bw.png",
+      "bratio": 0.5326,
+      "score": 13.434,
+      "w": 19,
+      "h": 23
+    },
+    {
+      "variant": 4,
+      "page": "c3*",
+      "od_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\y_v4_c3aug_od.png",
+      "bw_path": "C:\\Users\\P16\\.gemini\\antigravity\\scratch\\vietnamese-handwriting-font\\work\\stage1_clean\\personal_crops_v2\\y_v4_c3aug_bw.png",
+      "bratio": 0.5326,
+      "score": 13.434,
+      "w": 20,
+      "h": 23
+    }
+  ]
+}

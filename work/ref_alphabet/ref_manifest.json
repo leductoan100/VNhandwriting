@@ -1,0 +1,250 @@
+{
+  "a": {
+    "glyph_name": "a",
+    "bw_file": "ref_a_bw.png",
+    "gray_file": "ref_a_gray.png",
+    "w": 92,
+    "h": 67,
+    "baseline_ratio_from_bottom": -0.0597
+  },
+  "uni0103": {
+    "glyph_name": "uni0103",
+    "bw_file": "ref_uni0103_bw.png",
+    "gray_file": "ref_uni0103_gray.png",
+    "w": 92,
+    "h": 89,
+    "baseline_ratio_from_bottom": -0.0449
+  },
+  "mark_breve": {
+    "glyph_name": "mark_breve",
+    "bw_file": "ref_mark_breve_bw.png",
+    "baseline_ratio_from_bottom": 0.0
+  },
+  "uni00E2": {
+    "glyph_name": "uni00E2",
+    "bw_file": "ref_uni00E2_bw.png",
+    "gray_file": "ref_uni00E2_gray.png",
+    "w": 93,
+    "h": 88,
+    "baseline_ratio_from_bottom": -0.0568
+  },
+  "mark_circumflex": {
+    "glyph_name": "mark_circumflex",
+    "bw_file": "ref_mark_circumflex_bw.png",
+    "baseline_ratio_from_bottom": 0.0
+  },
+  "b": {
+    "glyph_name": "b",
+    "bw_file": "ref_b_bw.png",
+    "gray_file": "ref_b_gray.png",
+    "w": 79,
+    "h": 119,
+    "baseline_ratio_from_bottom": 0.2185
+  },
+  "c": {
+    "glyph_name": "c",
+    "bw_file": "ref_c_bw.png",
+    "gray_file": "ref_c_gray.png",
+    "w": 62,
+    "h": 67,
+    "baseline_ratio_from_bottom": 0.0597
+  },
+  "d": {
+    "glyph_name": "d",
+    "bw_file": "ref_d_bw.png",
+    "gray_file": "ref_d_gray.png",
+    "w": 75,
+    "h": 101,
+    "baseline_ratio_from_bottom": 0.0792
+  },
+  "dcroat": {
+    "glyph_name": "dcroat",
+    "bw_file": "ref_dcroat_bw.png",
+    "gray_file": "ref_dcroat_gray.png",
+    "w": 74,
+    "h": 101,
+    "baseline_ratio_from_bottom": 0.0792
+  },
+  "e": {
+    "glyph_name": "e",
+    "bw_file": "ref_e_bw.png",
+    "gray_file": "ref_e_gray.png",
+    "w": 65,
+    "h": 67,
+    "baseline_ratio_from_bottom": -0.0448
+  },
+  "uni00EA": {
+    "glyph_name": "uni00EA",
+    "bw_file": "ref_uni00EA_bw.png",
+    "gray_file": "ref_uni00EA_gray.png",
+    "w": 65,
+    "h": 93,
+    "baseline_ratio_from_bottom": 0.0
+  },
+  "g": {
+    "glyph_name": "g",
+    "bw_file": "ref_g_bw.png",
+    "gray_file": "ref_g_gray.png",
+    "w": 67,
+    "h": 137,
+    "baseline_ratio_from_bottom": 0.3066
+  },
+  "h": {
+    "glyph_name": "h",
+    "bw_file": "ref_h_bw.png",
+    "gray_file": "ref_h_gray.png",
+    "w": 84,
+    "h": 136,
+    "baseline_ratio_from_bottom": 0.2941
+  },
+  "i": {
+    "glyph_name": "i",
+    "bw_file": "ref_i_bw.png",
+    "gray_file": "ref_i_gray.png",
+    "w": 48,
+    "h": 91,
+    "baseline_ratio_from_bottom": 0.0
+  },
+  "dotlessi": {
+    "glyph_name": "dotlessi",
+    "bw_file": "ref_dotlessi_bw.png",
+    "gray_file": "ref_dotlessi_gray.png",
+    "baseline_ratio_from_bottom": 0.0
+  },
+  "k": {
+    "glyph_name": "k",
+    "bw_file": "ref_k_bw.png",
+    "gray_file": "ref_k_gray.png",
+    "w": 82,
+    "h": 137,
+    "baseline_ratio_from_bottom": 0.2336
+  },
+  "l": {
+    "glyph_name": "l",
+    "bw_file": "ref_l_bw.png",
+    "gray_file": "ref_l_gray.png",
+    "w": 57,
+    "h": 137,
+    "baseline_ratio_from_bottom": 0.1752
+  },
+  "m": {
+    "glyph_name": "m",
+    "bw_file": "ref_m_bw.png",
+    "gray_file": "ref_m_gray.png",
+    "w": 134,
+    "h": 55,
+    "baseline_ratio_from_bottom": -0.0182
+  },
+  "n": {
+    "glyph_name": "n",
+    "bw_file": "ref_n_bw.png",
+    "gray_file": "ref_n_gray.png",
+    "w": 117,
+    "h": 68,
+    "baseline_ratio_from_bottom": 0.0147
+  },
+  "o": {
+    "glyph_name": "o",
+    "bw_file": "ref_o_bw.png",
+    "gray_file": "ref_o_gray.png",
+    "w": 60,
+    "h": 67,
+    "baseline_ratio_from_bottom": 0.0
+  },
+  "uni00F4": {
+    "glyph_name": "uni00F4",
+    "bw_file": "ref_uni00F4_bw.png",
+    "gray_file": "ref_uni00F4_gray.png",
+    "w": 61,
+    "h": 91,
+    "baseline_ratio_from_bottom": 0.011
+  },
+  "uni01A1": {
+    "glyph_name": "uni01A1",
+    "bw_file": "ref_uni01A1_bw.png",
+    "gray_file": "ref_uni01A1_gray.png",
+    "w": 65,
+    "h": 77,
+    "baseline_ratio_from_bottom": 0.0
+  },
+  "p": {
+    "glyph_name": "p",
+    "bw_file": "ref_p_bw.png",
+    "gray_file": "ref_p_gray.png",
+    "w": 76,
+    "h": 110,
+    "baseline_ratio_from_bottom": 0.3818
+  },
+  "q": {
+    "glyph_name": "q",
+    "bw_file": "ref_q_bw.png",
+    "gray_file": "ref_q_gray.png",
+    "w": 50,
+    "h": 110,
+    "baseline_ratio_from_bottom": 0.3727
+  },
+  "r": {
+    "glyph_name": "r",
+    "bw_file": "ref_r_bw.png",
+    "gray_file": "ref_r_gray.png",
+    "w": 83,
+    "h": 71,
+    "baseline_ratio_from_bottom": -0.0845
+  },
+  "s": {
+    "glyph_name": "s",
+    "bw_file": "ref_s_bw.png",
+    "gray_file": "ref_s_gray.png",
+    "w": 71,
+    "h": 81,
+    "baseline_ratio_from_bottom": 0.0062
+  },
+  "t": {
+    "glyph_name": "t",
+    "bw_file": "ref_t_bw.png",
+    "gray_file": "ref_t_gray.png",
+    "w": 44,
+    "h": 83,
+    "baseline_ratio_from_bottom": 0.0542
+  },
+  "u": {
+    "glyph_name": "u",
+    "bw_file": "ref_u_bw.png",
+    "gray_file": "ref_u_gray.png",
+    "w": 93,
+    "h": 67,
+    "baseline_ratio_from_bottom": -0.0075
+  },
+  "uni01B0": {
+    "glyph_name": "uni01B0",
+    "bw_file": "ref_uni01B0_bw.png",
+    "gray_file": "ref_uni01B0_gray.png",
+    "w": 92,
+    "h": 79,
+    "baseline_ratio_from_bottom": -0.0063
+  },
+  "v": {
+    "glyph_name": "v",
+    "bw_file": "ref_v_bw.png",
+    "gray_file": "ref_v_gray.png",
+    "w": 109,
+    "h": 66,
+    "baseline_ratio_from_bottom": -0.0076
+  },
+  "x": {
+    "glyph_name": "x",
+    "bw_file": "ref_x_bw.png",
+    "gray_file": "ref_x_gray.png",
+    "w": 105,
+    "h": 67,
+    "baseline_ratio_from_bottom": 0.0224
+  },
+  "y": {
+    "glyph_name": "y",
+    "bw_file": "ref_y_bw.png",
+    "gray_file": "ref_y_gray.png",
+    "w": 68,
+    "h": 121,
+    "baseline_ratio_from_bottom": 0.1364
+  }
+}
