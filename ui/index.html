@@ -981,6 +981,10 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
           <span id="stat-words"><strong>Số từ:</strong> 0</span>
           <span id="stat-chars"><strong>Số ký tự:</strong> 0</span>
           <span style="color:#1d4ed8;font-weight:600;" id="stat-atlas">Đang tải bộ vector 5 biến thể...</span>
+          <span style="margin-left:auto;display:flex;gap:6px;align-items:center;">
+            <button class="pg-btn" style="background:#dcfce7;border-color:#86efac;color:#166534;" onclick="saveProjectToServer(true)" title="Lưu toàn bộ trang PDF, ô chữ &amp; nét vẽ lên máy chủ để mở đồng bộ trên Edge">💾 Lưu (Đồng bộ Edge)</button>
+            <button class="pg-btn" onclick="loadProjectFromServer(true)" title="Tải lại bản đã lưu mới nhất từ máy chủ">🔄 Nạp lại</button>
+          </span>
         </div>
 
         <!-- PAINT-STYLE DRAWING TOOLBAR (STICKY ABOVE PAGES) -->
@@ -2100,6 +2104,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
         renderRAF = null;
         renderAllPages(window.devicePixelRatio || 2, false);
       });
+      scheduleProjectAutoSave();
     }
 
     // ==================== PAGE BACKGROUND PAINTER ====================
@@ -2947,7 +2952,106 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       render() { return renderAllPages(window.devicePixelRatio || 2, false); },
       exportPNG() { exportHighResPNG(); },
       printPDF() { printCleanDocument(); },
+      saveProject() { return saveProjectToServer(false); },
+      loadProject() { return loadProjectFromServer(false); },
     };
+
+    // ==================== SERVER-SIDE PROJECT SAVE / LIVE EDGE SYNC ====================
+    let _autoSaveTimer = null;
+    let _isLoadingProject = false;
+
+    function scheduleProjectAutoSave() {
+      if (_isLoadingProject) return;
+      clearTimeout(_autoSaveTimer);
+      _autoSaveTimer = setTimeout(() => { saveProjectToServer(false); }, 1400);
+    }
+
+    async function saveProjectToServer(showNotice = false) {
+      try {
+        const stateObj = {
+          version: 1,
+          savedAt: Date.now(),
+          continuousText: document.getElementById('editor-input').value || '',
+          paper: document.getElementById('sel-paper').value,
+          pageSize: document.getElementById('sel-pagesize').value,
+          inkHex: currentInkHex,
+          pages: docPages.map(pg => ({
+            id: pg.id,
+            bgType: pg.bgType,
+            bgDataUrl: pg.bgDataUrl || null,
+            bgLabel: pg.bgLabel || 'Giấy mẫu',
+            boxes: (pg.boxes || []).map(b => ({ ...b })),
+            drawings: JSON.parse(JSON.stringify(pg.drawings || [])),
+          })),
+        };
+        const res = await fetch('/api/project_state', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ state: stateObj }),
+        });
+        const j = await res.json();
+        if (j.ok && showNotice) {
+          showToast('Đã lưu dự án lên máy chủ! Mở Edge tại http://127.0.0.1:8765 (hoặc nhấn F5) để xem y nguyên.');
+        }
+        return !!j.ok;
+      } catch (e) {
+        if (showNotice) showToast('Lỗi lưu dự án: ' + e.message);
+        return false;
+      }
+    }
+
+    async function loadProjectFromServer(showNotice = false) {
+      try {
+        const res = await fetch('/api/project_state?t=' + Date.now());
+        const j = await res.json();
+        if (!j.ok || !j.exists || !j.state || !Array.isArray(j.state.pages) || j.state.pages.length === 0) {
+          if (showNotice) showToast('Chưa có dự án nào được lưu trên máy chủ.');
+          return false;
+        }
+        _isLoadingProject = true;
+        const st = j.state;
+        const loadedPages = [];
+        for (const pg of st.pages) {
+          let bgImg = null;
+          if (pg.bgDataUrl) {
+            try { bgImg = await loadImageFromDataUrl(pg.bgDataUrl); } catch (e) {}
+          }
+          loadedPages.push({
+            id: pg.id || genUid('pg'),
+            bgType: pg.bgType || 'template',
+            bgDataUrl: pg.bgDataUrl || null,
+            bgImg,
+            bgLabel: pg.bgLabel || 'Giấy mẫu',
+            boxes: Array.isArray(pg.boxes) ? pg.boxes : [],
+            drawings: Array.isArray(pg.drawings) ? pg.drawings : [],
+          });
+        }
+        docPages = loadedPages;
+        activePageIdx = 0;
+        selectedBoxRef = null;
+        uploadedPaperImg = loadedPages.find(p => p.bgImg)?.bgImg || null;
+        if (typeof st.continuousText === 'string') {
+          document.getElementById('editor-input').value = st.continuousText;
+          userEditedContinuousText = true;
+        }
+        if (st.paper) document.getElementById('sel-paper').value = st.paper;
+        if (st.pageSize) document.getElementById('sel-pagesize').value = st.pageSize;
+        if (st.inkHex) {
+          currentInkHex = st.inkHex;
+          const inpC = document.getElementById('inp-ink-color');
+          if (inpC) inpC.value = st.inkHex;
+        }
+        syncBoxInspector(false);
+        _isLoadingProject = false;
+        renderAllPages(window.devicePixelRatio || 2, false);
+        if (showNotice) showToast(`Đã nạp ${loadedPages.length} trang từ máy chủ!`);
+        return true;
+      } catch (e) {
+        _isLoadingProject = false;
+        if (showNotice) showToast('Lỗi nạp dự án: ' + e.message);
+        return false;
+      }
+    }
 
     function printCleanDocument() {
       renderAllPages(3.0, true); // Render crisp 3x print resolution without margin guide lines
@@ -3269,10 +3373,13 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       }
     }
 
-    // Boot
+    // Boot: load atlas, then auto-restore saved project (live Edge sync!), then render
     initStudioDropdown();
     syncLabels(readSettings());
-    loadAtlasAndStatus().then(() => scheduleRender());
+    loadAtlasAndStatus().then(async () => {
+      const restored = await loadProjectFromServer(false);
+      if (!restored) renderAllPages(window.devicePixelRatio || 2, false);
+    });
   </script>
 </body>
 </html>

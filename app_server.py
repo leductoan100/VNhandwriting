@@ -138,6 +138,19 @@ class AppHandler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         route = parsed.path
 
+        if route == "/api/project_state":
+            state_path = os.path.join(PROJ, "work", "saved_project_state.json")
+            if os.path.exists(state_path):
+                try:
+                    with open(state_path, "r", encoding="utf-8") as f:
+                        st = json.load(f)
+                    self._send_json({"ok": True, "exists": True, "state": st})
+                except Exception as e:
+                    self._send_json({"ok": False, "error": str(e)}, 500)
+            else:
+                self._send_json({"ok": True, "exists": False, "state": None})
+            return
+
         if route == "/api/status":
             prov_file = os.path.join(PROJ, "fonts", "glyph_provenance.json")
             prov = {}
@@ -255,6 +268,26 @@ class AppHandler(BaseHTTPRequestHandler):
                 compile_all_three_fonts()
 
             self._send_json({"ok": True, "saved_slots": slots, "ts": int(time.time())})
+            return
+
+        if parsed.path == "/api/project_state":
+            state_dir = os.path.join(PROJ, "work")
+            os.makedirs(state_dir, exist_ok=True)
+            state_path = os.path.join(state_dir, "saved_project_state.json")
+            if data.get("clear"):
+                if os.path.exists(state_path):
+                    os.remove(state_path)
+                self._send_json({"ok": True, "cleared": True, "ts": int(time.time())})
+                return
+            state_obj = data.get("state")
+            if not isinstance(state_obj, dict):
+                self._send_json({"ok": False, "error": "Missing state object"}, 400)
+                return
+            tmp_path = state_path + ".tmp"
+            with open(tmp_path, "w", encoding="utf-8") as f:
+                json.dump(state_obj, f, ensure_ascii=False)
+            os.replace(tmp_path, state_path)
+            self._send_json({"ok": True, "ts": int(time.time())})
             return
 
         if parsed.path == "/api/render_pdf":
