@@ -567,6 +567,18 @@
       pointer-events: none;
       z-index: 15;
     }
+    .marquee-rect {
+      position: absolute;
+      border: 1.5px dashed #2563eb;
+      background: rgba(37, 99, 235, 0.12);
+      pointer-events: none;
+      z-index: 30;
+      display: none;
+    }
+    .page-card.drop-hover {
+      outline: 3px dashed #2563eb;
+      outline-offset: 3px;
+    }
 
     .box-inspector {
       background: #eff6ff;
@@ -999,7 +1011,11 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
 
         <!-- PAINT-STYLE DRAWING TOOLBAR (STICKY ABOVE PAGES) -->
         <div class="paint-toolbar" id="paint-toolbar">
-          <button class="pt-btn active" id="pt-select" onclick="setPaintTool('select')" title="Chế độ chọn, di chuyển &amp; co giãn ô chữ Canva">🖱️ Chọn / Ô chữ</button>
+          <button class="pt-btn active" id="pt-select" onclick="setPaintTool('select')" title="Chế độ chọn, bôi đen kéo vùng, di chuyển &amp; co giãn ô chữ / ảnh (Ctrl+A, Ctrl+C, Ctrl+V)">🖱️ Chọn / Ô chữ</button>
+          <label class="pt-btn" style="background:#eff6ff;border-color:#93c5fd;color:#1d4ed8;cursor:pointer;" title="Chèn ảnh hoặc trang PDF thành khung nổi kéo thả (hoặc nhấn Ctrl+V để dán ảnh chụp màn hình!)">
+            🖼️ Chèn ảnh/PDF nổi
+            <input type="file" id="inp-insert-media" accept="image/*,.pdf,application/pdf" style="display:none" onchange="handleInsertMediaUpload(event)" />
+          </label>
           <div class="pt-sep"></div>
           <button class="pt-btn" id="pt-pen" onclick="setPaintTool('pen')" title="Bút vẽ tự do (vẽ đường cong đồ thị, chữ ký, công thức)">✏️ Bút vẽ</button>
           <button class="pt-btn" id="pt-line" onclick="setPaintTool('line')" title="Vẽ đường thẳng (giữ Shift để vẽ ngang/dọc thẳng tắp)">📏 Đường thẳng</button>
@@ -1139,8 +1155,158 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       { id: 'pg_init_1', bgType: 'template', bgDataUrl: null, bgImg: null, bgLabel: 'Giấy mẫu', boxes: [], drawings: [] }
     ];
     let activePageIdx = 0;
-    let selectedBoxRef = null; // { pageId, boxId }
+    let selectedBoxRef = null; // Primary selected box { pageId, boxId }
+    let selectedBoxIds = new Set(); // Multi-selection set of box IDs (for marquee bôi đen, Ctrl+A, Shift+Click!)
+    let internalClipboard = null;   // { items: [...cloned boxes], ts }
+    let marqueeState = null;        // { pageObj, pageIdx, cv, pageW, marqEl, x0, y0, x1, y1 }
     let dragState = null;      // Active mouse drag / resize session
+
+    function isBoxSelected(boxId) {
+      if (selectedBoxIds.has(boxId)) return true;
+      return !!(selectedBoxRef && selectedBoxRef.boxId === boxId);
+    }
+
+    function getAllSelectedBoxes() {
+      const out = [];
+      for (let p = 0; p < docPages.length; p++) {
+        const pg = docPages[p];
+        for (let bi = 0; bi < (pg.boxes || []).length; bi++) {
+          const b = pg.boxes[bi];
+          if (isBoxSelected(b.id)) out.push({ page: pg, pageIdx: p, box: b, boxIdx: bi });
+        }
+      }
+      return out;
+    }
+
+    function selectAllBoxesOnActivePage() {
+      const pg = docPages[Math.min(activePageIdx, docPages.length - 1)];
+      if (!pg || !pg.boxes || pg.boxes.length === 0) return;
+      selectedBoxIds.clear();
+      for (const b of pg.boxes) selectedBoxIds.add(b.id);
+      selectedBoxRef = { pageId: pg.id, boxId: pg.boxes[pg.boxes.length - 1].id };
+      syncBoxInspector(false);
+      scheduleRender();
+      showToast(`Đã chọn toàn bộ ${pg.boxes.length} đối tượng trên Trang ${activePageIdx + 1} (kéo di chuyển, Ctrl+C hoặc Delete).`);
+    }
+
+    function copySelectedBoxesToClipboard() {
+      const sel = getAllSelectedBoxes();
+      if (sel.length === 0) return false;
+      internalClipboard = {
+        ts: Date.now(),
+        items: sel.map(({ box }) => {
+          const clone = { ...box };
+          delete clone._img;
+          return clone;
+        }),
+      };
+      showToast(`Đã sao chép ${sel.length} đối tượng (nhấn Ctrl+V để dán).`);
+      return true;
+    }
+
+    async function pasteInternalClipboard() {
+      if (!internalClipboard || !internalClipboard.items || internalClipboard.items.length === 0) return false;
+      const pg = docPages[Math.min(activePageIdx, docPages.length - 1)];
+      if (!pg) return false;
+      if (!pg.boxes) pg.boxes = [];
+      selectedBoxIds.clear();
+      let lastId = null;
+      for (const src of internalClipboard.items) {
+        const copy = {
+          ...src,
+          id: genUid(src.type === 'image' ? 'img' : 'tb'),
+          x: Math.round((src.x || 100) + 18),
+          y: Math.round((src.y || 120) + 18),
+        };
+        if (copy.type === 'image' && copy.imgDataUrl) {
+          try { copy._img = await loadImageFromDataUrl(copy.imgDataUrl); } catch (e) {}
+        }
+        pg.boxes.push(copy);
+        selectedBoxIds.add(copy.id);
+        lastId = copy.id;
+      }
+      if (lastId) selectedBoxRef = { pageId: pg.id, boxId: lastId };
+      syncBoxInspector(false);
+      scheduleRender();
+      showToast(`Đã dán ${internalClipboard.items.length} đối tượng lên Trang ${activePageIdx + 1}!`);
+      return true;
+    }
+
+    async function addImageBoxOnPage(pIdx, dataUrl, initX = null, initY = null, label = '') {
+      const idx = Math.max(0, Math.min(docPages.length - 1, pIdx || 0));
+      activePageIdx = idx;
+      const pg = docPages[idx];
+      if (!pg.boxes) pg.boxes = [];
+      const img = await loadImageFromDataUrl(dataUrl);
+      const aspect = img.width / Math.max(1, img.height);
+      const defW = Math.min(460, Math.max(140, Math.round(img.width * 0.55)));
+      const defH = Math.max(60, Math.round(defW / Math.max(0.1, aspect)));
+      const box = {
+        id: genUid('img'),
+        type: 'image',
+        imgDataUrl: dataUrl,
+        _img: img,
+        label: label || 'Ảnh nổi',
+        x: initX !== null ? Math.round(initX) : 140,
+        y: initY !== null ? Math.round(initY) : 180,
+        w: defW,
+        h: defH,
+        aspect,
+      };
+      pg.boxes.push(box);
+      selectedBoxIds.clear();
+      selectedBoxIds.add(box.id);
+      selectedBoxRef = { pageId: pg.id, boxId: box.id };
+      setPaintTool('select');
+      syncBoxInspector(false);
+      scheduleRender();
+      return box.id;
+    }
+
+    async function insertFileAsFloatingMedia(file, pIdx, dropX = null, dropY = null) {
+      if (!file) return;
+      const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+      const dataUrl = await new Promise((resolve, reject) => {
+        const rd = new FileReader();
+        rd.onload = e => resolve(e.target.result);
+        rd.onerror = reject;
+        rd.readAsDataURL(file);
+      });
+      if (isPdf) {
+        showToast(`Đang tách ảnh từ file PDF "${file.name}" để chèn khung nổi...`);
+        const res = await fetch('/api/render_pdf', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pdf_base64: dataUrl, scale: 2.0 }),
+        });
+        const j = await res.json();
+        if (!j.ok || !j.pages || j.pages.length === 0) {
+          showToast('Lỗi đọc PDF: ' + (j.error || 'Không có trang nào'));
+          return;
+        }
+        for (let k = 0; k < j.pages.length; k++) {
+          const pgData = j.pages[k];
+          await addImageBoxOnPage(
+            pIdx,
+            pgData.data_url,
+            dropX !== null ? dropX + k * 24 : 110 + k * 24,
+            dropY !== null ? dropY + k * 24 : 140 + k * 24,
+            `${file.name} #${k + 1}`
+          );
+        }
+        showToast(`Đã chèn ${j.pages.length} khung ảnh từ PDF — bạn có thể kéo thả & co giãn tự do!`);
+      } else if (file.type.startsWith('image/')) {
+        await addImageBoxOnPage(pIdx, dataUrl, dropX, dropY, file.name);
+        showToast(`Đã chèn ảnh "${file.name}" — kéo thả & co giãn tự do!`);
+      }
+    }
+
+    async function handleInsertMediaUpload(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      await insertFileAsFloatingMedia(file, activePageIdx);
+      ev.target.value = '';
+    }
 
     // Paint-style drawing state
     let paintTool = 'select';  // 'select' | 'pen' | 'line' | 'arrow' | 'rect' | 'ellipse' | 'dot' | 'eraser'
@@ -1847,9 +2013,19 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       scheduleRender();
     }
 
-    function selectTextBox(pageId, boxId, focusInput = false) {
+    function selectTextBox(pageId, boxId, focusInput = false, additive = false) {
       const pIdx = docPages.findIndex(p => p.id === pageId);
       if (pIdx >= 0) activePageIdx = pIdx;
+      if (additive) {
+        if (selectedBoxIds.has(boxId)) {
+          selectedBoxIds.delete(boxId);
+        } else {
+          selectedBoxIds.add(boxId);
+        }
+      } else {
+        selectedBoxIds.clear();
+        selectedBoxIds.add(boxId);
+      }
       selectedBoxRef = { pageId, boxId };
       syncBoxInspector(focusInput);
       scheduleRender();
@@ -1857,6 +2033,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
 
     function deselectTextBox() {
       selectedBoxRef = null;
+      selectedBoxIds.clear();
       syncBoxInspector(false);
       scheduleRender();
     }
@@ -1864,7 +2041,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
     function syncBoxInspector(focusInput = false) {
       const panel = document.getElementById('box-inspector-panel');
       const found = findSelectedBox();
-      if (!found) {
+      if (!found || found.box.type === 'image') {
         panel.style.display = 'none';
         return;
       }
@@ -1956,16 +2133,38 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
     }
 
     function deleteSelectedBox() {
-      const found = findSelectedBox();
-      if (!found) return;
-      found.page.boxes.splice(found.boxIdx, 1);
+      const sel = getAllSelectedBoxes();
+      if (sel.length === 0) return;
+      const toRemove = new Set(sel.map(s => s.box.id));
+      for (const pg of docPages) {
+        if (pg.boxes) pg.boxes = pg.boxes.filter(b => !toRemove.has(b.id));
+      }
       selectedBoxRef = null;
+      selectedBoxIds.clear();
       syncBoxInspector(false);
       scheduleRender();
     }
 
-    // Global mouse drag / resize & 120fps Live-Overlay Paint drawing handlers
+    // Global mouse drag / resize / marquee bôi đen & 120fps Live-Overlay Paint handlers
     window.addEventListener('mousemove', (ev) => {
+      if (marqueeState) {
+        const { cv, pageW, marqEl } = marqueeState;
+        const rect = cv.getBoundingClientRect();
+        if (rect.width < 1) return;
+        const sc = rect.width / pageW;
+        marqueeState.x1 = (ev.clientX - rect.left) / sc;
+        marqueeState.y1 = (ev.clientY - rect.top) / sc;
+        const xMin = Math.min(marqueeState.x0, marqueeState.x1);
+        const yMin = Math.min(marqueeState.y0, marqueeState.y1);
+        const wM = Math.abs(marqueeState.x1 - marqueeState.x0);
+        const hM = Math.abs(marqueeState.y1 - marqueeState.y0);
+        marqEl.style.display = (wM > 3 || hM > 3) ? 'block' : 'none';
+        marqEl.style.left = xMin + 'px';
+        marqEl.style.top = yMin + 'px';
+        marqEl.style.width = wM + 'px';
+        marqEl.style.height = hM + 'px';
+        return;
+      }
       if (paintSession) {
         const { pageObj, cv, pageW, shape } = paintSession;
         const rect = cv.getBoundingClientRect();
@@ -2014,8 +2213,15 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       const dx = (ev.clientX - startClientX) / cssScale;
       const dy = (ev.clientY - startClientY) / cssScale;
       if (mode === 'move') {
-        box.x = Math.round(origX + dx);
-        box.y = Math.round(origY + dy);
+        if (dragState.groupItems && dragState.groupItems.length > 1) {
+          for (const item of dragState.groupItems) {
+            item.box.x = Math.round(item.origX + dx);
+            item.box.y = Math.round(item.origY + dy);
+          }
+        } else {
+          box.x = Math.round(origX + dx);
+          box.y = Math.round(origY + dy);
+        }
       } else if (mode === 'resize-r') {
         // Unlimited horizontal width expansion (only floor >= 30px)
         box.w = Math.max(30, Math.round(origW + dx));
@@ -2060,6 +2266,33 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
     });
 
     window.addEventListener('mouseup', () => {
+      if (marqueeState) {
+        const { pageObj, marqEl, x0, y0, x1, y1 } = marqueeState;
+        marqEl.style.display = 'none';
+        const rx0 = Math.min(x0, x1), rx1 = Math.max(x0, x1);
+        const ry0 = Math.min(y0, y1), ry1 = Math.max(y0, y1);
+        if ((rx1 - rx0) > 6 || (ry1 - ry0) > 6) {
+          selectedBoxIds.clear();
+          let lastId = null;
+          for (const b of (pageObj.boxes || [])) {
+            const bx0 = b.x;
+            const by0 = (b.type === 'image') ? b.y : (b.y - (b.fontSize || 24));
+            const bx1 = b.x + (b.w || 200);
+            const by1 = by0 + (b.h || 40);
+            if (bx0 <= rx1 && bx1 >= rx0 && by0 <= ry1 && by1 >= ry0) {
+              selectedBoxIds.add(b.id);
+              lastId = b.id;
+            }
+          }
+          selectedBoxRef = lastId ? { pageId: pageObj.id, boxId: lastId } : null;
+          syncBoxInspector(false);
+          scheduleRender();
+          if (selectedBoxIds.size > 0) {
+            showToast(`Đã chọn ${selectedBoxIds.size} đối tượng — kéo chuột di chuyển cả nhóm, Ctrl+C hoặc Delete.`);
+          }
+        }
+        marqueeState = null;
+      }
       if (paintSession) {
         const { pageObj, shape } = paintSession;
         if (shape && paintTool !== 'eraser') {
@@ -2082,26 +2315,86 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
     window.addEventListener('keydown', (ev) => {
       const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
       if (tag === 'textarea' || tag === 'input' || tag === 'select') return;
-      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') {
-        ev.preventDefault();
-        undoLastDrawing();
+      const ctrl = ev.ctrlKey || ev.metaKey;
+      const k = ev.key.toLowerCase();
+      if (ctrl && k === 'z') { ev.preventDefault(); undoLastDrawing(); return; }
+      if (ctrl && k === 'y') { ev.preventDefault(); redoLastDrawing(); return; }
+      if (ctrl && k === 'a') { ev.preventDefault(); selectAllBoxesOnActivePage(); return; }
+      if (ctrl && k === 'c') {
+        if (copySelectedBoxesToClipboard()) ev.preventDefault();
         return;
       }
-      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'y') {
-        ev.preventDefault();
-        redoLastDrawing();
-        return;
-      }
-      const found = findSelectedBox();
-      if (!found) return;
+      if (ctrl && k === 'd') { ev.preventDefault(); duplicateSelectedBox(); return; }
+
+      const sel = getAllSelectedBoxes();
+      if (sel.length === 0) return;
       const step = ev.shiftKey ? 5 : 1;
-      if (ev.key === 'ArrowLeft') { ev.preventDefault(); found.box.x -= step; scheduleRender(); }
-      else if (ev.key === 'ArrowRight') { ev.preventDefault(); found.box.x += step; scheduleRender(); }
-      else if (ev.key === 'ArrowUp') { ev.preventDefault(); found.box.y -= step; scheduleRender(); }
-      else if (ev.key === 'ArrowDown') { ev.preventDefault(); found.box.y += step; scheduleRender(); }
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); sel.forEach(s => s.box.x -= step); scheduleRender(); }
+      else if (ev.key === 'ArrowRight') { ev.preventDefault(); sel.forEach(s => s.box.x += step); scheduleRender(); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); sel.forEach(s => s.box.y -= step); scheduleRender(); }
+      else if (ev.key === 'ArrowDown') { ev.preventDefault(); sel.forEach(s => s.box.y += step); scheduleRender(); }
       else if (ev.key === 'Delete' || ev.key === 'Backspace') { ev.preventDefault(); deleteSelectedBox(); }
-      else if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'd') { ev.preventDefault(); duplicateSelectedBox(); }
       else if (ev.key === 'Escape') { deselectTextBox(); }
+    });
+
+    // Global Ctrl+V Paste handler: pastes external images (screenshots/Paint/Word/Web), external text, OR internal copied boxes!
+    window.addEventListener('paste', async (ev) => {
+      const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+      const dt = ev.clipboardData;
+      // 1. Check if clipboard contains an image (even if a textarea was focused, paste image onto page!)
+      if (dt && dt.items) {
+        for (const item of dt.items) {
+          if (item.type && item.type.startsWith('image/')) {
+            ev.preventDefault();
+            const blob = item.getAsFile();
+            if (blob) {
+              const reader = new FileReader();
+              reader.onload = async (e) => {
+                await addImageBoxOnPage(activePageIdx, e.target.result, 120, 160, 'Ảnh dán (Ctrl+V)');
+                showToast('Đã dán ảnh từ clipboard lên trang — kéo thả & co giãn tự do!');
+              };
+              reader.readAsDataURL(blob);
+            }
+            return;
+          }
+        }
+      }
+      // If typing inside an input/textarea, let native text paste work normally!
+      if (tag === 'textarea' || tag === 'input' || tag === 'select') return;
+
+      // 2. If user recently copied internal boxes (`Ctrl+C`), paste those first!
+      if (internalClipboard && internalClipboard.items && internalClipboard.items.length > 0) {
+        ev.preventDefault();
+        await pasteInternalClipboard();
+        return;
+      }
+
+      // 3. Otherwise, if clipboard has external plain text, create a new handwritten text box automatically!
+      const txt = dt ? dt.getData('text/plain') : '';
+      if (txt && txt.trim().length > 0) {
+        ev.preventDefault();
+        const idx = Math.max(0, Math.min(docPages.length - 1, activePageIdx));
+        const pg = docPages[idx];
+        const box = {
+          id: genUid('tb'),
+          text: txt,
+          x: 110,
+          y: 180,
+          w: 420,
+          h: null,
+          fontSize: null,
+          lineHeight: null,
+          align: 'left',
+          indent: 0,
+        };
+        pg.boxes.push(box);
+        selectedBoxIds.clear();
+        selectedBoxIds.add(box.id);
+        selectedBoxRef = { pageId: pg.id, boxId: box.id };
+        syncBoxInspector(false);
+        scheduleRender();
+        showToast('Đã dán văn bản thành ô chữ viết tay mới!');
+      }
     });
 
     function readSettings() {
@@ -2683,29 +2976,55 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
         cv.style.height = pageH + 'px';
         card.appendChild(cv);
 
-        // Dedicated 120fps transparent live paint canvas (never rebuilt mid-stroke!)
+        // Dedicated 120fps transparent live paint canvas + marquee rubber-band rect
         let liveCv = null;
+        let marqEl = null;
         if (!hideGuides) {
           liveCv = document.createElement('canvas');
           liveCv.className = 'paint-live-canvas';
           liveCv.width = Math.round(pageW * dprScale);
           liveCv.height = Math.round(pageH * dprScale);
           card.appendChild(liveCv);
+
+          marqEl = document.createElement('div');
+          marqEl.className = 'marquee-rect';
+          card.appendChild(marqEl);
+
+          // Drag & Drop external image or PDF file directly onto this page!
+          card.addEventListener('dragover', (ev) => {
+            ev.preventDefault();
+            card.classList.add('drop-hover');
+          });
+          card.addEventListener('dragleave', () => card.classList.remove('drop-hover'));
+          card.addEventListener('drop', async (ev) => {
+            ev.preventDefault();
+            card.classList.remove('drop-hover');
+            const files = ev.dataTransfer && ev.dataTransfer.files;
+            if (!files || files.length === 0) return;
+            const rect = cv.getBoundingClientRect();
+            const scaleCss = rect.width / pageW;
+            const dx = (ev.clientX - rect.left) / scaleCss;
+            const dy = (ev.clientY - rect.top) / scaleCss;
+            for (const f of files) {
+              await insertFileAsFloatingMedia(f, p, dx, dy);
+            }
+          });
         }
 
-        // Mouse interactions on canvas: either Paint drawing mode OR Canva select/double-click add text box!
+        // Mouse interactions on canvas: either Marquee Select (`bôi đen`) / Paint drawing OR Double-click add text box!
         if (!hideGuides) {
           cv.addEventListener('mousedown', (ev) => {
             activePageIdx = p;
-            if (paintTool === 'select') {
-              if (selectedBoxRef) deselectTextBox();
-              return;
-            }
-            ev.preventDefault();
             const rect = cv.getBoundingClientRect();
             const scaleCss = rect.width / pageW;
             const cx = (ev.clientX - rect.left) / scaleCss;
             const cy = (ev.clientY - rect.top) / scaleCss;
+            if (paintTool === 'select') {
+              if (!ev.shiftKey && (selectedBoxRef || selectedBoxIds.size > 0)) deselectTextBox();
+              marqueeState = { pageObj, pageIdx: p, cv, pageW, marqEl, x0: cx, y0: cy, x1: cx, y1: cy };
+              return;
+            }
+            ev.preventDefault();
             if (!pageObj.drawings) pageObj.drawings = [];
 
             if (paintTool === 'eraser') {
@@ -2773,38 +3092,49 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
 
         for (let bi = 0; bi < (pageObj.boxes || []).length; bi++) {
           const box = pageObj.boxes[bi];
-          const bFs = box.fontSize !== null ? box.fontSize : s.fontSize;
-          const bLh = box.lineHeight !== null ? box.lineHeight : s.lineHeight;
-          const bIndent = box.indent || 0;
-          const boxRes = tokenizeAndWrapText(box.text || '', Math.max(40, box.w), bFs, bIndent, s, occCounter, posRef);
+          const isImageBox = box.type === 'image';
+          let bFs = s.fontSize, bLh = s.lineHeight, lineCnt = 1, boxTop = box.y, boxH = box.h || 120;
 
-          drawHandwrittenLinesV4(ctx, boxRes.wrappedLines, {
-            startX: box.x,
-            maxW: Math.max(40, box.w),
-            firstBaselineY: box.y,
-            lineHeight: bLh,
-            indentPx: bIndent,
-            alignMode: box.align || 'left',
-            upmToPx: boxRes.upmToPx,
-            fontSize: bFs,
-            s,
-            ink,
-            pageSeed: (p + 1) * 53 + bi + 7,
-          });
+          if (isImageBox) {
+            boxTop = box.y;
+            boxH = Math.max(24, box.h || 120);
+            if (box._img && box._img.complete) {
+              ctx.drawImage(box._img, box.x, box.y, Math.max(24, box.w), boxH);
+            }
+          } else {
+            bFs = box.fontSize !== null && box.fontSize !== undefined ? box.fontSize : s.fontSize;
+            bLh = box.lineHeight !== null && box.lineHeight !== undefined ? box.lineHeight : s.lineHeight;
+            const bIndent = box.indent || 0;
+            const boxRes = tokenizeAndWrapText(box.text || '', Math.max(40, box.w), bFs, bIndent, s, occCounter, posRef);
+
+            drawHandwrittenLinesV4(ctx, boxRes.wrappedLines, {
+              startX: box.x,
+              maxW: Math.max(40, box.w),
+              firstBaselineY: box.y,
+              lineHeight: bLh,
+              indentPx: bIndent,
+              alignMode: box.align || 'left',
+              upmToPx: boxRes.upmToPx,
+              fontSize: bFs,
+              s,
+              ink,
+              pageSeed: (p + 1) * 53 + bi + 7,
+            });
+            lineCnt = Math.max(1, boxRes.wrappedLines.length);
+            const topOffset = bFs * 0.95;
+            boxTop = box.y - topOffset;
+            const autoH = Math.max(bFs * 1.45, (lineCnt - 1) * bLh + topOffset + bFs * 0.55);
+            boxH = (box.h !== null && box.h !== undefined) ? Math.max(24, box.h) : autoH;
+          }
 
           if (overlay) {
-            const lineCnt = Math.max(1, boxRes.wrappedLines.length);
-            const topOffset = bFs * 0.95;
-            const boxTop = box.y - topOffset;
-            const autoH = Math.max(bFs * 1.45, (lineCnt - 1) * bLh + topOffset + bFs * 0.55);
-            const boxH = (box.h !== null && box.h !== undefined) ? Math.max(24, box.h) : autoH;
-            const isSel = selectedBoxRef && selectedBoxRef.pageId === pageObj.id && selectedBoxRef.boxId === box.id;
+            const isSel = isBoxSelected(box.id);
 
             const boxEl = document.createElement('div');
             boxEl.className = 'canva-box' + (isSel ? ' selected' : '');
-            boxEl.style.left = (box.x - 4) + 'px';
+            boxEl.style.left = (isImageBox ? box.x : (box.x - 4)) + 'px';
             boxEl.style.top = boxTop + 'px';
-            boxEl.style.width = (box.w + 8) + 'px';
+            boxEl.style.width = (isImageBox ? box.w : (box.w + 8)) + 'px';
             boxEl.style.height = boxH + 'px';
 
             // Mini floating action bar on selected box
@@ -2824,7 +3154,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
             // Right-edge width resize handle
             const rHandle = document.createElement('div');
             rHandle.className = 'box-resize-r';
-            rHandle.title = 'Kéo ngang để đổi chiều rộng khung chữ';
+            rHandle.title = 'Kéo ngang để đổi chiều rộng khung';
             rHandle.addEventListener('mousedown', (ev) => {
               ev.stopPropagation();
               ev.preventDefault();
@@ -2839,10 +3169,10 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
             });
             boxEl.appendChild(rHandle);
 
-            // Bottom-edge height resize handle (multi-line -> giãn dòng; 1 dòng -> cỡ chữ)
+            // Bottom-edge height resize handle
             const bHandle = document.createElement('div');
             bHandle.className = 'box-resize-b';
-            bHandle.title = lineCnt >= 2 ? 'Kéo dọc để giãn/nén chiều cao & giãn dòng khớp dòng kẻ PDF' : 'Kéo dọc để chỉnh chiều cao (cỡ chữ)';
+            bHandle.title = 'Kéo dọc để đổi chiều cao khung (không giới hạn)';
             bHandle.addEventListener('mousedown', (ev) => {
               ev.stopPropagation();
               ev.preventDefault();
@@ -2857,10 +3187,10 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
             });
             boxEl.appendChild(bHandle);
 
-            // Bottom-right corner handle (Canva proportional scale)
+            // Bottom-right corner handle
             const brHandle = document.createElement('div');
             brHandle.className = 'box-resize-br';
-            brHandle.title = 'Kéo góc để phóng to / thu nhỏ toàn bộ ô chữ theo tỷ lệ (như Canva)';
+            brHandle.title = 'Kéo góc mở rộng 2 chiều tự do (giữ Shift để giữ tỷ lệ)';
             brHandle.addEventListener('mousedown', (ev) => {
               ev.stopPropagation();
               ev.preventDefault();
@@ -2875,12 +3205,21 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
             });
             boxEl.appendChild(brHandle);
 
-            // Drag to move
+            // Drag to move (supports multi-selection group move & Shift+Click!)
             boxEl.addEventListener('mousedown', (ev) => {
               ev.stopPropagation();
               ev.preventDefault();
-              if (!isSel) selectTextBox(pageObj.id, box.id, false);
+              if (ev.shiftKey) {
+                selectTextBox(pageObj.id, box.id, false, true);
+              } else if (!isSel) {
+                selectTextBox(pageObj.id, box.id, false, false);
+              }
               const rect = cv.getBoundingClientRect();
+              const groupItems = getAllSelectedBoxes().map(sItem => ({
+                box: sItem.box,
+                origX: sItem.box.x,
+                origY: sItem.box.y,
+              }));
               dragState = {
                 box,
                 mode: 'move',
@@ -2889,15 +3228,18 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
                 origX: box.x,
                 origY: box.y,
                 origW: box.w,
+                groupItems,
                 cssScale: rect.width / pageW,
               };
             });
 
-            // Double-click box -> focus textarea immediately to type!
-            boxEl.addEventListener('dblclick', (ev) => {
-              ev.stopPropagation();
-              selectTextBox(pageObj.id, box.id, true);
-            });
+            // Double-click text box -> focus textarea immediately to type!
+            if (!isImageBox) {
+              boxEl.addEventListener('dblclick', (ev) => {
+                ev.stopPropagation();
+                selectTextBox(pageObj.id, box.id, true, false);
+              });
+            }
 
             overlay.appendChild(boxEl);
           }
@@ -2937,7 +3279,11 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
               bgLabel: pg.bgLabel,
               width: dims.pageW,
               height: dims.pageH,
-              boxes: (pg.boxes || []).map(b => ({ ...b })),
+              boxes: (pg.boxes || []).map(b => {
+              const c = { ...b };
+              delete c._img;
+              return c;
+            }),
               drawingsCount: (pg.drawings || []).length,
             };
           }),
@@ -3053,7 +3399,11 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
             bgType: pg.bgType,
             bgDataUrl: pg.bgDataUrl || null,
             bgLabel: pg.bgLabel || 'Giấy mẫu',
-            boxes: (pg.boxes || []).map(b => ({ ...b })),
+            boxes: (pg.boxes || []).map(b => {
+              const c = { ...b };
+              delete c._img;
+              return c;
+            }),
             drawings: JSON.parse(JSON.stringify(pg.drawings || [])),
           })),
         };
@@ -3089,13 +3439,21 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
           if (pg.bgDataUrl) {
             try { bgImg = await loadImageFromDataUrl(pg.bgDataUrl); } catch (e) {}
           }
+          const rehydratedBoxes = [];
+          for (const b of (Array.isArray(pg.boxes) ? pg.boxes : [])) {
+            const copyB = { ...b };
+            if (copyB.type === 'image' && copyB.imgDataUrl) {
+              try { copyB._img = await loadImageFromDataUrl(copyB.imgDataUrl); } catch (e) {}
+            }
+            rehydratedBoxes.push(copyB);
+          }
           loadedPages.push({
             id: pg.id || genUid('pg'),
             bgType: pg.bgType || 'template',
             bgDataUrl: pg.bgDataUrl || null,
             bgImg,
             bgLabel: pg.bgLabel || 'Giấy mẫu',
-            boxes: Array.isArray(pg.boxes) ? pg.boxes : [],
+            boxes: rehydratedBoxes,
             drawings: Array.isArray(pg.drawings) ? pg.drawings : [],
           });
         }
