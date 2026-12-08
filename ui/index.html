@@ -427,7 +427,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      overflow: hidden;
+      overflow: visible;
     }
     .canva-box {
       position: absolute;
@@ -741,19 +741,19 @@
           <div class="grid-2col">
             <div class="control-row">
               <label><span>Cỡ chữ ô</span> <strong id="lbl-box-fs">Theo chung</strong></label>
-              <input type="range" id="rng-box-fs" min="11" max="46" step="0.5" value="22" oninput="updateSelectedBoxSize()" />
+              <input type="range" id="rng-box-fs" min="8" max="120" step="0.5" value="22" oninput="updateSelectedBoxSize()" />
             </div>
             <div class="control-row">
               <label><span>Giãn dòng ô</span> <strong id="lbl-box-lh">Theo chung</strong></label>
-              <input type="range" id="rng-box-lh" min="15" max="58" step="0.5" value="28" oninput="updateSelectedBoxLH()" />
+              <input type="range" id="rng-box-lh" min="12" max="160" step="0.5" value="28" oninput="updateSelectedBoxLH()" />
             </div>
             <div class="control-row">
               <label><span>Rộng khung</span> <strong id="lbl-box-w">280px</strong></label>
-              <input type="range" id="rng-box-w" min="50" max="740" step="4" value="280" oninput="updateSelectedBoxFromUI()" />
+              <input type="range" id="rng-box-w" min="30" max="1600" step="4" value="280" oninput="updateSelectedBoxFromUI()" />
             </div>
             <div class="control-row">
               <label><span>Thụt đầu dòng</span> <strong id="lbl-box-indent">0px</strong></label>
-              <input type="range" id="rng-box-indent" min="0" max="80" step="2" value="0" oninput="updateSelectedBoxFromUI()" />
+              <input type="range" id="rng-box-indent" min="0" max="160" step="2" value="0" oninput="updateSelectedBoxFromUI()" />
             </div>
           </div>
           <div style="font-size:11px;color:#475569;display:flex;justify-content:space-between;align-items:center;margin-top:2px;">
@@ -1781,9 +1781,10 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       const box = {
         id: genUid('tb'),
         text: 'Nhập chữ viết tay...',
-        x: initX !== null ? Math.max(10, Math.round(initX)) : 140,
-        y: initY !== null ? Math.max(20, Math.round(initY)) : (155 + (pg.boxes.length % 8) * 34),
+        x: initX !== null ? Math.round(initX) : 140,
+        y: initY !== null ? Math.round(initY) : (155 + (pg.boxes.length % 8) * 34),
         w: 280,
+        h: null,
         fontSize: null,
         lineHeight: null,
         align: 'left',
@@ -1875,6 +1876,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       if (!found) return;
       found.box.fontSize = null;
       found.box.lineHeight = null;
+      found.box.h = null;
       syncBoxInspector(false);
       scheduleRender();
     }
@@ -1958,39 +1960,44 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
         box.x = Math.round(origX + dx);
         box.y = Math.round(origY + dy);
       } else if (mode === 'resize-r') {
-        box.w = Math.max(45, Math.min(760, Math.round(origW + dx)));
+        // Unlimited horizontal width expansion (only floor >= 30px)
+        box.w = Math.max(30, Math.round(origW + dx));
         const rw = document.getElementById('rng-box-w');
-        if (rw) { rw.value = box.w; document.getElementById('lbl-box-w').textContent = box.w + 'px'; }
-      } else if (mode === 'resize-b') {
-        // Bottom edge handle: stretch/compress height directly!
-        // Multi-line box -> adjusts lineHeight so all lines snap directly onto PDF dotted lines;
-        // Single-line box -> adjusts fontSize visually!
-        if (lineCnt >= 2) {
-          const newLh = Math.max(15, Math.min(58, Math.round((origLh + dy / (lineCnt - 1)) * 2) / 2));
-          box.lineHeight = newLh;
-          const rlh = document.getElementById('rng-box-lh');
-          if (rlh) { rlh.value = newLh; document.getElementById('lbl-box-lh').textContent = newLh.toFixed(1) + 'px'; }
-        } else {
-          const newFs = Math.max(11, Math.min(46, Math.round((origFs + dy * 0.65) * 2) / 2));
-          box.fontSize = newFs;
-          const rfs = document.getElementById('rng-box-fs');
-          if (rfs) { rfs.value = newFs; document.getElementById('lbl-box-fs').textContent = newFs.toFixed(1) + 'px'; }
+        if (rw) {
+          if (box.w > parseFloat(rw.max)) rw.max = String(Math.ceil(box.w / 100) * 100);
+          rw.value = box.w;
+          document.getElementById('lbl-box-w').textContent = box.w + 'px';
         }
+      } else if (mode === 'resize-b') {
+        // Unlimited vertical height expansion (`box.h` grows/shrinks freely without upper cap!)
+        box.h = Math.max(24, Math.round(origH + dy));
       } else if (mode === 'resize-br') {
-        // Bottom-right corner handle (Canva proportional scale: scales fontSize, lineHeight, and width together!)
-        const ratio = Math.max(0.45, Math.min(2.6, (origW + dx) / Math.max(30, origW)));
-        const newFs = Math.max(11, Math.min(46, Math.round(origFs * ratio * 2) / 2));
-        const newLh = Math.max(15, Math.min(58, Math.round(origLh * ratio * 2) / 2));
-        const newW = Math.max(45, Math.min(760, Math.round(origW * ratio)));
-        box.fontSize = newFs;
-        box.lineHeight = newLh;
-        box.w = newW;
-        const rfs = document.getElementById('rng-box-fs');
-        const rlh = document.getElementById('rng-box-lh');
-        const rw = document.getElementById('rng-box-w');
-        if (rfs) { rfs.value = newFs; document.getElementById('lbl-box-fs').textContent = newFs.toFixed(1) + 'px'; }
-        if (rlh) { rlh.value = newLh; document.getElementById('lbl-box-lh').textContent = newLh.toFixed(1) + 'px'; }
-        if (rw) { rw.value = newW; document.getElementById('lbl-box-w').textContent = newW + 'px'; }
+        // Unlimited 2D expansion (`w` and `h` expand freely in both directions; hold Shift to scale fontSize/lineHeight proportionally!)
+        if (ev.shiftKey) {
+          const ratio = Math.max(0.35, (origW + dx) / Math.max(30, origW));
+          const newFs = Math.max(8, Math.round(origFs * ratio * 2) / 2);
+          const newLh = Math.max(12, Math.round(origLh * ratio * 2) / 2);
+          const newW = Math.max(30, Math.round(origW * ratio));
+          box.fontSize = newFs;
+          box.lineHeight = newLh;
+          box.w = newW;
+          if (box.h !== null) box.h = Math.max(24, Math.round(origH * ratio));
+          const rfs = document.getElementById('rng-box-fs');
+          const rlh = document.getElementById('rng-box-lh');
+          const rw = document.getElementById('rng-box-w');
+          if (rfs) { if (newFs > parseFloat(rfs.max)) rfs.max = String(Math.ceil(newFs)); rfs.value = newFs; document.getElementById('lbl-box-fs').textContent = newFs.toFixed(1) + 'px'; }
+          if (rlh) { if (newLh > parseFloat(rlh.max)) rlh.max = String(Math.ceil(newLh)); rlh.value = newLh; document.getElementById('lbl-box-lh').textContent = newLh.toFixed(1) + 'px'; }
+          if (rw) { if (newW > parseFloat(rw.max)) rw.max = String(Math.ceil(newW / 100) * 100); rw.value = newW; document.getElementById('lbl-box-w').textContent = newW + 'px'; }
+        } else {
+          box.w = Math.max(30, Math.round(origW + dx));
+          box.h = Math.max(24, Math.round(origH + dy));
+          const rw = document.getElementById('rng-box-w');
+          if (rw) {
+            if (box.w > parseFloat(rw.max)) rw.max = String(Math.ceil(box.w / 100) * 100);
+            rw.value = box.w;
+            document.getElementById('lbl-box-w').textContent = box.w + 'px';
+          }
+        }
       }
       scheduleRender();
     });
@@ -2711,7 +2718,8 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
             const lineCnt = Math.max(1, boxRes.wrappedLines.length);
             const topOffset = bFs * 0.95;
             const boxTop = box.y - topOffset;
-            const boxH = Math.max(bFs * 1.45, (lineCnt - 1) * bLh + topOffset + bFs * 0.55);
+            const autoH = Math.max(bFs * 1.45, (lineCnt - 1) * bLh + topOffset + bFs * 0.55);
+            const boxH = (box.h !== null && box.h !== undefined) ? Math.max(24, box.h) : autoH;
             const isSel = selectedBoxRef && selectedBoxRef.pageId === pageObj.id && selectedBoxRef.boxId === box.id;
 
             const boxEl = document.createElement('div');
