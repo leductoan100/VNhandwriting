@@ -2842,6 +2842,113 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       return renderedCanvases;
     }
 
+    // ==================== PROGRAMMATIC AI AUTOMATION API (window.hwApp) ====================
+    window.hwApp = {
+      getState() {
+        const s = readSettings();
+        return {
+          pageCount: docPages.length,
+          activePageIdx,
+          globalSettings: s,
+          pages: docPages.map((pg, idx) => {
+            const dims = getPageDims(pg, s);
+            return {
+              index: idx,
+              id: pg.id,
+              bgType: pg.bgType,
+              bgLabel: pg.bgLabel,
+              width: dims.pageW,
+              height: dims.pageH,
+              boxes: (pg.boxes || []).map(b => ({ ...b })),
+              drawingsCount: (pg.drawings || []).length,
+            };
+          }),
+        };
+      },
+      setContinuousText(str) {
+        document.getElementById('editor-input').value = String(str || '');
+        userEditedContinuousText = true;
+        scheduleRender();
+      },
+      addBox(pageIdx, opts = {}) {
+        const idx = Math.max(0, Math.min(docPages.length - 1, pageIdx || 0));
+        const pg = docPages[idx];
+        const box = {
+          id: genUid('tb'),
+          text: opts.text !== undefined ? String(opts.text) : '',
+          x: opts.x !== undefined ? Math.round(opts.x) : 140,
+          y: opts.y !== undefined ? Math.round(opts.y) : 155,
+          w: opts.w !== undefined ? Math.max(30, Math.round(opts.w)) : 280,
+          h: opts.h !== undefined && opts.h !== null ? Math.max(24, Math.round(opts.h)) : null,
+          fontSize: opts.fontSize !== undefined ? opts.fontSize : null,
+          lineHeight: opts.lineHeight !== undefined ? opts.lineHeight : null,
+          align: opts.align || 'left',
+          indent: opts.indent !== undefined ? opts.indent : 0,
+        };
+        pg.boxes.push(box);
+        activePageIdx = idx;
+        selectedBoxRef = { pageId: pg.id, boxId: box.id };
+        syncBoxInspector(false);
+        renderAllPages(window.devicePixelRatio || 2, false);
+        return box.id;
+      },
+      updateBox(pageIdx, boxId, patch = {}) {
+        const pg = docPages[pageIdx];
+        if (!pg) return false;
+        const box = (pg.boxes || []).find(b => b.id === boxId);
+        if (!box) return false;
+        Object.assign(box, patch);
+        syncBoxInspector(false);
+        renderAllPages(window.devicePixelRatio || 2, false);
+        return true;
+      },
+      deleteBox(pageIdx, boxId) {
+        const pg = docPages[pageIdx];
+        if (!pg) return false;
+        const i = (pg.boxes || []).findIndex(b => b.id === boxId);
+        if (i < 0) return false;
+        pg.boxes.splice(i, 1);
+        if (selectedBoxRef && selectedBoxRef.boxId === boxId) {
+          selectedBoxRef = null;
+          syncBoxInspector(false);
+        }
+        renderAllPages(window.devicePixelRatio || 2, false);
+        return true;
+      },
+      clearBoxes(pageIdx) {
+        const pg = docPages[pageIdx];
+        if (!pg) return false;
+        pg.boxes = [];
+        selectedBoxRef = null;
+        syncBoxInspector(false);
+        renderAllPages(window.devicePixelRatio || 2, false);
+        return true;
+      },
+      addDrawing(pageIdx, shape) {
+        const pg = docPages[pageIdx];
+        if (!pg || !shape) return false;
+        if (!pg.drawings) pg.drawings = [];
+        pg.drawings.push({ color: paintColor, width: paintWidth, dashed: false, ...shape });
+        renderAllPages(window.devicePixelRatio || 2, false);
+        return true;
+      },
+      clearDrawings(pageIdx) {
+        const pg = docPages[pageIdx];
+        if (!pg) return false;
+        pg.drawings = [];
+        renderAllPages(window.devicePixelRatio || 2, false);
+        return true;
+      },
+      duplicatePage(pageIdx) { duplicatePage(pageIdx); },
+      insertBlankPage(afterIdx) { insertBlankPage(afterIdx); },
+      deletePage(pageIdx) { deletePage(pageIdx); },
+      setTool(tool) { setPaintTool(tool); },
+      deselect() { deselectTextBox(); },
+      render() { return renderAllPages(window.devicePixelRatio || 2, false); },
+      exportPNG() { exportHighResPNG(); },
+      printPDF() { printCleanDocument(); },
+    };
+
     function printCleanDocument() {
       renderAllPages(3.0, true); // Render crisp 3x print resolution without margin guide lines
       setTimeout(() => {
