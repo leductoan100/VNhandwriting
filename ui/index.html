@@ -515,6 +515,51 @@
     .canva-box .box-mini-bar button:hover { background: rgba(255,255,255,0.18); }
     .canva-box .box-mini-bar button.del-b { color: #fca5a5; }
 
+    .paint-toolbar {
+      position: sticky;
+      top: 58px;
+      z-index: 40;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      font-size: 12px;
+    }
+    .pt-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .pt-btn:hover { background: #e2e8f0; }
+    .pt-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .pt-sep { width: 1px; height: 20px; background: #cbd5e1; margin: 0 2px; }
+    .pt-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #94a3b8;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .pt-swatch.active { box-shadow: 0 0 0 2px #2563eb; transform: scale(1.12); }
+    .page-card.paint-mode canvas { cursor: crosshair; }
+    .page-card.eraser-mode canvas { cursor: cell; }
+    .page-card.paint-mode .canva-overlay { pointer-events: none; }
+    .page-card.paint-mode .canva-box { pointer-events: none; opacity: 0.92; }
+
     .box-inspector {
       background: #eff6ff;
       border: 1.5px solid #93c5fd;
@@ -634,7 +679,7 @@
     @media print {
       @page { size: A4 portrait; margin: 0; }
       body { background: #fff !important; }
-      header.topbar, .sidebar, .doc-statusbar, #tab-glyphs, #tab-studio, .toast, .page-toolbar, .canva-overlay { display: none !important; }
+      header.topbar, .sidebar, .doc-statusbar, #tab-glyphs, #tab-studio, .toast, .page-toolbar, .canva-overlay, .paint-toolbar { display: none !important; }
       #tab-writer { display: block !important; padding: 0 !important; }
       .workspace, .stage-wrapper, .page-wrapper { display: block !important; gap: 0 !important; }
       .paper-stage { gap: 0 !important; padding: 0 !important; }
@@ -937,6 +982,36 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
           <span id="stat-chars"><strong>Số ký tự:</strong> 0</span>
           <span style="color:#1d4ed8;font-weight:600;" id="stat-atlas">Đang tải bộ vector 5 biến thể...</span>
         </div>
+
+        <!-- PAINT-STYLE DRAWING TOOLBAR (STICKY ABOVE PAGES) -->
+        <div class="paint-toolbar" id="paint-toolbar">
+          <button class="pt-btn active" id="pt-select" onclick="setPaintTool('select')" title="Chế độ chọn, di chuyển &amp; co giãn ô chữ Canva">🖱️ Chọn / Ô chữ</button>
+          <div class="pt-sep"></div>
+          <button class="pt-btn" id="pt-pen" onclick="setPaintTool('pen')" title="Bút vẽ tự do (vẽ đường cong đồ thị, chữ ký, công thức)">✏️ Bút vẽ</button>
+          <button class="pt-btn" id="pt-line" onclick="setPaintTool('line')" title="Vẽ đường thẳng (giữ Shift để vẽ ngang/dọc thẳng tắp)">📏 Đường thẳng</button>
+          <button class="pt-btn" id="pt-arrow" onclick="setPaintTool('arrow')" title="Vẽ mũi tên trục tọa độ Ox, Oy (giữ Shift để thẳng tắp)">↗️ Mũi tên</button>
+          <button class="pt-btn" id="pt-rect" onclick="setPaintTool('rect')" title="Vẽ hình chữ nhật / khung (giữ Shift để vẽ hình vuông)">⬜ Chữ nhật</button>
+          <button class="pt-btn" id="pt-ellipse" onclick="setPaintTool('ellipse')" title="Vẽ hình tròn / elip (giữ Shift để vẽ hình tròn đều)">⭕ Hình tròn</button>
+          <button class="pt-btn" id="pt-dot" onclick="setPaintTool('dot')" title="Chấm điểm tọa độ thực nghiệm lên lưới đồ thị">● Chấm điểm</button>
+          <button class="pt-btn" id="pt-eraser" onclick="setPaintTool('eraser')" title="Tẩy nét vẽ (không ảnh hưởng nền PDF &amp; ô chữ)">🧽 Tẩy</button>
+          <div class="pt-sep"></div>
+          <span class="pt-swatch active" style="background:#1c3575" title="Xanh bút bi" onclick="setPaintColor('#1c3575', this)"></span>
+          <span class="pt-swatch" style="background:#1e293b" title="Đen" onclick="setPaintColor('#1e293b', this)"></span>
+          <span class="pt-swatch" style="background:#dc2626" title="Đỏ" onclick="setPaintColor('#dc2626', this)"></span>
+          <span class="pt-swatch" style="background:#15803d" title="Xanh lá" onclick="setPaintColor('#15803d', this)"></span>
+          <input type="color" id="inp-paint-color" value="#1c3575" style="width:22px;height:22px;padding:0;border:1px solid #cbd5e1;border-radius:4px;cursor:pointer;" oninput="setPaintColor(this.value, null)" title="Chọn màu nét vẽ bất kỳ" />
+          <label style="display:flex;align-items:center;gap:4px;font-weight:600;color:#334155;">
+            Nét <input type="range" id="rng-paint-w" min="1" max="10" step="0.5" value="2" style="width:58px;" oninput="paintWidth=parseFloat(this.value);document.getElementById('lbl-pw').textContent=this.value+'px';" />
+            <span id="lbl-pw" style="min-width:26px;">2px</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:3px;cursor:pointer;font-weight:600;color:#334155;" title="Vẽ nét đứt (dùng cho đường gióng đồ thị)">
+            <input type="checkbox" id="chk-paint-dash" onchange="paintDashed=this.checked" /> Nét đứt
+          </label>
+          <div class="pt-sep"></div>
+          <button class="pt-btn" onclick="undoLastDrawing()" title="Hoàn tác nét vẽ vừa vẽ (Ctrl+Z)">↩️ Hoàn tác</button>
+          <button class="pt-btn" style="color:#b91c1c;" onclick="clearActivePageDrawings()" title="Xóa toàn bộ nét vẽ trên trang hiện tại">🧹 Xóa nét vẽ</button>
+        </div>
+
         <div class="paper-stage" id="paper-stage"></div>
       </main>
     </div>
@@ -1046,11 +1121,162 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
     let _uidSeq = 1;
     function genUid(prefix) { return `${prefix}_${_uidSeq++}_${Date.now().toString(36)}`; }
     let docPages = [
-      { id: 'pg_init_1', bgType: 'template', bgDataUrl: null, bgImg: null, bgLabel: 'Giấy mẫu', boxes: [] }
+      { id: 'pg_init_1', bgType: 'template', bgDataUrl: null, bgImg: null, bgLabel: 'Giấy mẫu', boxes: [], drawings: [] }
     ];
     let activePageIdx = 0;
     let selectedBoxRef = null; // { pageId, boxId }
     let dragState = null;      // Active mouse drag / resize session
+
+    // Paint-style drawing state
+    let paintTool = 'select';  // 'select' | 'pen' | 'line' | 'arrow' | 'rect' | 'ellipse' | 'dot' | 'eraser'
+    let paintColor = '#1c3575';
+    let paintWidth = 2.0;
+    let paintDashed = false;
+    let paintSession = null;   // { pageObj, pageIdx, cv, pageW, shape }
+
+    function setPaintTool(tool) {
+      paintTool = tool;
+      ['select', 'pen', 'line', 'arrow', 'rect', 'ellipse', 'dot', 'eraser'].forEach(t => {
+        const el = document.getElementById('pt-' + t);
+        if (el) el.classList.toggle('active', t === tool);
+      });
+      if (tool !== 'select' && selectedBoxRef) {
+        selectedBoxRef = null;
+        syncBoxInspector(false);
+      }
+      scheduleRender();
+    }
+
+    function setPaintColor(hex, el) {
+      paintColor = hex;
+      const inp = document.getElementById('inp-paint-color');
+      if (inp) inp.value = hex;
+      document.querySelectorAll('.pt-swatch').forEach(s => s.classList.remove('active'));
+      if (el) el.classList.add('active');
+    }
+
+    function undoLastDrawing() {
+      const pg = docPages[Math.min(activePageIdx, docPages.length - 1)];
+      if (!pg || !pg.drawings || pg.drawings.length === 0) {
+        showToast('Trang này chưa có nét vẽ nào để hoàn tác.');
+        return;
+      }
+      pg.drawings.pop();
+      scheduleRender();
+    }
+
+    function clearActivePageDrawings() {
+      const pg = docPages[Math.min(activePageIdx, docPages.length - 1)];
+      if (!pg || !pg.drawings || pg.drawings.length === 0) return;
+      pg.drawings = [];
+      scheduleRender();
+      showToast(`Đã xóa toàn bộ nét vẽ trên Trang ${activePageIdx + 1}.`);
+    }
+
+    function drawSingleShape(ctx, sh) {
+      if (!sh) return;
+      ctx.save();
+      ctx.strokeStyle = sh.color || '#1c3575';
+      ctx.fillStyle = sh.color || '#1c3575';
+      ctx.lineWidth = sh.width || 2.0;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (sh.dashed) ctx.setLineDash([Math.max(4, ctx.lineWidth * 2.8), Math.max(3, ctx.lineWidth * 2.2)]);
+
+      if (sh.type === 'pen') {
+        const pts = sh.points || [];
+        if (pts.length === 1) {
+          ctx.beginPath();
+          ctx.arc(pts[0][0], pts[0][1], Math.max(1, ctx.lineWidth * 0.5), 0, Math.PI * 2);
+          ctx.fill();
+        } else if (pts.length >= 2) {
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < pts.length - 1; i++) {
+            const mx = 0.5 * (pts[i][0] + pts[i + 1][0]);
+            const my = 0.5 * (pts[i][1] + pts[i + 1][1]);
+            ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+          }
+          const last = pts[pts.length - 1];
+          ctx.lineTo(last[0], last[1]);
+          ctx.stroke();
+        }
+      } else if (sh.type === 'line') {
+        ctx.beginPath();
+        ctx.moveTo(sh.x0, sh.y0);
+        ctx.lineTo(sh.x1, sh.y1);
+        ctx.stroke();
+      } else if (sh.type === 'arrow') {
+        ctx.beginPath();
+        ctx.moveTo(sh.x0, sh.y0);
+        ctx.lineTo(sh.x1, sh.y1);
+        ctx.stroke();
+        const ang = Math.atan2(sh.y1 - sh.y0, sh.x1 - sh.x0);
+        const headLen = Math.max(8, (sh.width || 2) * 4.2);
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(sh.x1, sh.y1);
+        ctx.lineTo(sh.x1 - headLen * Math.cos(ang - 0.42), sh.y1 - headLen * Math.sin(ang - 0.42));
+        ctx.moveTo(sh.x1, sh.y1);
+        ctx.lineTo(sh.x1 - headLen * Math.cos(ang + 0.42), sh.y1 - headLen * Math.sin(ang + 0.42));
+        ctx.stroke();
+      } else if (sh.type === 'rect') {
+        ctx.strokeRect(sh.x0, sh.y0, sh.x1 - sh.x0, sh.y1 - sh.y0);
+      } else if (sh.type === 'ellipse') {
+        const cx = 0.5 * (sh.x0 + sh.x1);
+        const cy = 0.5 * (sh.y0 + sh.y1);
+        const rx = Math.abs(sh.x1 - sh.x0) * 0.5;
+        const ry = Math.abs(sh.y1 - sh.y0) * 0.5;
+        if (rx > 0.5 && ry > 0.5) {
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else if (sh.type === 'dot') {
+        ctx.beginPath();
+        ctx.arc(sh.x, sh.y, sh.r || 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function distPointToSeg(px, py, x1, y1, x2, y2) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const l2 = dx * dx + dy * dy;
+      if (l2 < 1e-4) return Math.hypot(px - x1, py - y1);
+      const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / l2));
+      return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+    }
+
+    function eraseDrawingsNear(pageObj, x, y, radius = 12) {
+      if (!pageObj.drawings || pageObj.drawings.length === 0) return false;
+      const before = pageObj.drawings.length;
+      pageObj.drawings = pageObj.drawings.filter(sh => {
+        if (sh.type === 'dot') return Math.hypot(x - sh.x, y - sh.y) > radius + (sh.r || 3);
+        if (sh.type === 'pen') {
+          const pts = sh.points || [];
+          for (let i = 0; i < pts.length; i++) {
+            if (Math.hypot(x - pts[i][0], y - pts[i][1]) <= radius) return false;
+          }
+          return true;
+        }
+        if (sh.type === 'line' || sh.type === 'arrow') {
+          return distPointToSeg(x, y, sh.x0, sh.y0, sh.x1, sh.y1) > radius;
+        }
+        if (sh.type === 'rect' || sh.type === 'ellipse') {
+          const minX = Math.min(sh.x0, sh.x1), maxX = Math.max(sh.x0, sh.x1);
+          const minY = Math.min(sh.y0, sh.y1), maxY = Math.max(sh.y0, sh.y1);
+          const nearEdge =
+            distPointToSeg(x, y, minX, minY, maxX, minY) <= radius ||
+            distPointToSeg(x, y, maxX, minY, maxX, maxY) <= radius ||
+            distPointToSeg(x, y, maxX, maxY, minX, maxY) <= radius ||
+            distPointToSeg(x, y, minX, maxY, minX, minY) <= radius;
+          return !nearEdge;
+        }
+        return true;
+      });
+      return pageObj.drawings.length !== before;
+    }
 
     // Cache of Path2D per (cp, vIdx, formKey, weightStep, unifStep) for <1ms 60fps canvas rendering
     const pathCache = new Map();
@@ -1478,13 +1704,15 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       if (pIdx < 0 || pIdx >= docPages.length) return;
       const src = docPages[pIdx];
       const clonedBoxes = (src.boxes || []).map(b => ({ ...b, id: genUid('tb') }));
+      const clonedDrawings = JSON.parse(JSON.stringify(src.drawings || []));
       const copy = {
         id: genUid('pg'),
         bgType: src.bgType,
         bgDataUrl: src.bgDataUrl,
         bgImg: src.bgImg,
         bgLabel: src.bgLabel + ' (bản sao)',
-        boxes: clonedBoxes
+        boxes: clonedBoxes,
+        drawings: clonedDrawings
       };
       docPages.splice(pIdx + 1, 0, copy);
       activePageIdx = pIdx + 1;
@@ -1500,7 +1728,8 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
         bgDataUrl: null,
         bgImg: null,
         bgLabel: 'Trang trống',
-        boxes: []
+        boxes: [],
+        drawings: []
       };
       docPages.splice(idx + 1, 0, blank);
       activePageIdx = idx + 1;
@@ -1682,8 +1911,45 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       scheduleRender();
     }
 
-    // Global mouse drag / resize & keyboard nudge for Canva text boxes
+    // Global mouse drag / resize & Paint drawing handlers
     window.addEventListener('mousemove', (ev) => {
+      if (paintSession) {
+        const { pageObj, cv, pageW, shape } = paintSession;
+        const rect = cv.getBoundingClientRect();
+        const sc = rect.width / pageW;
+        let cx = (ev.clientX - rect.left) / sc;
+        let cy = (ev.clientY - rect.top) / sc;
+        if (paintTool === 'eraser') {
+          if (eraseDrawingsNear(pageObj, cx, cy, Math.max(10, paintWidth * 4.5))) scheduleRender();
+          return;
+        }
+        if (shape.type === 'pen') {
+          const pts = shape.points;
+          const last = pts[pts.length - 1];
+          if (!last || Math.hypot(cx - last[0], cy - last[1]) >= 1.8) {
+            pts.push([cx, cy]);
+            scheduleRender();
+          }
+        } else {
+          if (ev.shiftKey) {
+            const dx = cx - shape.x0, dy = cy - shape.y0;
+            if (shape.type === 'line' || shape.type === 'arrow') {
+              const ang = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * (Math.PI / 4);
+              const len = Math.hypot(dx, dy);
+              cx = shape.x0 + len * Math.cos(ang);
+              cy = shape.y0 + len * Math.sin(ang);
+            } else if (shape.type === 'rect' || shape.type === 'ellipse') {
+              const side = Math.max(Math.abs(dx), Math.abs(dy));
+              cx = shape.x0 + Math.sign(dx || 1) * side;
+              cy = shape.y0 + Math.sign(dy || 1) * side;
+            }
+          }
+          shape.x1 = cx;
+          shape.y1 = cy;
+          scheduleRender();
+        }
+        return;
+      }
       if (!dragState) return;
       const { box, mode, startClientX, startClientY, origX, origY, origW, origH, origFs, origLh, lineCnt, cssScale } = dragState;
       const dx = (ev.clientX - startClientX) / cssScale;
@@ -1730,12 +1996,30 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
     });
 
     window.addEventListener('mouseup', () => {
+      if (paintSession) {
+        const { pageObj, shape } = paintSession;
+        if (shape && paintTool !== 'eraser') {
+          if (!pageObj.drawings) pageObj.drawings = [];
+          const keep =
+            shape.type === 'dot' ||
+            (shape.type === 'pen' && shape.points.length >= 1) ||
+            (shape.type !== 'pen' && Math.hypot((shape.x1 || 0) - (shape.x0 || 0), (shape.y1 || 0) - (shape.y0 || 0)) >= 2.0);
+          if (keep) pageObj.drawings.push(shape);
+        }
+        paintSession = null;
+        scheduleRender();
+      }
       dragState = null;
     });
 
     window.addEventListener('keydown', (ev) => {
       const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
       if (tag === 'textarea' || tag === 'input' || tag === 'select') return;
+      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') {
+        ev.preventDefault();
+        undoLastDrawing();
+        return;
+      }
       const found = findSelectedBox();
       if (!found) return;
       const step = ev.shiftKey ? 5 : 1;
@@ -2316,7 +2600,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
         }
 
         const card = document.createElement('div');
-        card.className = 'page-card';
+        card.className = 'page-card' + (paintTool !== 'select' ? ' paint-mode' : '') + (paintTool === 'eraser' ? ' eraser-mode' : '');
         card.style.width = pageW + 'px';
 
         const cv = document.createElement('canvas');
@@ -2326,13 +2610,43 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
         cv.style.height = pageH + 'px';
         card.appendChild(cv);
 
-        // Click empty canvas -> deselect; Double-click -> drop new Canva text box right at cursor!
+        // Mouse interactions on canvas: either Paint drawing mode OR Canva select/double-click add text box!
         if (!hideGuides) {
-          cv.addEventListener('mousedown', () => {
+          cv.addEventListener('mousedown', (ev) => {
             activePageIdx = p;
-            if (selectedBoxRef) deselectTextBox();
+            if (paintTool === 'select') {
+              if (selectedBoxRef) deselectTextBox();
+              return;
+            }
+            ev.preventDefault();
+            const rect = cv.getBoundingClientRect();
+            const scaleCss = rect.width / pageW;
+            const cx = (ev.clientX - rect.left) / scaleCss;
+            const cy = (ev.clientY - rect.top) / scaleCss;
+            if (!pageObj.drawings) pageObj.drawings = [];
+
+            if (paintTool === 'eraser') {
+              eraseDrawingsNear(pageObj, cx, cy, Math.max(10, paintWidth * 4.5));
+              paintSession = { pageObj, pageIdx: p, cv, pageW, shape: null };
+              scheduleRender();
+              return;
+            }
+            if (paintTool === 'dot') {
+              pageObj.drawings.push({ type: 'dot', x: cx, y: cy, r: Math.max(2.6, paintWidth * 1.4), color: paintColor });
+              scheduleRender();
+              return;
+            }
+            let shape;
+            if (paintTool === 'pen') {
+              shape = { type: 'pen', points: [[cx, cy]], color: paintColor, width: paintWidth, dashed: paintDashed };
+            } else {
+              shape = { type: paintTool, x0: cx, y0: cy, x1: cx, y1: cy, color: paintColor, width: paintWidth, dashed: paintDashed };
+            }
+            paintSession = { pageObj, pageIdx: p, cv, pageW, shape };
+            scheduleRender();
           });
           cv.addEventListener('dblclick', (ev) => {
+            if (paintTool !== 'select') return;
             const rect = cv.getBoundingClientRect();
             const scaleCss = rect.width / pageW;
             const cx = (ev.clientX - rect.left) / scaleCss;
@@ -2501,6 +2815,14 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
 
             overlay.appendChild(boxEl);
           }
+        }
+
+        // 3. Draw all Paint-style vector drawings on this page (graphs, axes, arrows, curves, dots, signatures!)
+        for (const sh of (pageObj.drawings || [])) {
+          drawSingleShape(ctx, sh);
+        }
+        if (paintSession && paintSession.pageObj === pageObj && paintSession.shape) {
+          drawSingleShape(ctx, paintSession.shape);
         }
 
         ctx.restore();
