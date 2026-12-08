@@ -460,7 +460,35 @@
       cursor: ew-resize;
       display: none;
     }
-    .canva-box.selected .box-resize-r { display: block; }
+    .canva-box .box-resize-b {
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 10px;
+      background: #ffffff;
+      border: 2px solid #2563eb;
+      border-radius: 4px;
+      cursor: ns-resize;
+      display: none;
+    }
+    .canva-box .box-resize-br {
+      position: absolute;
+      bottom: -6px;
+      right: -6px;
+      width: 12px;
+      height: 12px;
+      background: #2563eb;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      cursor: nwse-resize;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+      display: none;
+    }
+    .canva-box.selected .box-resize-r,
+    .canva-box.selected .box-resize-b,
+    .canva-box.selected .box-resize-br { display: block; }
     .canva-box .box-mini-bar {
       position: absolute;
       top: -27px;
@@ -1657,7 +1685,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
     // Global mouse drag / resize & keyboard nudge for Canva text boxes
     window.addEventListener('mousemove', (ev) => {
       if (!dragState) return;
-      const { box, mode, startClientX, startClientY, origX, origY, origW, cssScale } = dragState;
+      const { box, mode, startClientX, startClientY, origX, origY, origW, origH, origFs, origLh, lineCnt, cssScale } = dragState;
       const dx = (ev.clientX - startClientX) / cssScale;
       const dy = (ev.clientY - startClientY) / cssScale;
       if (mode === 'move') {
@@ -1667,6 +1695,36 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
         box.w = Math.max(45, Math.min(760, Math.round(origW + dx)));
         const rw = document.getElementById('rng-box-w');
         if (rw) { rw.value = box.w; document.getElementById('lbl-box-w').textContent = box.w + 'px'; }
+      } else if (mode === 'resize-b') {
+        // Bottom edge handle: stretch/compress height directly!
+        // Multi-line box -> adjusts lineHeight so all lines snap directly onto PDF dotted lines;
+        // Single-line box -> adjusts fontSize visually!
+        if (lineCnt >= 2) {
+          const newLh = Math.max(15, Math.min(58, Math.round((origLh + dy / (lineCnt - 1)) * 2) / 2));
+          box.lineHeight = newLh;
+          const rlh = document.getElementById('rng-box-lh');
+          if (rlh) { rlh.value = newLh; document.getElementById('lbl-box-lh').textContent = newLh.toFixed(1) + 'px'; }
+        } else {
+          const newFs = Math.max(11, Math.min(46, Math.round((origFs + dy * 0.65) * 2) / 2));
+          box.fontSize = newFs;
+          const rfs = document.getElementById('rng-box-fs');
+          if (rfs) { rfs.value = newFs; document.getElementById('lbl-box-fs').textContent = newFs.toFixed(1) + 'px'; }
+        }
+      } else if (mode === 'resize-br') {
+        // Bottom-right corner handle (Canva proportional scale: scales fontSize, lineHeight, and width together!)
+        const ratio = Math.max(0.45, Math.min(2.6, (origW + dx) / Math.max(30, origW)));
+        const newFs = Math.max(11, Math.min(46, Math.round(origFs * ratio * 2) / 2));
+        const newLh = Math.max(15, Math.min(58, Math.round(origLh * ratio * 2) / 2));
+        const newW = Math.max(45, Math.min(760, Math.round(origW * ratio)));
+        box.fontSize = newFs;
+        box.lineHeight = newLh;
+        box.w = newW;
+        const rfs = document.getElementById('rng-box-fs');
+        const rlh = document.getElementById('rng-box-lh');
+        const rw = document.getElementById('rng-box-w');
+        if (rfs) { rfs.value = newFs; document.getElementById('lbl-box-fs').textContent = newFs.toFixed(1) + 'px'; }
+        if (rlh) { rlh.value = newLh; document.getElementById('lbl-box-lh').textContent = newLh.toFixed(1) + 'px'; }
+        if (rw) { rw.value = newW; document.getElementById('lbl-box-w').textContent = newW + 'px'; }
       }
       scheduleRender();
     });
@@ -2366,23 +2424,56 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
             // Right-edge width resize handle
             const rHandle = document.createElement('div');
             rHandle.className = 'box-resize-r';
-            rHandle.title = 'Kéo để đổi chiều rộng khung chữ';
+            rHandle.title = 'Kéo ngang để đổi chiều rộng khung chữ';
             rHandle.addEventListener('mousedown', (ev) => {
               ev.stopPropagation();
               ev.preventDefault();
               const rect = cv.getBoundingClientRect();
               dragState = {
-                box,
-                mode: 'resize-r',
-                startClientX: ev.clientX,
-                startClientY: ev.clientY,
-                origX: box.x,
-                origY: box.y,
-                origW: box.w,
+                box, mode: 'resize-r',
+                startClientX: ev.clientX, startClientY: ev.clientY,
+                origX: box.x, origY: box.y, origW: box.w, origH: boxH,
+                origFs: bFs, origLh: bLh, lineCnt,
                 cssScale: rect.width / pageW,
               };
             });
             boxEl.appendChild(rHandle);
+
+            // Bottom-edge height resize handle (multi-line -> giãn dòng; 1 dòng -> cỡ chữ)
+            const bHandle = document.createElement('div');
+            bHandle.className = 'box-resize-b';
+            bHandle.title = lineCnt >= 2 ? 'Kéo dọc để giãn/nén chiều cao & giãn dòng khớp dòng kẻ PDF' : 'Kéo dọc để chỉnh chiều cao (cỡ chữ)';
+            bHandle.addEventListener('mousedown', (ev) => {
+              ev.stopPropagation();
+              ev.preventDefault();
+              const rect = cv.getBoundingClientRect();
+              dragState = {
+                box, mode: 'resize-b',
+                startClientX: ev.clientX, startClientY: ev.clientY,
+                origX: box.x, origY: box.y, origW: box.w, origH: boxH,
+                origFs: bFs, origLh: bLh, lineCnt,
+                cssScale: rect.width / pageW,
+              };
+            });
+            boxEl.appendChild(bHandle);
+
+            // Bottom-right corner handle (Canva proportional scale)
+            const brHandle = document.createElement('div');
+            brHandle.className = 'box-resize-br';
+            brHandle.title = 'Kéo góc để phóng to / thu nhỏ toàn bộ ô chữ theo tỷ lệ (như Canva)';
+            brHandle.addEventListener('mousedown', (ev) => {
+              ev.stopPropagation();
+              ev.preventDefault();
+              const rect = cv.getBoundingClientRect();
+              dragState = {
+                box, mode: 'resize-br',
+                startClientX: ev.clientX, startClientY: ev.clientY,
+                origX: box.x, origY: box.y, origW: box.w, origH: boxH,
+                origFs: bFs, origLh: bLh, lineCnt,
+                cssScale: rect.width / pageW,
+              };
+            });
+            boxEl.appendChild(brHandle);
 
             // Drag to move
             boxEl.addEventListener('mousedown', (ev) => {
