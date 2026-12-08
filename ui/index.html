@@ -555,10 +555,18 @@
       display: inline-block;
     }
     .pt-swatch.active { box-shadow: 0 0 0 2px #2563eb; transform: scale(1.12); }
-    .page-card.paint-mode canvas { cursor: crosshair; }
-    .page-card.eraser-mode canvas { cursor: cell; }
+    .page-card.paint-mode canvas { cursor: crosshair; touch-action: none; }
+    .page-card.eraser-mode canvas { cursor: cell; touch-action: none; }
     .page-card.paint-mode .canva-overlay { pointer-events: none; }
     .page-card.paint-mode .canva-box { pointer-events: none; opacity: 0.92; }
+    .paint-live-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15;
+    }
 
     .box-inspector {
       background: #eff6ff;
@@ -1015,6 +1023,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
           </label>
           <div class="pt-sep"></div>
           <button class="pt-btn" onclick="undoLastDrawing()" title="Hoàn tác nét vẽ vừa vẽ (Ctrl+Z)">↩️ Hoàn tác</button>
+          <button class="pt-btn" onclick="redoLastDrawing()" title="Làm lại nét vẽ vừa hoàn tác (Ctrl+Y)">↪️ Làm lại</button>
           <button class="pt-btn" style="color:#b91c1c;" onclick="clearActivePageDrawings()" title="Xóa toàn bộ nét vẽ trên trang hiện tại">🧹 Xóa nét vẽ</button>
         </div>
 
@@ -1167,16 +1176,52 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
         showToast('Trang này chưa có nét vẽ nào để hoàn tác.');
         return;
       }
-      pg.drawings.pop();
+      if (!pg._redoStack) pg._redoStack = [];
+      pg._redoStack.push(pg.drawings.pop());
+      scheduleRender();
+    }
+
+    function redoLastDrawing() {
+      const pg = docPages[Math.min(activePageIdx, docPages.length - 1)];
+      if (!pg || !pg._redoStack || pg._redoStack.length === 0) {
+        showToast('Không có nét vẽ nào để làm lại.');
+        return;
+      }
+      if (!pg.drawings) pg.drawings = [];
+      pg.drawings.push(pg._redoStack.pop());
       scheduleRender();
     }
 
     function clearActivePageDrawings() {
       const pg = docPages[Math.min(activePageIdx, docPages.length - 1)];
       if (!pg || !pg.drawings || pg.drawings.length === 0) return;
+      pg._redoStack = [];
       pg.drawings = [];
       scheduleRender();
       showToast(`Đã xóa toàn bộ nét vẽ trên Trang ${activePageIdx + 1}.`);
+    }
+
+    function renderLivePaintOverlay() {
+      if (!paintSession || !paintSession.liveCv) return;
+      const { liveCv, pageW, pageH, dprScale, shape, eraserCursor } = paintSession;
+      const lctx = liveCv.getContext('2d');
+      lctx.save();
+      lctx.setTransform(1, 0, 0, 1, 0, 0);
+      lctx.clearRect(0, 0, liveCv.width, liveCv.height);
+      lctx.scale(dprScale, dprScale);
+      if (shape) {
+        drawSingleShape(lctx, shape);
+      }
+      if (eraserCursor) {
+        lctx.strokeStyle = 'rgba(220, 38, 38, 0.85)';
+        lctx.fillStyle = 'rgba(254, 202, 202, 0.25)';
+        lctx.lineWidth = 1.5;
+        lctx.beginPath();
+        lctx.arc(eraserCursor.x, eraserCursor.y, eraserCursor.r, 0, Math.PI * 2);
+        lctx.fill();
+        lctx.stroke();
+      }
+      lctx.restore();
     }
 
     function drawSingleShape(ctx, sh) {
@@ -1919,24 +1964,30 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       scheduleRender();
     }
 
-    // Global mouse drag / resize & Paint drawing handlers
+    // Global mouse drag / resize & 120fps Live-Overlay Paint drawing handlers
     window.addEventListener('mousemove', (ev) => {
       if (paintSession) {
         const { pageObj, cv, pageW, shape } = paintSession;
         const rect = cv.getBoundingClientRect();
+        if (rect.width < 1) return;
         const sc = rect.width / pageW;
         let cx = (ev.clientX - rect.left) / sc;
         let cy = (ev.clientY - rect.top) / sc;
         if (paintTool === 'eraser') {
-          if (eraseDrawingsNear(pageObj, cx, cy, Math.max(10, paintWidth * 4.5))) scheduleRender();
+          const rad = Math.max(10, paintWidth * 4.5);
+          paintSession.eraserCursor = { x: cx, y: cy, r: rad };
+          if (eraseDrawingsNear(pageObj, cx, cy, rad)) {
+            paintSession.erasedAny = true;
+          }
+          renderLivePaintOverlay();
           return;
         }
         if (shape.type === 'pen') {
           const pts = shape.points;
           const last = pts[pts.length - 1];
-          if (!last || Math.hypot(cx - last[0], cy - last[1]) >= 1.8) {
+          if (!last || Math.hypot(cx - last[0], cy - last[1]) >= 1.5) {
             pts.push([cx, cy]);
-            scheduleRender();
+            renderLivePaintOverlay();
           }
         } else {
           if (ev.shiftKey) {
@@ -1954,7 +2005,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
           }
           shape.x1 = cx;
           shape.y1 = cy;
-          scheduleRender();
+          renderLivePaintOverlay();
         }
         return;
       }
@@ -2017,7 +2068,10 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
             shape.type === 'dot' ||
             (shape.type === 'pen' && shape.points.length >= 1) ||
             (shape.type !== 'pen' && Math.hypot((shape.x1 || 0) - (shape.x0 || 0), (shape.y1 || 0) - (shape.y0 || 0)) >= 2.0);
-          if (keep) pageObj.drawings.push(shape);
+          if (keep) {
+            pageObj.drawings.push(shape);
+            pageObj._redoStack = [];
+          }
         }
         paintSession = null;
         scheduleRender();
@@ -2031,6 +2085,11 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') {
         ev.preventDefault();
         undoLastDrawing();
+        return;
+      }
+      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'y') {
+        ev.preventDefault();
+        redoLastDrawing();
         return;
       }
       const found = findSelectedBox();
@@ -2624,6 +2683,16 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
         cv.style.height = pageH + 'px';
         card.appendChild(cv);
 
+        // Dedicated 120fps transparent live paint canvas (never rebuilt mid-stroke!)
+        let liveCv = null;
+        if (!hideGuides) {
+          liveCv = document.createElement('canvas');
+          liveCv.className = 'paint-live-canvas';
+          liveCv.width = Math.round(pageW * dprScale);
+          liveCv.height = Math.round(pageH * dprScale);
+          card.appendChild(liveCv);
+        }
+
         // Mouse interactions on canvas: either Paint drawing mode OR Canva select/double-click add text box!
         if (!hideGuides) {
           cv.addEventListener('mousedown', (ev) => {
@@ -2640,13 +2709,15 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
             if (!pageObj.drawings) pageObj.drawings = [];
 
             if (paintTool === 'eraser') {
-              eraseDrawingsNear(pageObj, cx, cy, Math.max(10, paintWidth * 4.5));
-              paintSession = { pageObj, pageIdx: p, cv, pageW, shape: null };
-              scheduleRender();
+              const rad = Math.max(10, paintWidth * 4.5);
+              eraseDrawingsNear(pageObj, cx, cy, rad);
+              paintSession = { pageObj, pageIdx: p, cv, liveCv, pageW, pageH, dprScale, shape: null, eraserCursor: { x: cx, y: cy, r: rad } };
+              renderLivePaintOverlay();
               return;
             }
             if (paintTool === 'dot') {
               pageObj.drawings.push({ type: 'dot', x: cx, y: cy, r: Math.max(2.6, paintWidth * 1.4), color: paintColor });
+              pageObj._redoStack = [];
               scheduleRender();
               return;
             }
@@ -2656,8 +2727,8 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
             } else {
               shape = { type: paintTool, x0: cx, y0: cy, x1: cx, y1: cy, color: paintColor, width: paintWidth, dashed: paintDashed };
             }
-            paintSession = { pageObj, pageIdx: p, cv, pageW, shape };
-            scheduleRender();
+            paintSession = { pageObj, pageIdx: p, cv, liveCv, pageW, pageH, dprScale, shape, eraserCursor: null };
+            renderLivePaintOverlay();
           });
           cv.addEventListener('dblclick', (ev) => {
             if (paintTool !== 'select') return;
