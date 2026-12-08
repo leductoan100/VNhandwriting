@@ -11,6 +11,7 @@ Provides:
 """
 
 import base64
+import io
 import json
 import mimetypes
 import os
@@ -25,8 +26,37 @@ import numpy as np
 
 from font_compiler import NUM_VARIANTS, compile_all_three_fonts, default_height_and_baseline
 
-PROJ = r"C:\Users\P16\.gemini\antigravity\scratch\vietnamese-handwriting-font"
+PROJ = os.path.dirname(os.path.abspath(__file__))
 PORT = 8765
+
+
+def render_pdf_bytes_to_pages(pdf_bytes: bytes, scale: float = 2.4):
+    """Render every page of an uploaded PDF into high-DPI PNG data URLs using pypdfium2."""
+    import pypdfium2 as pdfium
+
+    doc = pdfium.PdfDocument(pdf_bytes)
+    pages_out = []
+    try:
+        n_pages = len(doc)
+        for idx in range(n_pages):
+            page = doc[idx]
+            try:
+                bitmap = page.render(scale=scale)
+                pil_img = bitmap.to_pil()
+                buf = io.BytesIO()
+                pil_img.save(buf, format="PNG", optimize=True)
+                b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+                pages_out.append({
+                    "page_index": idx,
+                    "width": pil_img.width,
+                    "height": pil_img.height,
+                    "data_url": f"data:image/png;base64,{b64}",
+                })
+            finally:
+                page.close()
+    finally:
+        doc.close()
+    return pages_out
 
 
 def decode_data_url_to_bgr(data_url: str) -> np.ndarray:
@@ -225,6 +255,23 @@ class AppHandler(BaseHTTPRequestHandler):
                 compile_all_three_fonts()
 
             self._send_json({"ok": True, "saved_slots": slots, "ts": int(time.time())})
+            return
+
+        if parsed.path == "/api/render_pdf":
+            pdf_b64 = str(data.get("pdf_base64", ""))
+            if "," in pdf_b64:
+                pdf_b64 = pdf_b64.split(",", 1)[1]
+            if not pdf_b64:
+                self._send_json({"ok": False, "error": "Không có dữ liệu PDF!"}, 400)
+                return
+            scale = float(data.get("scale", 2.4))
+            scale = max(1.2, min(3.5, scale))
+            try:
+                pdf_bytes = base64.b64decode(pdf_b64)
+                pages = render_pdf_bytes_to_pages(pdf_bytes, scale=scale)
+                self._send_json({"ok": True, "page_count": len(pages), "pages": pages})
+            except Exception as e:
+                self._send_json({"ok": False, "error": f"Lỗi đọc file PDF: {e}"}, 500)
             return
 
         if parsed.path == "/api/rebuild_fonts":
