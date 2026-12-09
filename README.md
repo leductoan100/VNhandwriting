@@ -80,12 +80,6 @@ Truy cập ứng dụng tại: **http://127.0.0.1:8765/**
   - `POST /api/render_pdf` — Chuyển từng trang PDF sang ảnh nền độ phân giải cao
   - `GET / POST /api/project_state` — Lưu và đồng bộ trạng thái dự án
   - `POST /api/save_custom_glyph`, `POST /api/rebuild_fonts` — Lưu ký tự tùy chỉnh & biên dịch lại font `.TTF`
-- `ui/index.html`: Toàn bộ giao diện Word Processor, Canva Text Box, Paint Canvas 120 FPS và `window.hwApp`.
+- `ui/index.html`: Toàn bộ giao diện Word Processor, Canva Text Box và Paint Canvas 120 FPS.
 - `fonts/`: Bộ font `.TTF` đã biên dịch và `glyph_atlas.json` cho render vector trên web.
 - `method_c_v4_engine.py`, `font_compiler.py`, `personal_glyph_studio.py`: Bộ xử lý ảnh, dựng nét nối Method C v4 và biên dịch file TrueType `.TTF`.
-- `AI_WEB_GUIDE.md`: **Hướng dẫn chi tiết cho AI Agent** thao tác chính xác từng pixel trên web qua API `window.hwApp` hoặc qua giao diện chuột/bàn phím.
-
----
-
-## 4. Tự Động Hóa Cho AI (`window.hwApp`)
-Ứng dụng cung cấp sẵn API `window.hwApp` trong trình duyệt để AI có thể đọc trạng thái trang, thêm/sửa/xóa ô chữ chính xác đến từng pixel, vẽ vector đồ thị, quản lý trang và xuất file. Xem chi tiết đầy đủ tại **[AI_WEB_GUIDE.md](./AI_WEB_GUIDE.md)**.
