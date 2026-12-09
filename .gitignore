@@ -1,4 +1,4 @@
-﻿__pycache__/
+__pycache__/
 *.py[cod]
 *.log
 .DS_Store
@@ -7,3 +7,4 @@ work/prep_*/
 work/sub_*/
 work/debug_*.png
 work/subagent_*/
+work/saved_project_state.json
