@@ -794,7 +794,7 @@
             <button class="btn-primary" style="flex:1.4;padding:7px 8px;font-size:12.5px;" onclick="addTextBoxOnPage(activePageIdx)">➕ Thêm ô chữ kéo thả (Canva)</button>
             <button class="tool-btn" style="flex:0.9;font-size:11.5px;" onclick="clearContinuousEditor()" title="Xóa đoạn văn liên tục để chỉ dùng ô chữ tự do điền biểu mẫu PDF">🧹 Xóa đoạn liên tục</button>
           </div>
-          <textarea id="editor-input" oninput="scheduleRender()">Nghị quyết số 24-NQ/TW của Bộ Chính trị là sự kế thừa, phát triển tư tưởng Hồ Chí Minh và các quy định của Đảng về trách nhiệm nêu gương, về khuyến khích và bảo vệ cán bộ năng động, sáng tạo vì lợi ích chung, phù hợp với yêu cầu của kỷ nguyên phát triển mới.
+          <textarea id="editor-input" oninput="scheduleRender({ debounceMs: this.value.length > 60 ? 90 : 0 })">Nghị quyết số 24-NQ/TW của Bộ Chính trị là sự kế thừa, phát triển tư tưởng Hồ Chí Minh và các quy định của Đảng về trách nhiệm nêu gương, về khuyến khích và bảo vệ cán bộ năng động, sáng tạo vì lợi ích chung, phù hợp với yêu cầu của kỷ nguyên phát triển mới.
 1. Quan điểm chỉ đạo và mục tiêu xuyên suốt:
 Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh thần đổi mới, dám nghĩ, dám làm, dám chịu trách nhiệm không chỉ là phẩm chất cá nhân, mà là nguyên tắc phương thức lãnh đạo của Đảng, là chuẩn mực chính trị - pháp lý bắt buộc đối với đội ngũ cán bộ, đảng viên trong kỷ nguyên mới.
 2. Mục tiêu cốt lõi là xây dựng đội ngũ cán bộ, đảng viên có bản lĩnh chính trị vững vàng, đạo đức trong sáng, tư duy đột phá, năng lực hành động thực tiễn sắc bén, lấy hiệu quả và sự hài lòng, hạnh phúc của Nhân dân làm thước đo cao nhất.</textarea>
@@ -1497,6 +1497,32 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
 
     // Cache of Path2D per (cp, vIdx, formKey, weightStep, unifStep) for <1ms 60fps canvas rendering
     const pathCache = new Map();
+    // Fast preview caches (WeakMap for box/bbox so JSON serialization & GC stay 100% clean)
+    const glyphSpriteCache = new Map();
+    const lineRenderCache = new Map();
+    const boxRenderCacheMap = new WeakMap();
+    const glyphBboxMap = new WeakMap();
+    const pageDomMap = new Map();
+    let _lastStagePageIdsKey = '';
+    let _lastStagePaintClass = '';
+
+    function getPreviewDpr() {
+      return Math.min(2, Math.max(1, window.devicePixelRatio || 1.5));
+    }
+
+    function hashStr32(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      return h >>> 0;
+    }
+
+    function clearVisualCaches() {
+      glyphSpriteCache.clear();
+      lineRenderCache.clear();
+    }
 
     const TIER_PRESETS = {
       dep:       { spacing: 8.5,  bounce: 2.6,  tilt: 1.8,  scale: 3.2 },
@@ -1525,14 +1551,16 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
 
     // Exact Per-Character 8-Typing Guaranteed Shuffled Bag:
     // Every 8 occurrences of a specific character `cp` is 100% guaranteed to contain all 5 forms (0..4) >= 1 time!
+    // Scoped by `scopeSeed` (per-box + per-paragraph) so editing one box/paragraph never shifts other boxes/paragraphs.
     const bag8Cache = new Map();
-    function getChar8BagVariant(cp, occIndex) {
+    function getChar8BagVariant(cp, occIndex, scopeSeed = 0) {
       const cycleIdx = Math.floor(occIndex / 8);
       const pos = occIndex % 8;
-      const key = `${cycleRandomSeed}_${cp}_${cycleIdx}`;
+      const effSeed = (cycleRandomSeed ^ scopeSeed) >>> 0;
+      const key = `${effSeed}_${cp}_${cycleIdx}`;
       let bag = bag8Cache.get(key);
       if (!bag) {
-        const rng = mulberry32((cycleRandomSeed ^ Math.imul(cp, 2654435761) ^ Math.imul(cycleIdx + 1, 2246822519)) >>> 0);
+        const rng = mulberry32((effSeed ^ Math.imul(cp, 2654435761) ^ Math.imul(cycleIdx + 1, 2246822519)) >>> 0);
         // Pick 3 distinct extra forms out of 0..4 so max count per form in 8-cycle is 2
         const pool = [0, 1, 2, 3, 4];
         for (let i = 4; i > 0; i--) {
@@ -1551,14 +1579,14 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
           let adj = 0;
           for (let i = 0; i < 7; i++) if (cand[i] === cand[i + 1]) adj++;
           if (cycleIdx > 0) {
-            const prevBag = bag8Cache.get(`${cycleRandomSeed}_${cp}_${cycleIdx - 1}`);
+            const prevBag = bag8Cache.get(`${effSeed}_${cp}_${cycleIdx - 1}`);
             if (prevBag && prevBag[7] === cand[0]) adj += 2;
           }
           if (adj === 0) { best = cand; break; }
           if (adj < bestAdj) { bestAdj = adj; best = cand; }
         }
         bag = best;
-        if (bag8Cache.size > 6000) bag8Cache.clear();
+        if (bag8Cache.size > 12000) bag8Cache.clear();
         bag8Cache.set(key, bag);
       }
       return bag[pos];
@@ -1567,6 +1595,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
     function randomizeCycleSeed() {
       cycleRandomSeed = (Math.random() * 0x7FFFFFFF) | 1;
       bag8Cache.clear();
+      lineRenderCache.clear();
       scheduleRender();
       showToast('Đã đảo ngẫu nhiên chu kỳ 8 lần gõ cho toàn bộ ký tự!');
     }
@@ -2028,14 +2057,15 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       }
       selectedBoxRef = { pageId, boxId };
       syncBoxInspector(focusInput);
-      scheduleRender();
+      scheduleRender({ pageId });
     }
 
     function deselectTextBox() {
+      const prevPageId = selectedBoxRef ? selectedBoxRef.pageId : null;
       selectedBoxRef = null;
       selectedBoxIds.clear();
       syncBoxInspector(false);
-      scheduleRender();
+      scheduleRender(prevPageId ? { pageId: prevPageId } : null);
     }
 
     function syncBoxInspector(focusInput = false) {
@@ -2075,12 +2105,15 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
     function updateSelectedBoxFromUI() {
       const found = findSelectedBox();
       if (!found) return;
-      found.box.text = document.getElementById('box-text-input').value;
+      const newTxt = document.getElementById('box-text-input').value;
+      const txtChanged = (found.box.text !== newTxt);
+      found.box.text = newTxt;
       found.box.w = parseFloat(document.getElementById('rng-box-w').value);
       found.box.indent = parseFloat(document.getElementById('rng-box-indent').value);
       document.getElementById('lbl-box-w').textContent = Math.round(found.box.w) + 'px';
       document.getElementById('lbl-box-indent').textContent = found.box.indent + 'px';
-      scheduleRender();
+      const debounceMs = (txtChanged && newTxt.length > 60) ? 90 : 0;
+      scheduleRender({ pageId: found.page.id, debounceMs });
     }
 
     function updateSelectedBoxSize() {
@@ -2088,7 +2121,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       if (!found) return;
       found.box.fontSize = parseFloat(document.getElementById('rng-box-fs').value);
       document.getElementById('lbl-box-fs').textContent = found.box.fontSize.toFixed(1) + 'px';
-      scheduleRender();
+      scheduleRender({ pageId: found.page.id });
     }
 
     function updateSelectedBoxLH() {
@@ -2096,7 +2129,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       if (!found) return;
       found.box.lineHeight = parseFloat(document.getElementById('rng-box-lh').value);
       document.getElementById('lbl-box-lh').textContent = found.box.lineHeight.toFixed(1) + 'px';
-      scheduleRender();
+      scheduleRender({ pageId: found.page.id });
     }
 
     function resetSelectedBoxMetrics() {
@@ -2106,7 +2139,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       found.box.lineHeight = null;
       found.box.h = null;
       syncBoxInspector(false);
-      scheduleRender();
+      scheduleRender({ pageId: found.page.id });
     }
 
     function setSelectedBoxAlign(mode) {
@@ -2114,7 +2147,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       if (!found) return;
       found.box.align = mode;
       syncBoxInspector(false);
-      scheduleRender();
+      scheduleRender({ pageId: found.page.id });
     }
 
     function duplicateSelectedBox() {
@@ -2129,20 +2162,25 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       found.page.boxes.push(copy);
       selectedBoxRef = { pageId: found.page.id, boxId: copy.id };
       syncBoxInspector(true);
-      scheduleRender();
+      scheduleRender({ pageId: found.page.id });
     }
 
     function deleteSelectedBox() {
       const sel = getAllSelectedBoxes();
       if (sel.length === 0) return;
+      const affectedPageIds = new Set();
       const toRemove = new Set(sel.map(s => s.box.id));
       for (const pg of docPages) {
-        if (pg.boxes) pg.boxes = pg.boxes.filter(b => !toRemove.has(b.id));
+        if (pg.boxes) {
+          const before = pg.boxes.length;
+          pg.boxes = pg.boxes.filter(b => !toRemove.has(b.id));
+          if (pg.boxes.length !== before) affectedPageIds.add(pg.id);
+        }
       }
       selectedBoxRef = null;
       selectedBoxIds.clear();
       syncBoxInspector(false);
-      scheduleRender();
+      scheduleRender(affectedPageIds.size > 0 ? { pageIds: affectedPageIds } : null);
     }
 
     // Global mouse drag / resize / marquee bôi đen & 120fps Live-Overlay Paint handlers
@@ -2262,7 +2300,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
           }
         }
       }
-      scheduleRender();
+      scheduleRender(dragState.pageId ? { pageId: dragState.pageId } : null);
     });
 
     window.addEventListener('mouseup', () => {
@@ -2452,12 +2490,48 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       scheduleRender();
     }
 
-    function scheduleRender() {
-      if (renderRAF) cancelAnimationFrame(renderRAF);
-      renderRAF = requestAnimationFrame(() => {
-        renderRAF = null;
-        renderAllPages(window.devicePixelRatio || 2, false);
-      });
+    let _renderDebounceTimer = null;
+    let _pendingDirtyPageIds = null; // null => full render of all pages; Set => only listed pageIds
+
+    function scheduleRender(opts = null) {
+      if (opts && opts.pageId) {
+        if (_pendingDirtyPageIds !== 'ALL') {
+          if (!_pendingDirtyPageIds) _pendingDirtyPageIds = new Set();
+          _pendingDirtyPageIds.add(opts.pageId);
+        }
+      } else if (opts && opts.pageIds && opts.pageIds.size > 0) {
+        if (_pendingDirtyPageIds !== 'ALL') {
+          if (!_pendingDirtyPageIds) _pendingDirtyPageIds = new Set();
+          for (const pid of opts.pageIds) _pendingDirtyPageIds.add(pid);
+        }
+      } else {
+        _pendingDirtyPageIds = 'ALL';
+      }
+
+      const debounceMs = (opts && opts.debounceMs > 0) ? opts.debounceMs : 0;
+      const runNow = () => {
+        if (renderRAF) cancelAnimationFrame(renderRAF);
+        renderRAF = requestAnimationFrame(() => {
+          renderRAF = null;
+          const dirty = (_pendingDirtyPageIds === 'ALL' || !_pendingDirtyPageIds) ? null : _pendingDirtyPageIds;
+          _pendingDirtyPageIds = null;
+          renderAllPages(getPreviewDpr(), false, dirty);
+        });
+      };
+
+      if (debounceMs > 0) {
+        if (_renderDebounceTimer) clearTimeout(_renderDebounceTimer);
+        _renderDebounceTimer = setTimeout(() => {
+          _renderDebounceTimer = null;
+          runNow();
+        }, debounceMs);
+      } else {
+        if (_renderDebounceTimer) {
+          clearTimeout(_renderDebounceTimer);
+          _renderDebounceTimer = null;
+        }
+        runNow();
+      }
       scheduleProjectAutoSave();
     }
 
@@ -2569,19 +2643,26 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
     }
 
     // ==================== SHARED V4 TOKENIZER & LINE RENDERER (USED BY BOTH MAIN TEXT & CANVA BOXES) ====================
-    function tokenizeAndWrapText(text, maxW, fontSize, indentPx, s, occCounter, posRef) {
+    function tokenizeAndWrapText(text, maxW, fontSize, indentPx, s, scopeKey = '__main__') {
       const upmToPx = (fontSize * 1.36) / glyphAtlas.upm;
       const spJitFrac = s.spacingJitPct / 100.0;
       const wordSpScaled = s.wordSpace * (fontSize / Math.max(1, s.fontSize));
       const paragraphs = (text || '').split('\n');
       const wrappedLines = [];
+      const baseScopeHash = hashStr32(String(scopeKey || '__main__'));
 
       for (let pIdx = 0; pIdx < paragraphs.length; pIdx++) {
         const para = paragraphs[pIdx];
         if (para.length === 0) {
-          wrappedLines.push({ tokens: [], isParaStart: false, isParaEnd: true });
+          wrappedLines.push({ tokens: [], isParaStart: false, isParaEnd: true, paraIdx: pIdx, sig: `E:${pIdx}` });
           continue;
         }
+        // Per-box + per-paragraph isolated occurrence counter & deterministic seed:
+        // Editing paragraph 1 NEVER shifts variant cycles in paragraph 2+ or in other boxes!
+        const occCounter = new Map();
+        const paraSeed = (baseScopeHash ^ Math.imul(pIdx + 1, 2654435761)) >>> 0;
+        let posIdx = 0;
+
         const rawParts = para.match(/\S+|\s+/g) || [];
         const tokens = [];
 
@@ -2589,8 +2670,8 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
           if (/^\s+$/.test(part)) {
             let wSp = 0;
             for (const ch of part) {
-              const seed = posRef.idx * 17 + 11;
-              posRef.idx++;
+              const seed = (paraSeed ^ Math.imul(posIdx + 1, 17) ^ 11) >>> 0;
+              posIdx++;
               const jit = 1.0 + hashRandSigned(seed) * spJitFrac * 0.95;
               wSp += Math.max(2.0, wordSpScaled * jit * (ch === '\t' ? 3.0 : 1.0));
             }
@@ -2604,10 +2685,10 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
               const cpStr = String(cp);
               const occ = occCounter.get(cp) || 0;
               occCounter.set(cp, occ + 1);
-              const vIdx = getChar8BagVariant(cp, occ);
+              const vIdx = getChar8BagVariant(cp, occ, paraSeed);
 
-              const seed = (posRef.idx + 1) * 31 + cp * 7;
-              posRef.idx++;
+              const seed = (paraSeed ^ Math.imul(posIdx + 1, 31) ^ Math.imul(cp, 7)) >>> 0;
+              posIdx++;
 
               const gEntry = glyphAtlas.glyphs[cpStr] || glyphAtlas.glyphs['63'];
               const spaceJitterUnit = hashRandSigned(seed + 1);
@@ -2623,8 +2704,26 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
               });
             }
             const layout = computeWordLayoutV4(glyphs, upmToPx, s);
-            tokens.push({ type: 'word', glyphs, layout, width: layout.widthPx });
+            tokens.push({ type: 'word', glyphs, layout, width: layout.widthPx, raw: part });
           }
+        }
+
+        function buildLineSig(toks, isStart, isEnd) {
+          let h = (2166136261 ^ (pIdx * 131) ^ (isStart ? 17 : 0) ^ (isEnd ? 31 : 0)) >>> 0;
+          let len = 0;
+          for (let k = 0; k < toks.length; k++) {
+            const t = toks[k];
+            if (t.type === 'space') {
+              h = Math.imul(h ^ (Math.round(t.width * 10) + 100003), 16777619) >>> 0;
+            } else {
+              for (let gi = 0; gi < t.glyphs.length; gi++) {
+                const g = t.glyphs[gi];
+                h = Math.imul(h ^ ((g.cp << 3) | g.vIdx), 16777619) >>> 0;
+                len++;
+              }
+            }
+          }
+          return `${pIdx}_${len}_${h}`;
         }
 
         let curTokens = [];
@@ -2636,7 +2735,13 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
           if (tk.type === 'space' && curTokens.length === 0) continue;
           if (curTokens.length > 0 && curW + tk.width > maxW && tk.type === 'word') {
             while (curTokens.length > 0 && curTokens[curTokens.length - 1].type === 'space') curTokens.pop();
-            wrappedLines.push({ tokens: curTokens, isParaStart: isFirstLineOfPara, isParaEnd: false });
+            wrappedLines.push({
+              tokens: curTokens,
+              isParaStart: isFirstLineOfPara,
+              isParaEnd: false,
+              paraIdx: pIdx,
+              sig: buildLineSig(curTokens, isFirstLineOfPara, false)
+            });
             isFirstLineOfPara = false;
             curTokens = [tk];
             curW = tk.width;
@@ -2646,194 +2751,284 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
           }
         }
         while (curTokens.length > 0 && curTokens[curTokens.length - 1].type === 'space') curTokens.pop();
-        wrappedLines.push({ tokens: curTokens, isParaStart: isFirstLineOfPara, isParaEnd: true });
+        wrappedLines.push({
+          tokens: curTokens,
+          isParaStart: isFirstLineOfPara,
+          isParaEnd: true,
+          paraIdx: pIdx,
+          sig: buildLineSig(curTokens, isFirstLineOfPara, true)
+        });
       }
       return { wrappedLines, upmToPx };
     }
 
-    function drawHandwrittenLinesV4(ctx, wrappedLines, opts) {
-      const { startX, maxW, firstBaselineY, lineHeight, indentPx, alignMode, upmToPx, fontSize, s, ink, pageSeed } = opts;
+    function getGlyphBboxUpm(vObj) {
+      let bb = glyphBboxMap.get(vObj);
+      if (bb) return bb;
+      let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+      const scanContours = (list) => {
+        if (!list) return;
+        for (const cnt of list) {
+          const pts = cnt.p;
+          for (let k = 0; k < pts.length; k += 5) {
+            const x = pts[k];
+            const y = -pts[k + 1]; // Canvas y-DOWN
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      };
+      scanContours(vObj.c);
+      if (vObj.cf) {
+        for (const key of Object.keys(vObj.cf)) scanContours(vObj.cf[key]);
+      }
+      if (minX > maxX) { minX = -100; maxX = 600; minY = -800; maxY = 300; }
+      bb = { minX, maxX, minY, maxY };
+      glyphBboxMap.set(vObj, bb);
+      return bb;
+    }
+
+    function getGlyphSprite(cpStr, vIdx, weightPct, uniformityPct, formKey, ir, ig, ib, scPhysExact, globalShear) {
+      const gEntry = glyphAtlas.glyphs[cpStr];
+      if (!gEntry) return null;
+      const vObj = gEntry.v[vIdx % gEntry.v.length];
+      if (!vObj) return null;
+
+      // Quantize sprite physical scale to 2px/1000UPM buckets so cache hit rate stays >95%
+      const bucket = Math.max(8, Math.round((scPhysExact * 1000) / 2) * 2);
+      const scSprite = bucket / 1000.0;
+      const wStep = Math.round(weightPct);
+      const uStep = Math.round(uniformityPct);
+      const shStep = Math.round(globalShear * 100);
+      const key = `${cpStr}_${vIdx}_${formKey}_${wStep}_${uStep}_${ir}_${ig}_${ib}_${bucket}_${shStep}`;
+      let spr = glyphSpriteCache.get(key);
+      if (spr) return spr;
+
+      const p2d = getGlyphPath2D(cpStr, vIdx, weightPct, uniformityPct, formKey);
+      if (!p2d) return null;
+
+      const bb = getGlyphBboxUpm(vObj);
+      const padUpm = 44 + Math.max(0, Math.abs(weightPct) * 0.25);
+      const shearPad = Math.abs(globalShear) * Math.max(Math.abs(bb.minY), Math.abs(bb.maxY), 250);
+      const x0 = bb.minX - padUpm - shearPad;
+      const x1 = bb.maxX + padUpm + shearPad;
+      const y0 = bb.minY - padUpm;
+      const y1 = bb.maxY + padUpm;
+
+      const originX = Math.ceil(-x0 * scSprite) + 2;
+      const originY = Math.ceil(-y0 * scSprite) + 2;
+      const cvW = Math.max(4, Math.ceil((x1 - x0) * scSprite) + 4);
+      const cvH = Math.max(4, Math.ceil((y1 - y0) * scSprite) + 4);
+
+      const cv = document.createElement('canvas');
+      cv.width = cvW;
+      cv.height = cvH;
+      const sctx = cv.getContext('2d');
+      sctx.translate(originX, originY);
+      sctx.scale(scSprite, scSprite);
+      sctx.transform(1, 0, globalShear, 1, 0, 0);
+      sctx.fillStyle = `rgb(${ir},${ig},${ib})`;
+      sctx.fill(p2d, 'nonzero');
+
+      spr = { cv, originX, originY, scSprite };
+      if (glyphSpriteCache.size > 2200) glyphSpriteCache.clear();
+      glyphSpriteCache.set(key, spr);
+      return spr;
+    }
+
+    function drawSingleHandwrittenLineV4(ctx, lineObj, lineOpts) {
+      const { startX, maxW, baseLineY, lineWaveY, indentPx, alignMode, upmToPx, s, ink, fastPreview, dprScale } = lineOpts;
       const { ir, ig, ib, baseAlpha, globalShear, uNorm } = ink;
 
-      for (let li = 0; li < wrappedLines.length; li++) {
-        const lineObj = wrappedLines[li];
-        if (!lineObj.tokens || lineObj.tokens.length === 0) continue;
+      const lineIndent = (lineObj.isParaStart && alignMode !== 'center' && alignMode !== 'right') ? indentPx : 0;
+      let contentW = 0, spaceCnt = 0;
+      for (const tk of lineObj.tokens) {
+        contentW += tk.width;
+        if (tk.type === 'space') spaceCnt++;
+      }
 
-        const baseLineY = firstBaselineY + li * lineHeight;
-        const lineWaveY = hashRandSigned(pageSeed * 199 + li * 13 + 7) * fontSize * (s.bouncePct / 100.0) * 0.25;
+      let cursorX = startX + lineIndent;
+      let extraPerSpace = 0;
+      const availW = maxW - lineIndent;
+      if (alignMode === 'center') {
+        cursorX = startX + Math.max(0, (maxW - contentW) * 0.5);
+      } else if (alignMode === 'right') {
+        cursorX = startX + Math.max(0, maxW - contentW);
+      } else if (alignMode === 'justify' && !lineObj.isParaEnd && spaceCnt > 0 && contentW < availW) {
+        extraPerSpace = (availW - contentW) / spaceCnt;
+      }
 
-        const lineIndent = (lineObj.isParaStart && alignMode !== 'center' && alignMode !== 'right') ? indentPx : 0;
-        let contentW = 0, spaceCnt = 0;
-        for (const tk of lineObj.tokens) {
-          contentW += tk.width;
-          if (tk.type === 'space') spaceCnt++;
+      const useSprites = !!(fastPreview && !s.debugCycle);
+      const segCount = fastPreview ? 3 : 8;
+      const scPhysBase = upmToPx * (dprScale || 1);
+
+      for (const tk of lineObj.tokens) {
+        if (tk.type === 'space') {
+          cursorX += tk.width + extraPerSpace;
+          continue;
         }
 
-        let cursorX = startX + lineIndent;
-        let extraPerSpace = 0;
-        const availW = maxW - lineIndent;
-        if (alignMode === 'center') {
-          cursorX = startX + Math.max(0, (maxW - contentW) * 0.5);
-        } else if (alignMode === 'right') {
-          cursorX = startX + Math.max(0, maxW - contentW);
-        } else if (alignMode === 'justify' && !lineObj.isParaEnd && spaceCnt > 0 && contentW < availW) {
-          extraPerSpace = (availW - contentW) / spaceCnt;
-        }
+        const wordStartX = cursorX;
+        const layout = tk.layout;
+        const placed = [];
+        for (let gi = 0; gi < tk.glyphs.length; gi++) {
+          const g = tk.glyphs[gi];
+          const gx = wordStartX + layout.xOriginUpm[gi] * upmToPx;
+          const gy = baseLineY + lineWaveY + g.dyBounce;
+          const rotRad = (g.dRotDeg * Math.PI) / 180.0;
+          const sc = upmToPx * g.dScale;
+          const cosR = Math.cos(rotRad), sinR = Math.sin(rotRad);
 
-        for (const tk of lineObj.tokens) {
-          if (tk.type === 'space') {
-            cursorX += tk.width + extraPerSpace;
-            continue;
+          function upmToPage(ux, uyUp) {
+            const ly = -uyUp;
+            const sx = ux + globalShear * ly;
+            return [
+              gx + sc * (cosR * sx - sinR * ly),
+              gy + sc * (sinR * sx + cosR * ly)
+            ];
           }
 
-          const wordStartX = cursorX;
-          const layout = tk.layout;
-          const placed = [];
-          for (let gi = 0; gi < tk.glyphs.length; gi++) {
-            const g = tk.glyphs[gi];
-            const gx = wordStartX + layout.xOriginUpm[gi] * upmToPx;
-            const gy = baseLineY + lineWaveY + g.dyBounce;
-            const rotRad = (g.dRotDeg * Math.PI) / 180.0;
-            const sc = upmToPx * g.dScale;
-            const cosR = Math.cos(rotRad), sinR = Math.sin(rotRad);
+          const vObj = g.gEntry ? g.gEntry.v[g.vIdx % g.gEntry.v.length] : null;
+          placed.push({ g, gx, gy, rotRad, sc, cosR, sinR, vObj, upmToPage, formKey: layout.formKeys[gi], xOffUpm: layout.xOriginUpm[gi] });
+        }
+        cursorX += tk.width;
 
-            function upmToPage(ux, uyUp) {
-              const ly = -uyUp;
-              const sx = ux + globalShear * ly;
-              return [
-                gx + sc * (cosR * sx - sinR * ly),
-                gy + sc * (sinR * sx + cosR * ly)
-              ];
+        // Pass A: v4 Monotonic Rising / S-Curve / Concave Hammock connectors
+        if (s.connectPct > 0) {
+          for (let i = 0; i < placed.length - 1; i++) {
+            if (!layout.pairConnects[i]) continue;
+            const A = placed[i], B = placed[i + 1];
+            if (!A.vObj || !B.vObj) continue;
+
+            const x0 = A.xOffUpm + A.vObj.xo;
+            const y0 = A.vObj.yo;
+            let x3 = B.xOffUpm + B.vObj.xi;
+            let y3 = B.vObj.yi;
+
+            const xkA = A.vObj.xk || 'l';
+            const ekB = B.vObj.ek || 'o';
+            if (xkA === 'h' && ekB === 'r' && B.vObj.xih !== undefined) {
+              x3 = B.xOffUpm + B.vObj.xih;
+              y3 = B.vObj.yih;
             }
 
-            const vObj = g.gEntry ? g.gEntry.v[g.vIdx % g.gEntry.v.length] : null;
-            placed.push({ g, gx, gy, rotRad, sc, cosR, sinR, vObj, upmToPage, formKey: layout.formKeys[gi], xOffUpm: layout.xOriginUpm[gi] });
-          }
-          cursorX += tk.width;
+            const dxU = x3 - x0;
+            const dyU = y3 - y0;
+            if (dxU < 2.0 || dxU > 340.0) continue;
 
-          // Pass A: v4 Monotonic Rising / S-Curve / Concave Hammock connectors
-          if (s.connectPct > 0) {
-            for (let i = 0; i < placed.length - 1; i++) {
-              if (!layout.pairConnects[i]) continue;
-              const A = placed[i], B = placed[i + 1];
-              if (!A.vObj || !B.vObj) continue;
+            let p0x = x0, p0y = y0;
+            let c1x, c1y, c2x, c2y;
+            let p3x = x3, p3y = y3;
+            let rStart = 13.8, rMid = 9.8, rEnd = 11.8;
 
-              const x0 = A.xOffUpm + A.vObj.xo;
-              const y0 = A.vObj.yo;
-              let x3 = B.xOffUpm + B.vObj.xi;
-              let y3 = B.vObj.yi;
-
-              const xkA = A.vObj.xk || 'l';
-              const ekB = B.vObj.ek || 'o';
-              if (xkA === 'h' && ekB === 'r' && B.vObj.xih !== undefined) {
-                x3 = B.xOffUpm + B.vObj.xih;
-                y3 = B.vObj.yih;
-              }
-
-              const dxU = x3 - x0;
-              const dyU = y3 - y0;
-              if (dxU < 2.0 || dxU > 340.0) continue;
-
-              let p0x = x0, p0y = y0;
-              let c1x, c1y, c2x, c2y;
-              let p3x = x3, p3y = y3;
-              let rStart = 13.8, rMid = 9.8, rEnd = 11.8;
-
-              if (xkA === 'h') {
-                if (ekB === 'r') {
-                  const yMid = Math.min(y0, y3) - 14.0;
-                  p0x = x0 - 4.0; p0y = y0;
-                  c1x = x0 + 0.35 * dxU; c1y = yMid;
-                  c2x = x0 + 0.72 * dxU; c2y = yMid + 6.0;
-                  p3x = x3 + 2.0; p3y = y3;
-                  rStart = 11.8; rMid = 10.0; rEnd = 11.0;
-                } else if (ekB === 'e') {
-                  const yTgt = 124.0;
-                  p0x = x0 - 6.0; p0y = y0 + 2.0;
-                  c1x = x0 + 0.28 * dxU; c1y = y0 - 0.56 * (y0 - yTgt);
-                  c2x = x0 + 0.65 * dxU; c2y = yTgt + 8.0;
-                  p3x = x3 + 8.0; p3y = yTgt;
-                  rStart = 12.2; rMid = 10.2; rEnd = 11.6;
-                } else if (ekB === 'm') {
-                  const yITgt = 216.0;
-                  const yDip = 156.0;
-                  p0x = x0 - 6.0; p0y = y0;
-                  c1x = x0 + 0.28 * dxU; c1y = yDip + 6.0;
-                  c2x = x0 + 0.64 * dxU; c2y = yDip + 2.0;
-                  p3x = x3 + 4.0; p3y = yITgt;
-                  rStart = 12.0; rMid = 10.2; rEnd = 11.6;
-                } else {
-                  const yDip = Math.min(y0, y3) - 32.0;
-                  p0x = x0 - 6.0; p0y = y0;
-                  c1x = x0 + 0.30 * dxU; c1y = yDip + 4.0;
-                  c2x = x0 + 0.68 * dxU; c2y = yDip + 10.0;
-                  p3x = x3 + 4.0; p3y = y3;
-                  rStart = 12.0; rMid = 10.0; rEnd = 11.4;
-                }
-              } else if (ekB === 'a') {
-                const yc1 = y0 + Math.max(8.0, 0.18 * dyU);
-                const yc2 = y0 + Math.max(yc1 - y0 + 8.0, 0.76 * dyU);
-                p0x = x0 + 2.0; p0y = y0;
-                c1x = x0 + 0.38 * dxU; c1y = yc1;
-                c2x = x0 + 0.72 * dxU; c2y = yc2;
-                p3x = x3 + 4.0; p3y = y3 - 2.0;
-                rStart = 14.2; rMid = 9.8; rEnd = 12.2;
+            if (xkA === 'h') {
+              if (ekB === 'r') {
+                const yMid = Math.min(y0, y3) - 14.0;
+                p0x = x0 - 4.0; p0y = y0;
+                c1x = x0 + 0.35 * dxU; c1y = yMid;
+                c2x = x0 + 0.72 * dxU; c2y = yMid + 6.0;
+                p3x = x3 + 2.0; p3y = y3;
+                rStart = 11.8; rMid = 10.0; rEnd = 11.0;
+              } else if (ekB === 'e') {
+                const yTgt = 124.0;
+                p0x = x0 - 6.0; p0y = y0 + 2.0;
+                c1x = x0 + 0.28 * dxU; c1y = y0 - 0.56 * (y0 - yTgt);
+                c2x = x0 + 0.65 * dxU; c2y = yTgt + 8.0;
+                p3x = x3 + 8.0; p3y = yTgt;
+                rStart = 12.2; rMid = 10.2; rEnd = 11.6;
+              } else if (ekB === 'm') {
+                const yITgt = 216.0;
+                const yDip = 156.0;
+                p0x = x0 - 6.0; p0y = y0;
+                c1x = x0 + 0.28 * dxU; c1y = yDip + 6.0;
+                c2x = x0 + 0.64 * dxU; c2y = yDip + 2.0;
+                p3x = x3 + 4.0; p3y = yITgt;
+                rStart = 12.0; rMid = 10.2; rEnd = 11.6;
               } else {
-                const yc1 = y0 + Math.max(6.0, 0.24 * dyU);
-                const yc2 = y0 + Math.max(yc1 - y0 + 6.0, 0.68 * dyU);
-                p0x = x0 + 2.0; p0y = y0;
-                c1x = x0 + 0.38 * dxU; c1y = yc1;
-                c2x = x0 + 0.72 * dxU; c2y = yc2;
-                p3x = (ekB === 'r') ? (x3 + 1.0) : (x3 + 3.0);
-                p3y = y3;
-                rStart = 14.0; rMid = 9.8; rEnd = 11.8;
+                const yDip = Math.min(y0, y3) - 32.0;
+                p0x = x0 - 6.0; p0y = y0;
+                c1x = x0 + 0.30 * dxU; c1y = yDip + 4.0;
+                c2x = x0 + 0.68 * dxU; c2y = yDip + 10.0;
+                p3x = x3 + 4.0; p3y = y3;
+                rStart = 12.0; rMid = 10.0; rEnd = 11.4;
               }
+            } else if (ekB === 'a') {
+              const yc1 = y0 + Math.max(8.0, 0.18 * dyU);
+              const yc2 = y0 + Math.max(yc1 - y0 + 8.0, 0.76 * dyU);
+              p0x = x0 + 2.0; p0y = y0;
+              c1x = x0 + 0.38 * dxU; c1y = yc1;
+              c2x = x0 + 0.72 * dxU; c2y = yc2;
+              p3x = x3 + 4.0; p3y = y3 - 2.0;
+              rStart = 14.2; rMid = 9.8; rEnd = 12.2;
+            } else {
+              const yc1 = y0 + Math.max(6.0, 0.24 * dyU);
+              const yc2 = y0 + Math.max(yc1 - y0 + 6.0, 0.68 * dyU);
+              p0x = x0 + 2.0; p0y = y0;
+              c1x = x0 + 0.38 * dxU; c1y = yc1;
+              c2x = x0 + 0.72 * dxU; c2y = yc2;
+              p3x = (ekB === 'r') ? (x3 + 1.0) : (x3 + 3.0);
+              p3y = y3;
+              rStart = 14.0; rMid = 9.8; rEnd = 11.8;
+            }
 
-              const rMed = (A.vObj.mr || 165) * 0.1;
-              const uDelta = (s.uniformityPct - 35.0) / 65.0;
-              const wAdd = s.weightPct * 0.165;
-              const connAlpha = s.debugCycle ? 0.85 : Math.min(1.0, baseAlpha * (0.86 + 0.14 * uNorm));
-              ctx.strokeStyle = s.debugCycle ? DEBUG_COLORS[A.g.vIdx % 5] : `rgba(${ir},${ig},${ib},${connAlpha.toFixed(3)})`;
-              ctx.lineCap = 'round';
-              ctx.lineJoin = 'round';
+            const rMed = (A.vObj.mr || 165) * 0.1;
+            const uDelta = (s.uniformityPct - 35.0) / 65.0;
+            const wAdd = s.weightPct * 0.165;
+            const connAlpha = s.debugCycle ? 0.85 : Math.min(1.0, baseAlpha * (0.86 + 0.14 * uNorm));
+            ctx.strokeStyle = s.debugCycle ? DEBUG_COLORS[A.g.vIdx % 5] : `rgba(${ir},${ig},${ib},${connAlpha.toFixed(3)})`;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
 
-              function evalCubic(u) {
-                const om = 1.0 - u;
-                const wx = om*om*om*p0x + 3*om*om*u*c1x + 3*om*u*u*c2x + u*u*u*p3x;
-                const wy = om*om*om*p0y + 3*om*om*u*c1y + 3*om*u*u*c2y + u*u*u*p3y;
-                const [ax, ay] = A.upmToPage(wx - A.xOffUpm, wy);
-                const [bx, by] = B.upmToPage(wx - B.xOffUpm, wy);
-                return [ax * om + bx * u, ay * om + by * u];
-              }
+            function evalCubic(u) {
+              const om = 1.0 - u;
+              const wx = om*om*om*p0x + 3*om*om*u*c1x + 3*om*u*u*c2x + u*u*u*p3x;
+              const wy = om*om*om*p0y + 3*om*om*u*c1y + 3*om*u*u*c2y + u*u*u*p3y;
+              const [ax, ay] = A.upmToPage(wx - A.xOffUpm, wy);
+              const [bx, by] = B.upmToPage(wx - B.xOffUpm, wy);
+              return [ax * om + bx * u, ay * om + by * u];
+            }
 
-              const SEGS = 8;
-              let [prevPx, prevPy] = evalCubic(0);
-              for (let ks = 1; ks <= SEGS; ks++) {
-                const u = ks / SEGS;
-                const um = (ks - 0.5) / SEGS;
-                const [nxPx, nxPy] = evalCubic(u);
-                let rBase = (um < 0.55)
-                  ? (rStart * (1.0 - um / 0.55) + rMid * (um / 0.55))
-                  : (rMid * (1.0 - (um - 0.55) / 0.45) + rEnd * ((um - 0.55) / 0.45));
-                let rAdj = Math.max(5.8, rBase + wAdd + uDelta * 0.85 * (rMed - rBase));
-                ctx.lineWidth = Math.max(0.8, 2.0 * rAdj * (A.sc * (1 - um) + B.sc * um));
-                ctx.beginPath();
-                ctx.moveTo(prevPx, prevPy);
-                ctx.lineTo(nxPx, nxPy);
-                ctx.stroke();
-                prevPx = nxPx;
-                prevPy = nxPy;
-              }
+            let [prevPx, prevPy] = evalCubic(0);
+            for (let ks = 1; ks <= segCount; ks++) {
+              const u = ks / segCount;
+              const um = (ks - 0.5) / segCount;
+              const [nxPx, nxPy] = evalCubic(u);
+              let rBase = (um < 0.55)
+                ? (rStart * (1.0 - um / 0.55) + rMid * (um / 0.55))
+                : (rMid * (1.0 - (um - 0.55) / 0.45) + rEnd * ((um - 0.55) / 0.45));
+              let rAdj = Math.max(5.8, rBase + wAdd + uDelta * 0.85 * (rMed - rBase));
+              ctx.lineWidth = Math.max(0.8, 2.0 * rAdj * (A.sc * (1 - um) + B.sc * um));
+              ctx.beginPath();
+              ctx.moveTo(prevPx, prevPy);
+              ctx.lineTo(nxPx, nxPy);
+              ctx.stroke();
+              prevPx = nxPx;
+              prevPy = nxPy;
             }
           }
+        }
 
-          // Pass B: Draw contextual Path2D vector glyphs
-          for (const P of placed) {
+        // Pass B: Draw contextual glyphs (Sprite cache for fast preview, exact Path2D vector for print/export)
+        for (const P of placed) {
+          const shadeMod = 1.0 + (1.0 - uNorm) * 0.11 * P.g.inkShade;
+          const charAlpha = Math.min(1.0, Math.max(0.18, baseAlpha * shadeMod));
+
+          if (useSprites) {
+            const spr = getGlyphSprite(P.g.cpStr, P.g.vIdx, s.weightPct, s.uniformityPct, P.formKey, ir, ig, ib, scPhysBase, globalShear);
+            if (!spr) continue;
+            const relSc = P.sc / spr.scSprite;
+            ctx.save();
+            ctx.translate(P.gx, P.gy);
+            ctx.rotate(P.rotRad);
+            ctx.scale(relSc, relSc);
+            ctx.globalAlpha = charAlpha;
+            ctx.drawImage(spr.cv, -spr.originX, -spr.originY);
+            ctx.restore();
+          } else {
             const p2d = getGlyphPath2D(P.g.cpStr, P.g.vIdx, s.weightPct, s.uniformityPct, P.formKey);
             if (!p2d) continue;
-
-            const shadeMod = 1.0 + (1.0 - uNorm) * 0.11 * P.g.inkShade;
-            const charAlpha = Math.min(1.0, Math.max(0.18, baseAlpha * shadeMod));
 
             ctx.save();
             ctx.translate(P.gx, P.gy);
@@ -2859,6 +3054,68 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       }
     }
 
+    function drawHandwrittenLinesV4(ctx, wrappedLines, opts) {
+      const { startX, maxW, firstBaselineY, lineHeight, indentPx, alignMode, upmToPx, fontSize, s, ink, pageSeed, fastPreview, dprScale, scopeKey, styleKey } = opts;
+      const useLineCache = !!(fastPreview && styleKey && dprScale);
+
+      for (let li = 0; li < wrappedLines.length; li++) {
+        const lineObj = wrappedLines[li];
+        if (!lineObj.tokens || lineObj.tokens.length === 0) continue;
+
+        const baseLineY = firstBaselineY + li * lineHeight;
+        const lineWaveY = hashRandSigned(pageSeed * 199 + (lineObj.paraIdx || 0) * 37 + li * 13 + 7) * fontSize * (s.bouncePct / 100.0) * 0.25;
+
+        if (useLineCache) {
+          const lKey = `${scopeKey || ''}|${lineObj.sig || li}|${Math.round(maxW)}|${Math.round(indentPx)}|${alignMode}|${fontSize.toFixed(1)}|${dprScale.toFixed(2)}|${styleKey}`;
+          let cached = lineRenderCache.get(lKey);
+          if (!cached) {
+            const padL = Math.ceil(fontSize * 1.15);
+            const padR = Math.ceil(fontSize * 1.15);
+            const padTop = Math.ceil(fontSize * 1.9);
+            const padBot = Math.ceil(fontSize * 1.4);
+            const cssW = Math.ceil(maxW + padL + padR);
+            const cssH = Math.ceil(padTop + padBot);
+            const lcv = document.createElement('canvas');
+            lcv.width = Math.max(4, Math.ceil(cssW * dprScale));
+            lcv.height = Math.max(4, Math.ceil(cssH * dprScale));
+            const lctx = lcv.getContext('2d');
+            lctx.scale(dprScale, dprScale);
+            drawSingleHandwrittenLineV4(lctx, lineObj, {
+              startX: padL,
+              maxW,
+              baseLineY: padTop,
+              lineWaveY: 0,
+              indentPx,
+              alignMode,
+              upmToPx,
+              s,
+              ink,
+              fastPreview: true,
+              dprScale
+            });
+            cached = { cv: lcv, padL, padTop, cssW, cssH };
+            if (lineRenderCache.size > 650) lineRenderCache.clear();
+            lineRenderCache.set(lKey, cached);
+          }
+          ctx.drawImage(cached.cv, startX - cached.padL, baseLineY + lineWaveY - cached.padTop, cached.cssW, cached.cssH);
+        } else {
+          drawSingleHandwrittenLineV4(ctx, lineObj, {
+            startX,
+            maxW,
+            baseLineY,
+            lineWaveY,
+            indentPx,
+            alignMode,
+            upmToPx,
+            s,
+            ink,
+            fastPreview: !!fastPreview,
+            dprScale: dprScale || 1
+          });
+        }
+      }
+    }
+
     // ==================== MAIN MULTI-PAGE & CANVA RENDERER ====================
     function getPageDims(pageObj, s) {
       let pageW = 794, pageH = 1123;
@@ -2874,7 +3131,15 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       return { pageW, pageH };
     }
 
-    function renderAllPages(dprScale = 2, hideGuides = false) {
+    function buildGlobalStyleKey(s, inkHex) {
+      return [
+        s.weightPct, s.uniformityPct, s.slantDeg, s.darknessPct, s.connectPct,
+        s.letterSpace, s.wordSpace, s.spacingJitPct, s.bouncePct, s.tiltJitDeg, s.scaleJitPct,
+        s.debugCycle ? 1 : 0, inkHex, cycleRandomSeed
+      ].join('_');
+    }
+
+    function renderAllPages(dprScale = getPreviewDpr(), hideGuides = false, dirtyPageIds = null) {
       const s = readSettings();
       const text = document.getElementById('editor-input').value || '';
 
@@ -2890,14 +3155,11 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
 
       if (!glyphAtlas) return [];
 
-      const occCounter = new Map();
-      const posRef = { idx: 0 };
-
-      // Tokenize continuous main text (if non-empty)
+      // Tokenize continuous main text (if non-empty) with its own isolated scope '__main__'
       const firstDims = getPageDims(docPages[0], s);
       const innerW = Math.max(120, firstDims.pageW - s.mLeft - s.mRight);
       const mainRes = text.length > 0
-        ? tokenizeAndWrapText(text, innerW, s.fontSize, s.indent, s, occCounter, posRef)
+        ? tokenizeAndWrapText(text, innerW, s.fontSize, s.indent, s, '__main__')
         : { wrappedLines: [], upmToPx: (s.fontSize * 1.36) / glyphAtlas.upm };
 
       const firstBaselineY = s.mTop + s.lineOffset + s.lineHeight * 0.78;
@@ -2929,137 +3191,213 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
         globalShear: Math.tan((-s.slantDeg * Math.PI) / 180.0),
         uNorm: s.uniformityPct / 100.0,
       };
+      const styleKey = buildGlobalStyleKey(s, currentInkHex);
+      const fastPreview = !hideGuides;
 
       const stage = document.getElementById('paper-stage');
-      stage.innerHTML = '';
+      const curPageIdsKey = docPages.map(pg => pg.id).join('|');
+      const paintClass = (paintTool !== 'select' ? ' paint-mode' : '') + (paintTool === 'eraser' ? ' eraser-mode' : '');
+      const canReuseDom = fastPreview
+        && curPageIdsKey === _lastStagePageIdsKey
+        && docPages.every(pg => pageDomMap.has(pg.id) && stage.contains(pageDomMap.get(pg.id).wrapper));
+
+      if (!canReuseDom) {
+        stage.innerHTML = '';
+        pageDomMap.clear();
+        _lastStagePageIdsKey = fastPreview ? curPageIdsKey : '';
+      }
+      _lastStagePaintClass = paintClass;
+
       const renderedCanvases = [];
 
       for (let p = 0; p < totalPages; p++) {
         const pageObj = docPages[p];
         const { pageW, pageH } = getPageDims(pageObj, s);
 
-        const wrapper = document.createElement('div');
-        wrapper.className = 'page-wrapper';
-        wrapper.style.width = pageW + 'px';
+        let entry = canReuseDom ? pageDomMap.get(pageObj.id) : null;
 
-        // Per-page Canva Toolbar (hidden during Print / PNG export)
-        if (!hideGuides) {
-          const tb = document.createElement('div');
-          tb.className = 'page-toolbar';
-          const badgeTxt = pageObj.bgLabel || (pageObj.bgType === 'pdf' ? `PDF #${p + 1}` : 'Giấy mẫu');
-          const boxCountTxt = pageObj.boxes.length > 0 ? ` • ${pageObj.boxes.length} ô chữ` : '';
-          tb.innerHTML = `
-            <div class="page-toolbar-left">
-              <span>Trang ${p + 1} / ${totalPages}</span>
-              <span class="page-badge">${escapeHtml(badgeTxt)}${boxCountTxt}</span>
-            </div>
-            <div class="page-toolbar-actions">
-              <button class="pg-btn pg-add" onclick="addTextBoxOnPage(${p})" title="Thêm ô chữ kéo thả như Canva lên trang này">➕ Thêm ô chữ</button>
-              <button class="pg-btn" onclick="duplicatePage(${p})" title="Nhân bản trang này (kèm nền và ô chữ)">📄 Nhân bản</button>
-              <button class="pg-btn" onclick="insertBlankPage(${p})" title="Chèn thêm 1 trang trống ngay sau trang này">+ Trang trống</button>
-              <button class="pg-btn" onclick="movePage(${p}, -1)" ${p === 0 ? 'disabled' : ''} title="Đưa trang lên trên">↑</button>
-              <button class="pg-btn" onclick="movePage(${p}, 1)" ${p === totalPages - 1 ? 'disabled' : ''} title="Đưa trang xuống dưới">↓</button>
-              <button class="pg-btn pg-del" onclick="deletePage(${p})" ${totalPages <= 1 ? 'disabled' : ''} title="Xóa trang này">🗑️ Xóa</button>
-            </div>
-          `;
-          wrapper.appendChild(tb);
+        // Dirty-page optimization: if DOM is reused and this page is NOT dirty, skip 100% of canvas & overlay work!
+        if (canReuseDom && entry && dirtyPageIds && !dirtyPageIds.has(pageObj.id)) {
+          if (entry.card.className !== ('page-card' + paintClass)) {
+            entry.card.className = 'page-card' + paintClass;
+          }
+          renderedCanvases.push(entry.cv);
+          continue;
         }
 
-        const card = document.createElement('div');
-        card.className = 'page-card' + (paintTool !== 'select' ? ' paint-mode' : '') + (paintTool === 'eraser' ? ' eraser-mode' : '');
-        card.style.width = pageW + 'px';
+        let wrapper, card, cv, liveCv, marqEl, overlay;
+        const targetW = Math.round(pageW * dprScale);
+        const targetH = Math.round(pageH * dprScale);
 
-        const cv = document.createElement('canvas');
-        cv.width = Math.round(pageW * dprScale);
-        cv.height = Math.round(pageH * dprScale);
-        cv.style.width = pageW + 'px';
-        cv.style.height = pageH + 'px';
-        card.appendChild(cv);
+        if (entry) {
+          wrapper = entry.wrapper;
+          card = entry.card;
+          cv = entry.cv;
+          liveCv = entry.liveCv;
+          marqEl = entry.marqEl;
+          overlay = entry.overlay;
+          wrapper.style.width = pageW + 'px';
+          card.className = 'page-card' + paintClass;
+          card.style.width = pageW + 'px';
+          if (cv.width !== targetW || cv.height !== targetH) {
+            cv.width = targetW;
+            cv.height = targetH;
+          }
+          cv.style.width = pageW + 'px';
+          cv.style.height = pageH + 'px';
+          if (liveCv && (liveCv.width !== targetW || liveCv.height !== targetH)) {
+            liveCv.width = targetW;
+            liveCv.height = targetH;
+          }
+          if (entry.badgeEl) {
+            const badgeTxt = pageObj.bgLabel || (pageObj.bgType === 'pdf' ? `PDF #${p + 1}` : 'Giấy mẫu');
+            const boxCountTxt = pageObj.boxes.length > 0 ? ` • ${pageObj.boxes.length} ô chữ` : '';
+            entry.badgeEl.textContent = `${badgeTxt}${boxCountTxt}`;
+          }
+          if (entry.titleEl) entry.titleEl.textContent = `Trang ${p + 1} / ${totalPages}`;
+          if (overlay) overlay.innerHTML = '';
+        } else {
+          wrapper = document.createElement('div');
+          wrapper.className = 'page-wrapper';
+          wrapper.style.width = pageW + 'px';
 
-        // Dedicated 120fps transparent live paint canvas + marquee rubber-band rect
-        let liveCv = null;
-        let marqEl = null;
-        if (!hideGuides) {
-          liveCv = document.createElement('canvas');
-          liveCv.className = 'paint-live-canvas';
-          liveCv.width = Math.round(pageW * dprScale);
-          liveCv.height = Math.round(pageH * dprScale);
-          card.appendChild(liveCv);
+          let titleEl = null, badgeEl = null;
+          // Per-page Canva Toolbar (hidden during Print / PNG export)
+          if (!hideGuides) {
+            const tb = document.createElement('div');
+            tb.className = 'page-toolbar';
+            const badgeTxt = pageObj.bgLabel || (pageObj.bgType === 'pdf' ? `PDF #${p + 1}` : 'Giấy mẫu');
+            const boxCountTxt = pageObj.boxes.length > 0 ? ` • ${pageObj.boxes.length} ô chữ` : '';
+            tb.innerHTML = `
+              <div class="page-toolbar-left">
+                <span class="page-title-lbl">Trang ${p + 1} / ${totalPages}</span>
+                <span class="page-badge">${escapeHtml(badgeTxt)}${boxCountTxt}</span>
+              </div>
+              <div class="page-toolbar-actions">
+                <button class="pg-btn pg-add" onclick="addTextBoxOnPage(${p})" title="Thêm ô chữ kéo thả như Canva lên trang này">➕ Thêm ô chữ</button>
+                <button class="pg-btn" onclick="duplicatePage(${p})" title="Nhân bản trang này (kèm nền và ô chữ)">📄 Nhân bản</button>
+                <button class="pg-btn" onclick="insertBlankPage(${p})" title="Chèn thêm 1 trang trống ngay sau trang này">+ Trang trống</button>
+                <button class="pg-btn" onclick="movePage(${p}, -1)" ${p === 0 ? 'disabled' : ''} title="Đưa trang lên trên">↑</button>
+                <button class="pg-btn" onclick="movePage(${p}, 1)" ${p === totalPages - 1 ? 'disabled' : ''} title="Đưa trang xuống dưới">↓</button>
+                <button class="pg-btn pg-del" onclick="deletePage(${p})" ${totalPages <= 1 ? 'disabled' : ''} title="Xóa trang này">🗑️ Xóa</button>
+              </div>
+            `;
+            titleEl = tb.querySelector('.page-title-lbl');
+            badgeEl = tb.querySelector('.page-badge');
+            wrapper.appendChild(tb);
+          }
 
-          marqEl = document.createElement('div');
-          marqEl.className = 'marquee-rect';
-          card.appendChild(marqEl);
+          card = document.createElement('div');
+          card.className = 'page-card' + paintClass;
+          card.style.width = pageW + 'px';
 
-          // Drag & Drop external image or PDF file directly onto this page!
-          card.addEventListener('dragover', (ev) => {
-            ev.preventDefault();
-            card.classList.add('drop-hover');
-          });
-          card.addEventListener('dragleave', () => card.classList.remove('drop-hover'));
-          card.addEventListener('drop', async (ev) => {
-            ev.preventDefault();
-            card.classList.remove('drop-hover');
-            const files = ev.dataTransfer && ev.dataTransfer.files;
-            if (!files || files.length === 0) return;
-            const rect = cv.getBoundingClientRect();
-            const scaleCss = rect.width / pageW;
-            const dx = (ev.clientX - rect.left) / scaleCss;
-            const dy = (ev.clientY - rect.top) / scaleCss;
-            for (const f of files) {
-              await insertFileAsFloatingMedia(f, p, dx, dy);
-            }
-          });
-        }
+          cv = document.createElement('canvas');
+          cv.width = targetW;
+          cv.height = targetH;
+          cv.style.width = pageW + 'px';
+          cv.style.height = pageH + 'px';
+          card.appendChild(cv);
 
-        // Mouse interactions on canvas: either Marquee Select (`bôi đen`) / Paint drawing OR Double-click add text box!
-        if (!hideGuides) {
-          cv.addEventListener('mousedown', (ev) => {
-            activePageIdx = p;
-            const rect = cv.getBoundingClientRect();
-            const scaleCss = rect.width / pageW;
-            const cx = (ev.clientX - rect.left) / scaleCss;
-            const cy = (ev.clientY - rect.top) / scaleCss;
-            if (paintTool === 'select') {
-              if (!ev.shiftKey && (selectedBoxRef || selectedBoxIds.size > 0)) deselectTextBox();
-              marqueeState = { pageObj, pageIdx: p, cv, pageW, marqEl, x0: cx, y0: cy, x1: cx, y1: cy };
-              return;
-            }
-            ev.preventDefault();
-            if (!pageObj.drawings) pageObj.drawings = [];
+          // Dedicated 120fps transparent live paint canvas + marquee rubber-band rect
+          liveCv = null;
+          marqEl = null;
+          if (!hideGuides) {
+            liveCv = document.createElement('canvas');
+            liveCv.className = 'paint-live-canvas';
+            liveCv.width = targetW;
+            liveCv.height = targetH;
+            card.appendChild(liveCv);
 
-            if (paintTool === 'eraser') {
-              const rad = Math.max(10, paintWidth * 4.5);
-              eraseDrawingsNear(pageObj, cx, cy, rad);
-              paintSession = { pageObj, pageIdx: p, cv, liveCv, pageW, pageH, dprScale, shape: null, eraserCursor: { x: cx, y: cy, r: rad } };
+            marqEl = document.createElement('div');
+            marqEl.className = 'marquee-rect';
+            card.appendChild(marqEl);
+
+            const pageIdxRef = p;
+            // Drag & Drop external image or PDF file directly onto this page!
+            card.addEventListener('dragover', (ev) => {
+              ev.preventDefault();
+              card.classList.add('drop-hover');
+            });
+            card.addEventListener('dragleave', () => card.classList.remove('drop-hover'));
+            card.addEventListener('drop', async (ev) => {
+              ev.preventDefault();
+              card.classList.remove('drop-hover');
+              const files = ev.dataTransfer && ev.dataTransfer.files;
+              if (!files || files.length === 0) return;
+              const dims = getPageDims(pageObj, readSettings());
+              const rect = cv.getBoundingClientRect();
+              const scaleCss = rect.width / dims.pageW;
+              const dx = (ev.clientX - rect.left) / scaleCss;
+              const dy = (ev.clientY - rect.top) / scaleCss;
+              for (const f of files) {
+                await insertFileAsFloatingMedia(f, pageIdxRef, dx, dy);
+              }
+            });
+
+            cv.addEventListener('mousedown', (ev) => {
+              activePageIdx = pageIdxRef;
+              const dims = getPageDims(pageObj, readSettings());
+              const rect = cv.getBoundingClientRect();
+              const scaleCss = rect.width / dims.pageW;
+              const cx = (ev.clientX - rect.left) / scaleCss;
+              const cy = (ev.clientY - rect.top) / scaleCss;
+              if (paintTool === 'select') {
+                if (!ev.shiftKey && (selectedBoxRef || selectedBoxIds.size > 0)) deselectTextBox();
+                marqueeState = { pageObj, pageIdx: pageIdxRef, cv, pageW: dims.pageW, marqEl, x0: cx, y0: cy, x1: cx, y1: cy };
+                return;
+              }
+              ev.preventDefault();
+              if (!pageObj.drawings) pageObj.drawings = [];
+
+              if (paintTool === 'eraser') {
+                const rad = Math.max(10, paintWidth * 4.5);
+                eraseDrawingsNear(pageObj, cx, cy, rad);
+                paintSession = { pageObj, pageIdx: pageIdxRef, cv, liveCv, pageW: dims.pageW, pageH: dims.pageH, dprScale: getPreviewDpr(), shape: null, eraserCursor: { x: cx, y: cy, r: rad } };
+                renderLivePaintOverlay();
+                return;
+              }
+              if (paintTool === 'dot') {
+                pageObj.drawings.push({ type: 'dot', x: cx, y: cy, r: Math.max(2.6, paintWidth * 1.4), color: paintColor });
+                pageObj._redoStack = [];
+                scheduleRender({ pageId: pageObj.id });
+                return;
+              }
+              let shape;
+              if (paintTool === 'pen') {
+                shape = { type: 'pen', points: [[cx, cy]], color: paintColor, width: paintWidth, dashed: paintDashed };
+              } else {
+                shape = { type: paintTool, x0: cx, y0: cy, x1: cx, y1: cy, color: paintColor, width: paintWidth, dashed: paintDashed };
+              }
+              paintSession = { pageObj, pageIdx: pageIdxRef, cv, liveCv, pageW: dims.pageW, pageH: dims.pageH, dprScale: getPreviewDpr(), shape, eraserCursor: null };
               renderLivePaintOverlay();
-              return;
-            }
-            if (paintTool === 'dot') {
-              pageObj.drawings.push({ type: 'dot', x: cx, y: cy, r: Math.max(2.6, paintWidth * 1.4), color: paintColor });
-              pageObj._redoStack = [];
-              scheduleRender();
-              return;
-            }
-            let shape;
-            if (paintTool === 'pen') {
-              shape = { type: 'pen', points: [[cx, cy]], color: paintColor, width: paintWidth, dashed: paintDashed };
-            } else {
-              shape = { type: paintTool, x0: cx, y0: cy, x1: cx, y1: cy, color: paintColor, width: paintWidth, dashed: paintDashed };
-            }
-            paintSession = { pageObj, pageIdx: p, cv, liveCv, pageW, pageH, dprScale, shape, eraserCursor: null };
-            renderLivePaintOverlay();
-          });
-          cv.addEventListener('dblclick', (ev) => {
-            if (paintTool !== 'select') return;
-            const rect = cv.getBoundingClientRect();
-            const scaleCss = rect.width / pageW;
-            const cx = (ev.clientX - rect.left) / scaleCss;
-            const cy = (ev.clientY - rect.top) / scaleCss;
-            addTextBoxOnPage(p, cx, cy);
-          });
+            });
+            cv.addEventListener('dblclick', (ev) => {
+              if (paintTool !== 'select') return;
+              const dims = getPageDims(pageObj, readSettings());
+              const rect = cv.getBoundingClientRect();
+              const scaleCss = rect.width / dims.pageW;
+              const cx = (ev.clientX - rect.left) / scaleCss;
+              const cy = (ev.clientY - rect.top) / scaleCss;
+              addTextBoxOnPage(pageIdxRef, cx, cy);
+            });
+          }
+
+          overlay = !hideGuides ? document.createElement('div') : null;
+          if (overlay) {
+            overlay.className = 'canva-overlay';
+            card.appendChild(overlay);
+          }
+
+          wrapper.appendChild(card);
+          stage.appendChild(wrapper);
+          if (fastPreview) {
+            pageDomMap.set(pageObj.id, { wrapper, titleEl, badgeEl, card, cv, liveCv, marqEl, overlay });
+          }
         }
 
         const ctx = cv.getContext('2d');
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, cv.width, cv.height);
         ctx.save();
         ctx.scale(dprScale, dprScale);
 
@@ -3080,16 +3418,14 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
             s,
             ink,
             pageSeed: p + 1,
+            fastPreview,
+            dprScale,
+            scopeKey: '__main__',
+            styleKey,
           });
         }
 
-        // 2. Draw all Canva-style floating handwritten text boxes on this page!
-        const overlay = !hideGuides ? document.createElement('div') : null;
-        if (overlay) {
-          overlay.className = 'canva-overlay';
-          card.appendChild(overlay);
-        }
-
+        // 2. Draw all Canva-style floating handwritten text boxes on this page (with Per-Box + Per-Line Cache in preview!)
         for (let bi = 0; bi < (pageObj.boxes || []).length; bi++) {
           const box = pageObj.boxes[bi];
           const isImageBox = box.type === 'image';
@@ -3105,22 +3441,81 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
             bFs = box.fontSize !== null && box.fontSize !== undefined ? box.fontSize : s.fontSize;
             bLh = box.lineHeight !== null && box.lineHeight !== undefined ? box.lineHeight : s.lineHeight;
             const bIndent = box.indent || 0;
-            const boxRes = tokenizeAndWrapText(box.text || '', Math.max(40, box.w), bFs, bIndent, s, occCounter, posRef);
+            const bAlign = box.align || 'left';
+            const bMaxW = Math.max(40, box.w);
 
-            drawHandwrittenLinesV4(ctx, boxRes.wrappedLines, {
-              startX: box.x,
-              maxW: Math.max(40, box.w),
-              firstBaselineY: box.y,
-              lineHeight: bLh,
-              indentPx: bIndent,
-              alignMode: box.align || 'left',
-              upmToPx: boxRes.upmToPx,
-              fontSize: bFs,
-              s,
-              ink,
-              pageSeed: (p + 1) * 53 + bi + 7,
-            });
-            lineCnt = Math.max(1, boxRes.wrappedLines.length);
+            if (fastPreview) {
+              const bKey = `${box.id}|${box.text || ''}|${bMaxW}|${bFs}|${bLh}|${bIndent}|${bAlign}|${dprScale.toFixed(2)}|${styleKey}`;
+              let bCache = boxRenderCacheMap.get(box);
+              if (!bCache || bCache.key !== bKey) {
+                const boxRes = tokenizeAndWrapText(box.text || '', bMaxW, bFs, bIndent, s, box.id);
+                lineCnt = Math.max(1, boxRes.wrappedLines.length);
+                const padL = Math.ceil(bFs * 1.2);
+                const padR = Math.ceil(bFs * 1.2);
+                const padTop = Math.ceil(bFs * 1.95);
+                const padBot = Math.ceil(bFs * 1.45);
+                const cssW = Math.ceil(bMaxW + padL + padR);
+                const cssH = Math.ceil(Math.max(0, lineCnt - 1) * bLh + padTop + padBot);
+                const physW = Math.max(4, Math.ceil(cssW * dprScale));
+                const physH = Math.max(4, Math.ceil(cssH * dprScale));
+
+                const bcv = (bCache && bCache.cv) ? bCache.cv : document.createElement('canvas');
+                if (bcv.width !== physW || bcv.height !== physH) {
+                  bcv.width = physW;
+                  bcv.height = physH;
+                }
+                const bctx = bcv.getContext('2d');
+                bctx.setTransform(1, 0, 0, 1, 0, 0);
+                bctx.clearRect(0, 0, physW, physH);
+                bctx.save();
+                bctx.scale(dprScale, dprScale);
+                drawHandwrittenLinesV4(bctx, boxRes.wrappedLines, {
+                  startX: padL,
+                  maxW: bMaxW,
+                  firstBaselineY: padTop,
+                  lineHeight: bLh,
+                  indentPx: bIndent,
+                  alignMode: bAlign,
+                  upmToPx: boxRes.upmToPx,
+                  fontSize: bFs,
+                  s,
+                  ink,
+                  pageSeed: hashStr32(box.id) & 0xFFFF,
+                  fastPreview: true,
+                  dprScale,
+                  scopeKey: box.id,
+                  styleKey,
+                });
+                bctx.restore();
+                bCache = { key: bKey, cv: bcv, padL, padTop, cssW, cssH, lineCnt };
+                boxRenderCacheMap.set(box, bCache);
+              } else {
+                lineCnt = bCache.lineCnt;
+              }
+              ctx.drawImage(bCache.cv, box.x - bCache.padL, box.y - bCache.padTop, bCache.cssW, bCache.cssH);
+            } else {
+              // Print / Export 300 DPI: exact vector Path2D rendering without bitmap approximation!
+              const boxRes = tokenizeAndWrapText(box.text || '', bMaxW, bFs, bIndent, s, box.id);
+              drawHandwrittenLinesV4(ctx, boxRes.wrappedLines, {
+                startX: box.x,
+                maxW: bMaxW,
+                firstBaselineY: box.y,
+                lineHeight: bLh,
+                indentPx: bIndent,
+                alignMode: bAlign,
+                upmToPx: boxRes.upmToPx,
+                fontSize: bFs,
+                s,
+                ink,
+                pageSeed: hashStr32(box.id) & 0xFFFF,
+                fastPreview: false,
+                dprScale,
+                scopeKey: box.id,
+                styleKey,
+              });
+              lineCnt = Math.max(1, boxRes.wrappedLines.length);
+            }
+
             const topOffset = bFs * 0.95;
             boxTop = box.y - topOffset;
             const autoH = Math.max(bFs * 1.45, (lineCnt - 1) * bLh + topOffset + bFs * 0.55);
@@ -3160,7 +3555,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
               ev.preventDefault();
               const rect = cv.getBoundingClientRect();
               dragState = {
-                box, mode: 'resize-r',
+                box, pageId: pageObj.id, mode: 'resize-r',
                 startClientX: ev.clientX, startClientY: ev.clientY,
                 origX: box.x, origY: box.y, origW: box.w, origH: boxH,
                 origFs: bFs, origLh: bLh, lineCnt,
@@ -3178,7 +3573,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
               ev.preventDefault();
               const rect = cv.getBoundingClientRect();
               dragState = {
-                box, mode: 'resize-b',
+                box, pageId: pageObj.id, mode: 'resize-b',
                 startClientX: ev.clientX, startClientY: ev.clientY,
                 origX: box.x, origY: box.y, origW: box.w, origH: boxH,
                 origFs: bFs, origLh: bLh, lineCnt,
@@ -3196,7 +3591,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
               ev.preventDefault();
               const rect = cv.getBoundingClientRect();
               dragState = {
-                box, mode: 'resize-br',
+                box, pageId: pageObj.id, mode: 'resize-br',
                 startClientX: ev.clientX, startClientY: ev.clientY,
                 origX: box.x, origY: box.y, origW: box.w, origH: boxH,
                 origFs: bFs, origLh: bLh, lineCnt,
@@ -3222,6 +3617,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
               }));
               dragState = {
                 box,
+                pageId: pageObj.id,
                 mode: 'move',
                 startClientX: ev.clientX,
                 startClientY: ev.clientY,
@@ -3254,8 +3650,6 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
         }
 
         ctx.restore();
-        wrapper.appendChild(card);
-        stage.appendChild(wrapper);
         renderedCanvases.push(cv);
       }
 
@@ -3313,7 +3707,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
         activePageIdx = idx;
         selectedBoxRef = { pageId: pg.id, boxId: box.id };
         syncBoxInspector(false);
-        renderAllPages(window.devicePixelRatio || 2, false);
+        renderAllPages(getPreviewDpr(), false);
         return box.id;
       },
       updateBox(pageIdx, boxId, patch = {}) {
@@ -3323,7 +3717,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
         if (!box) return false;
         Object.assign(box, patch);
         syncBoxInspector(false);
-        renderAllPages(window.devicePixelRatio || 2, false);
+        renderAllPages(getPreviewDpr(), false);
         return true;
       },
       deleteBox(pageIdx, boxId) {
@@ -3336,7 +3730,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
           selectedBoxRef = null;
           syncBoxInspector(false);
         }
-        renderAllPages(window.devicePixelRatio || 2, false);
+        renderAllPages(getPreviewDpr(), false);
         return true;
       },
       clearBoxes(pageIdx) {
@@ -3345,7 +3739,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
         pg.boxes = [];
         selectedBoxRef = null;
         syncBoxInspector(false);
-        renderAllPages(window.devicePixelRatio || 2, false);
+        renderAllPages(getPreviewDpr(), false);
         return true;
       },
       addDrawing(pageIdx, shape) {
@@ -3353,14 +3747,14 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
         if (!pg || !shape) return false;
         if (!pg.drawings) pg.drawings = [];
         pg.drawings.push({ color: paintColor, width: paintWidth, dashed: false, ...shape });
-        renderAllPages(window.devicePixelRatio || 2, false);
+        renderAllPages(getPreviewDpr(), false);
         return true;
       },
       clearDrawings(pageIdx) {
         const pg = docPages[pageIdx];
         if (!pg) return false;
         pg.drawings = [];
-        renderAllPages(window.devicePixelRatio || 2, false);
+        renderAllPages(getPreviewDpr(), false);
         return true;
       },
       duplicatePage(pageIdx) { duplicatePage(pageIdx); },
@@ -3368,7 +3762,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
       deletePage(pageIdx) { deletePage(pageIdx); },
       setTool(tool) { setPaintTool(tool); },
       deselect() { deselectTextBox(); },
-      render() { return renderAllPages(window.devicePixelRatio || 2, false); },
+      render() { return renderAllPages(getPreviewDpr(), false); },
       exportPNG() { exportHighResPNG(); },
       printPDF() { printCleanDocument(); },
       saveProject() { return saveProjectToServer(false); },
@@ -3382,7 +3776,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
     function scheduleProjectAutoSave() {
       if (_isLoadingProject) return;
       clearTimeout(_autoSaveTimer);
-      _autoSaveTimer = setTimeout(() => { saveProjectToServer(false); }, 1400);
+      _autoSaveTimer = setTimeout(() => { saveProjectToServer(false); }, 2000);
     }
 
     async function saveProjectToServer(showNotice = false) {
@@ -3474,7 +3868,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
         }
         syncBoxInspector(false);
         _isLoadingProject = false;
-        renderAllPages(window.devicePixelRatio || 2, false);
+        renderAllPages(getPreviewDpr(), false);
         if (showNotice) showToast(`Đã nạp ${loadedPages.length} trang từ máy chủ!`);
         return true;
       } catch (e) {
@@ -3809,7 +4203,7 @@ Nghị quyết khẳng định tính tiên phong, gương mẫu gắn với tinh
     syncLabels(readSettings());
     loadAtlasAndStatus().then(async () => {
       const restored = await loadProjectFromServer(false);
-      if (!restored) renderAllPages(window.devicePixelRatio || 2, false);
+      if (!restored) renderAllPages(getPreviewDpr(), false);
     });
   </script>
 </body>
